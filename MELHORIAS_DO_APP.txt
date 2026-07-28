@@ -1,0 +1,210 @@
+PROPOSTA DE MELHORIAS — JÁ JOGUEI
+==================================
+
+OBJETIVO PRINCIPAL
+------------------
+
+Simplificar o aplicativo em torno de uma ação central:
+
+"Registrar rapidamente o que estou jogando."
+
+Atualmente, estatísticas, rankings, platinados, jogos ativos, filtros,
+exportação e biblioteca aparecem com muita importância ao mesmo tempo.
+Todos esses recursos são úteis, mas juntos deixam a experiência complexa.
+
+
+1. NOVA TELA INICIAL [CONCLUÍDO]
+--------------------
+
+Criar uma tela inicial mais leve e pessoal, contendo:
+
+- Saudação ao usuário.
+- Seção "Continuar jogando", com no máximo três jogos.
+- Botão de destaque "Adicionar jogo".
+- Resumo curto: jogando, finalizados e backlog.
+- Atividade recente.
+
+A biblioteca completa, gráficos e rankings não precisam aparecer nessa tela.
+
+
+2. BIBLIOTECA [CONCLUÍDO — BASE IMPLEMENTADA]
+-------------
+
+Transformar a biblioteca na principal tela de consulta:
+
+- Busca sempre visível.
+- Filtros rápidos:
+  - Todos
+  - Jogando
+  - Backlog
+  - Finalizados
+- Ordenação por:
+  - Adicionados recentemente
+  - Nome
+  - Nota
+- Alternância entre visualização em grade e lista.
+- Filtros avançados escondidos em um painel.
+
+No celular, considerar cards horizontais ou uma única coluna. Duas capas por
+linha podem comprimir informações e botões.
+
+
+3. TELA DE DETALHES DO JOGO [CONCLUÍDO]
+---------------------------
+
+Atualmente, tocar em um card abre diretamente a edição. É melhor separar
+consulta e alteração.
+
+A nova tela de detalhes deve mostrar:
+
+- Capa e nome do jogo.
+- Status.
+- Plataforma.
+- Nota.
+- Data de conclusão.
+- Comentários.
+- Tags.
+- Progresso.
+- Botão "Editar".
+- Ações rápidas:
+  - Marcar como finalizado
+  - Abandonar
+  - Mover para o backlog
+
+
+4. FLUXO SIMPLIFICADO PARA ADICIONAR JOGO [CONCLUÍDO]
+-----------------------------------------
+
+Fluxo principal:
+
+1. Pesquisar o nome do jogo.
+2. Selecionar um resultado.
+3. Escolher status e plataforma.
+4. Salvar.
+
+Campos opcionais devem ficar dentro de "Mais detalhes":
+
+- Nota.
+- Comentário.
+- Data.
+- Tags.
+- URL manual da capa.
+- Platinado/100%.
+
+O usuário deve conseguir cadastrar um jogo sem enfrentar um formulário longo.
+
+
+5. PERFIL E ESTATÍSTICAS [CONCLUÍDO — BASE IMPLEMENTADA]
+------------------------
+
+Mover recursos secundários para uma tela de perfil ou resumo:
+
+- Estatísticas gerais.
+- Distribuição por plataforma.
+- Jogos platinados.
+- Rankings.
+- Exportação.
+- Configurações da conta.
+
+Esses recursos continuam disponíveis, mas deixam de competir com a biblioteca.
+
+
+6. NAVEGAÇÃO [CONCLUÍDO]
+------------
+
+Navegação sugerida para celular:
+
+- Início.
+- Biblioteca.
+- Botão central "Adicionar".
+- Estatísticas.
+- Perfil.
+
+No desktop, usar uma barra lateral com as mesmas áreas. Isso cria uma
+experiência adequada para PC, em vez de apenas ampliar a interface mobile.
+
+
+7. MELHORIAS FUNCIONAIS
+-----------------------
+
+- Favoritos para destacar jogos marcantes.
+- Tempo jogado opcional.
+- Progresso percentual.
+- Separar "Quero jogar" de "Backlog".
+- Histórico de mudanças de status.
+- Ordenação e filtros persistentes. [CONCLUÍDO]
+- Notificações do tipo toast no lugar de alertas do navegador.
+- Modal próprio para confirmar exclusão. [CONCLUÍDO]
+- Skeletons durante carregamentos.
+- Estados vazios com explicações e ações claras.
+- Importação de biblioteca.
+- Exportação de dados e rankings. [CONCLUÍDO — RANKINGS]
+- Instalação como PWA no Android.
+- Funcionamento offline básico com sincronização posterior.
+
+
+8. ACESSIBILIDADE E USABILIDADE
+-------------------------------
+
+- Manter áreas de toque com pelo menos 44px.
+- Garantir contraste adequado.
+- Exibir foco visível para quem usa teclado.
+- Usar textos claros nos botões.
+- Evitar depender somente de cores para comunicar status.
+- Respeitar a preferência de redução de movimentos.
+- Garantir que modais funcionem com teclado e leitores de tela.
+
+
+9. O QUE EVITAR NESTE MOMENTO
+-----------------------------
+
+Evitar adicionar antes da simplificação:
+
+- Rede social.
+- Reviews públicos.
+- Desafios.
+- Muitos gráficos.
+- Gamificação complexa.
+- Recursos que não ajudem diretamente a organizar a biblioteca.
+
+Essas funções podem aumentar a complexidade antes que o núcleo do produto
+esteja simples e agradável.
+
+
+10. ORDEM RECOMENDADA DE IMPLEMENTAÇÃO
+--------------------------------------
+
+Fase 1 — Simplificação principal
+
+1. Refazer a navegação. [CONCLUÍDO]
+2. Refazer a tela inicial. [CONCLUÍDO]
+3. Simplificar o fluxo de adicionar jogo. [CONCLUÍDO]
+
+Fase 2 — Organização
+
+4. Criar uma tela exclusiva para a biblioteca. [CONCLUÍDO]
+5. Criar a tela de detalhes do jogo. [CONCLUÍDO]
+6. Separar visualização e edição. [CONCLUÍDO]
+
+Fase 3 — Recursos secundários
+
+7. Criar a tela de estatísticas/perfil. [CONCLUÍDO — ESTATÍSTICAS]
+8. Melhorar filtros e ordenação. [CONCLUÍDO]
+9. Substituir alertas por toasts e modais.
+
+Fase 4 — Evolução técnica
+
+10. Transformar o app em PWA.
+11. Adicionar funcionamento offline.
+12. Criar importação e backup da biblioteca.
+
+
+RESULTADO ESPERADO
+------------------
+
+O aplicativo deve parecer simples para quem quer apenas cadastrar e consultar
+jogos, mas continuar oferecendo recursos avançados quando o usuário procurar
+por eles.
+
+A prioridade não é adicionar mais funções. A prioridade é organizar as funções
+existentes e mostrar cada uma no momento certo.
