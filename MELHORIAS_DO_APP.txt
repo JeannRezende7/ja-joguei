@@ -208,3 +208,356 @@ por eles.
 
 A prioridade não é adicionar mais funções. A prioridade é organizar as funções
 existentes e mostrar cada uma no momento certo.
+
+
+11. NOVAS IDEIAS PARA EVOLUÇÃO
+------------------------------
+
+As sugestões abaixo consideram o estado atual do aplicativo e sua nova
+identidade retro pixel art. Todos os itens estão inicialmente pendentes.
+
+
+1. MODO "ZERANDO AGORA" [PENDENTE]
+
+Criar uma área dedicada ao jogo principal do momento:
+
+- Progresso percentual.
+- Horas jogadas.
+- Última sessão.
+- Próximo objetivo pessoal.
+- Botão rápido para registrar uma nova sessão.
+
+
+2. DIÁRIO DE JORNADA [PENDENTE]
+
+Permitir pequenas anotações com data dentro de cada jogo, formando uma linha do
+tempo da experiência do usuário.
+
+Exemplos:
+
+- "Derrotei o primeiro chefe."
+- "Cheguei ao disco 2."
+- "Voltei a jogar depois de três meses."
+
+
+3. ESTANTE PIXEL PERSONALIZÁVEL [PENDENTE]
+
+Criar uma visualização alternativa da biblioteca como uma estante de
+cartuchos, caixas ou livros pixelados. Cada plataforma pode usar um formato
+visual diferente.
+
+
+4. CONQUISTAS PESSOAIS [PENDENTE]
+
+Adicionar conquistas internas baseadas no uso do aplicativo:
+
+- Primeiro jogo registrado.
+- Dez jogos finalizados.
+- Primeiro platinado.
+- Cinco plataformas diferentes.
+- Um ano usando o aplicativo.
+
+As conquistas devem ser opcionais e não bloquear recursos.
+
+
+5. RETROSPECTIVA ANUAL [PENDENTE]
+
+Gerar automaticamente um resumo do ano:
+
+- Quantos jogos foram finalizados.
+- Melhor nota.
+- Plataforma mais usada.
+- Gênero mais jogado.
+- Primeiro e último jogo do ano.
+- Quantidade de platinados.
+
+
+6. COMPARAÇÃO ENTRE ANOS [PENDENTE]
+
+Permitir comparar dois anos lado a lado para mostrar mudanças nos hábitos do
+usuário.
+
+
+7. ROLETINHA DO BACKLOG [PENDENTE]
+
+Criar uma roleta pixel art que escolha aleatoriamente um jogo do backlog.
+
+Filtros opcionais:
+
+- Plataforma.
+- Gênero.
+- Tempo estimado.
+- Nota da comunidade.
+
+
+8. FILA "JOGAR EM SEGUIDA" [PENDENTE]
+
+Permitir selecionar até cinco jogos do backlog e organizá-los em uma fila
+manual de prioridade.
+
+
+9. NÍVEIS DE PRIORIDADE [PENDENTE]
+
+Adicionar prioridade aos jogos:
+
+- Quero muito jogar.
+- Jogarei em breve.
+- Sem pressa.
+- Talvez algum dia.
+
+
+10. JOGOS FAVORITOS [PENDENTE]
+
+Permitir favoritar jogos e criar uma galeria especial chamada "Salão das
+Lendas".
+
+
+11. LISTAS PERSONALIZADAS [PENDENTE]
+
+Permitir criar coleções como:
+
+- Melhores RPGs.
+- Jogos da infância.
+- Cooperativos.
+- Para jogar nas férias.
+- Jogos de terror.
+
+
+12. DESAFIOS PESSOAIS [PENDENTE]
+
+Criar metas privadas e opcionais:
+
+- Finalizar três jogos neste mês.
+- Limpar cinco itens do backlog.
+- Jogar um clássico.
+- Terminar um jogo sem iniciar outro.
+
+
+13. CALENDÁRIO DE JOGOS [PENDENTE]
+
+Exibir em um calendário os dias em que jogos foram iniciados, atualizados ou
+finalizados.
+
+
+14. REGISTRO DE SESSÕES [PENDENTE]
+
+Permitir iniciar e encerrar uma sessão para registrar automaticamente o tempo
+jogado, sem exigir integração com as plataformas.
+
+
+15. ESTIMATIVA PARA FINALIZAR [PENDENTE]
+
+Adicionar uma estimativa pessoal de horas restantes e mostrar uma previsão
+aproximada de conclusão.
+
+
+16. HISTÓRICO DE STATUS [PENDENTE]
+
+Registrar quando o jogo entrou no backlog, começou a ser jogado, foi abandonado
+ou finalizado.
+
+
+17. SISTEMA DE REJOGADAS [PENDENTE]
+
+Permitir marcar quantas vezes um jogo foi finalizado e manter datas diferentes
+para cada campanha.
+
+
+18. DIFICULDADE E MODO DE JOGO [PENDENTE]
+
+Registrar informações opcionais como:
+
+- Dificuldade escolhida.
+- Campanha solo ou cooperativa.
+- Personagem ou classe utilizada.
+- New Game Plus.
+
+
+19. CARTÃO COMPARTILHÁVEL DE JOGO [PENDENTE]
+
+Além dos rankings, gerar uma imagem individual com:
+
+- Capa.
+- Nota.
+- Comentário curto.
+- Plataforma.
+- Tempo jogado.
+- Selo de platinado.
+
+
+20. TEMAS RETRÔ ALTERNATIVOS [PENDENTE]
+
+Oferecer variações visuais mantendo o layout:
+
+- Masmorra medieval.
+- Fliperama neon.
+- Console portátil verde.
+- RPG de 16 bits.
+- Terminal monocromático.
+
+
+21. CONTROLE DE INTENSIDADE PIXEL [PENDENTE]
+
+Permitir escolher entre:
+
+- Visual moderno.
+- Retrô leve.
+- Pixel art completo.
+
+Essa configuração ajuda usuários que preferem maior legibilidade.
+
+
+22. EFEITOS SONOROS OPCIONAIS [PENDENTE]
+
+Adicionar sons discretos para salvar, abrir um painel, concluir um jogo ou
+desbloquear uma conquista. O som deve vir desativado por padrão.
+
+
+23. ANIMAÇÕES DE SPRITES [PENDENTE]
+
+Adicionar pequenas animações pixeladas em estados vazios, carregamentos e
+conquistas, respeitando a preferência de redução de movimentos.
+
+
+24. AVATAR PIXEL PERSONALIZÁVEL [PENDENTE]
+
+Permitir montar um avatar simples escolhendo rosto, cabelo, roupa, cor e
+acessório.
+
+
+25. BUSCA GLOBAL [PENDENTE]
+
+Criar uma busca que encontre jogos, listas, comentários, tags e registros do
+diário em um único lugar.
+
+
+26. COMANDOS RÁPIDOS [PENDENTE]
+
+No desktop, permitir abrir uma paleta com Ctrl+K para:
+
+- Adicionar jogo.
+- Buscar na biblioteca.
+- Alterar status.
+- Abrir estatísticas.
+- Exportar ranking.
+
+
+27. AÇÕES POR GESTOS NO CELULAR [PENDENTE]
+
+Permitir deslizar um card:
+
+- Para a direita: marcar como favorito.
+- Para a esquerda: abrir ações rápidas.
+
+Os gestos devem ter alternativa por botão para acessibilidade.
+
+
+28. DUPLICATAS E VERSÕES [PENDENTE]
+
+Detectar possíveis jogos duplicados e permitir registrar versões diferentes do
+mesmo título, como PC, PlayStation e remaster.
+
+
+29. IMPORTAÇÃO INTELIGENTE [PENDENTE]
+
+Importar dados de arquivos CSV ou JSON e oferecer uma etapa para revisar
+plataformas, status e jogos duplicados antes de salvar.
+
+
+30. BACKUP AUTOMÁTICO [PENDENTE]
+
+Criar backups periódicos da biblioteca e permitir restaurar uma versão anterior.
+
+
+31. MODO OFFLINE [PENDENTE]
+
+Permitir consultar e editar a biblioteca sem internet. As alterações devem ser
+sincronizadas quando a conexão retornar.
+
+
+32. INSTALAÇÃO COMO APLICATIVO [PENDENTE]
+
+Transformar o projeto em PWA instalável no Android e no desktop, com ícone,
+tela inicial e atualização controlada.
+
+
+33. INDICADOR DE SINCRONIZAÇÃO [PENDENTE]
+
+Mostrar claramente se os dados estão:
+
+- Salvos.
+- Sincronizando.
+- Disponíveis apenas no dispositivo.
+- Com erro de sincronização.
+
+
+34. DESFAZER AÇÕES [PENDENTE]
+
+Após excluir ou alterar o status de um jogo, mostrar uma opção temporária
+"Desfazer" para evitar perda acidental.
+
+
+35. TOASTS RETRÔ [PENDENTE]
+
+Substituir todos os alertas restantes por notificações no estilo caixa de
+diálogo pixel art.
+
+
+36. SKELETONS TEMÁTICOS [PENDENTE]
+
+Criar carregamentos com blocos pixelados que preservem o formato da tela e
+evitem mudanças bruscas no layout.
+
+
+37. MODO DE ALTO CONTRASTE [PENDENTE]
+
+Oferecer uma opção com cores e contornos reforçados, especialmente útil para
+textos pixelados e telas pequenas.
+
+
+38. AJUSTE DE TAMANHO DA INTERFACE [PENDENTE]
+
+Permitir escolher densidade compacta, confortável ou ampliada, alterando
+fontes, espaçamentos e tamanho dos controles.
+
+
+39. RELATÓRIO DE ACESSIBILIDADE [PENDENTE]
+
+Revisar contraste, foco de teclado, leitores de tela, navegação em modais,
+rótulos de botões e áreas mínimas de toque.
+
+
+40. PAINEL DE QUALIDADE DOS DADOS [PENDENTE]
+
+Mostrar jogos com informações incompletas:
+
+- Sem capa.
+- Sem plataforma.
+- Sem nota.
+- Sem status atualizado.
+- Sem data de finalização.
+
+
+12. PRIORIDADE SUGERIDA PARA AS NOVAS IDEIAS
+--------------------------------------------
+
+Próximas melhorias recomendadas:
+
+1. Toasts retrô.
+2. Desfazer ações.
+3. Histórico de status.
+4. Jogos favoritos e Salão das Lendas.
+5. Fila "Jogar em seguida".
+6. PWA instalável.
+7. Modo offline.
+8. Retrospectiva anual.
+9. Cartão compartilhável de jogo.
+10. Temas retrô alternativos.
+
+Recursos criativos para uma segunda etapa:
+
+11. Diário de jornada.
+12. Roletinha do backlog.
+13. Estante pixel personalizável.
+14. Conquistas pessoais.
+15. Avatar pixel personalizável.
