@@ -8,13 +8,15 @@ const FilterBar = ({
   filterStatus,
   onStatusChange,
   filterPlatform,
-  onPlatformChange
+  onPlatformChange,
+  sortOrder = 'recent',
+  onSortChange
 }) => {
   const [showFilters, setShowFilters] = useState(false);
   const activeFilterCount = (filterStatus !== 'all' ? 1 : 0) + (filterPlatform !== 'all' ? 1 : 0);
 
   return (
-    <div className="mb-5">
+    <div className="mb-6 surface p-2 sm:p-3">
       <div className="flex gap-2">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 w-4 h-4" />
@@ -28,20 +30,48 @@ const FilterBar = ({
         </div>
         <button
           onClick={() => setShowFilters(true)}
-          className={`relative shrink-0 px-3.5 rounded-lg border transition ${
+          className={`relative shrink-0 min-w-11 px-3.5 rounded-xl border transition ${
             activeFilterCount > 0
-              ? 'bg-violet-600/15 border-violet-500/40 text-violet-300'
-              : 'bg-slate-800/70 border-slate-700 text-slate-300'
+              ? 'bg-lime-400/10 border-lime-400/30 text-lime-300'
+              : 'bg-white/[0.045] border-white/[0.09] text-slate-300'
           }`}
           aria-label="Filtros"
         >
           <SlidersHorizontal className="w-4 h-4" />
           {activeFilterCount > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 bg-violet-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+            <span className="absolute -top-1.5 -right-1.5 bg-lime-400 text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
               {activeFilterCount}
             </span>
           )}
         </button>
+      </div>
+
+      <div className="flex items-center gap-2 mt-2 overflow-x-auto scrollbar-thin pb-0.5">
+        <div className="flex gap-1.5 shrink-0">
+          {[{ value:'all', label:'Todos' }, ...STATUSES].map(status => (
+            <button
+              key={status.value}
+              onClick={() => onStatusChange(status.value)}
+              className={`px-3 py-2 rounded-xl text-[10px] font-extrabold whitespace-nowrap transition ${
+                filterStatus === status.value ? 'bg-lime-400 text-black' : 'bg-white/[0.04] text-slate-500 hover:text-slate-300'
+              }`}
+            >
+              {status.label}
+            </button>
+          ))}
+        </div>
+        <div className="w-px h-6 bg-white/[0.08] shrink-0 mx-1" />
+        <select
+          value={sortOrder}
+          onChange={event => onSortChange?.(event.target.value)}
+          className="shrink-0 bg-transparent text-slate-400 text-[10px] font-bold outline-none pr-2"
+          aria-label="Ordenar biblioteca"
+        >
+          <option value="recent">Mais recentes</option>
+          <option value="oldest">Mais antigos</option>
+          <option value="name">Nome A–Z</option>
+          <option value="rating">Maior nota</option>
+        </select>
       </div>
 
       {showFilters && (

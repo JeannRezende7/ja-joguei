@@ -1,7 +1,3 @@
-const CORS_PROXY = 'https://corsproxy.io/?';
-const API_BASE = 'https://api.rawg.io/api';
-const API_KEY = '7e8e7d50b20c43de87a6fc585d963a3d'
-
 export const searchGames = async (query) => {
   if (query.length < 2) {
     return [];

@@ -72,7 +72,7 @@ export const getMedalEmoji = (position) => {
   }
 };
 
-export const generateRankingHTML = (games, title) => {
+const generateLegacyRankingHTML = (games, title) => {
   const avgRating = games.length > 0 
     ? (games.reduce((acc, g) => acc + g.rating, 0) / games.length).toFixed(1)
     : 0;
@@ -265,3 +265,43 @@ export const generateRankingHTML = (games, title) => {
     </div>
   `;
 };
+
+const escapeHTML = (value = '') => String(value)
+  .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+
+export const generateRankingHTML = (games, title) => {
+  if (!games.length) return '<div></div>';
+  const average = (games.reduce((sum, game) => sum + (game.rating || 0), 0) / games.length).toFixed(1);
+  const platinum = games.filter(game => game.platinado).length;
+  return `<div style="width:800px;background:#080a0f;color:#f8fafc;padding:52px;font-family:Arial,sans-serif;box-sizing:border-box;">
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252a34;padding-bottom:28px;margin-bottom:30px;">
+      <div>
+        <div style="color:#a3ff12;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;">JÁ JOGUEI · MINHA COLEÇÃO</div>
+        <div style="font-size:38px;font-weight:900;letter-spacing:-1.5px;line-height:1.05;max-width:570px;">${escapeHTML(title)}</div>
+      </div>
+      <div style="width:54px;height:54px;border-radius:18px;background:#a3ff12;color:#080a0f;display:flex;align-items:center;justify-content:center;font-size:26px;">⌁</div>
+    </div>
+    <div>
+      ${games.map((game,index) => `<div style="height:96px;display:flex;align-items:center;gap:18px;border-bottom:1px solid #1e222b;">
+        <div style="width:34px;color:${index < 3 ? '#a3ff12' : '#596171'};font-size:18px;font-weight:900;">${String(index+1).padStart(2,'0')}</div>
+        <div style="width:66px;height:66px;border-radius:14px;overflow:hidden;background:#171b24;flex:none;">
+          ${game.coverImage ? `<img src="${escapeHTML(game.coverImage)}" style="width:100%;height:100%;object-fit:cover;" />` : '<div style="font-size:24px;text-align:center;padding-top:19px;">⌁</div>'}
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHTML(game.name)}</div>
+          <div style="font-size:10px;color:#737c8d;text-transform:uppercase;letter-spacing:1.5px;margin-top:7px;">${escapeHTML(game.platform)}${game.platinado ? ' · 100% COMPLETO' : ''}</div>
+        </div>
+        <div style="text-align:right;"><div style="color:#fcd34d;font-size:19px;font-weight:900;">★ ${game.rating || 0}</div><div style="color:#4f5664;font-size:9px;margin-top:4px;">DE 5</div></div>
+      </div>`).join('')}
+    </div>
+    <div style="display:flex;gap:12px;margin-top:30px;">
+      <div style="flex:1;padding:18px;border:1px solid #252a34;border-radius:16px;"><div style="color:#737c8d;font-size:9px;letter-spacing:1.5px;">JOGOS</div><div style="font-size:25px;font-weight:900;margin-top:5px;">${games.length}</div></div>
+      <div style="flex:1;padding:18px;border:1px solid #252a34;border-radius:16px;"><div style="color:#737c8d;font-size:9px;letter-spacing:1.5px;">NOTA MÉDIA</div><div style="font-size:25px;font-weight:900;margin-top:5px;color:#fcd34d;">${average}</div></div>
+      <div style="flex:1;padding:18px;border:1px solid #252a34;border-radius:16px;"><div style="color:#737c8d;font-size:9px;letter-spacing:1.5px;">PLATINADOS</div><div style="font-size:25px;font-weight:900;margin-top:5px;color:#a3ff12;">${platinum}</div></div>
+    </div>
+    <div style="color:#3f4653;font-size:10px;text-align:center;margin-top:28px;letter-spacing:1px;">CRIADO COM JÁ JOGUEI · ${new Date().getFullYear()}</div>
+  </div>`;
+};
+
+void generateLegacyRankingHTML;

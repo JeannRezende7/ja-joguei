@@ -1,325 +1,90 @@
-import React, { useState, useRef } from 'react';
-import { X, Download, Loader2 } from 'lucide-react';
-import { toPng, toJpeg } from 'html-to-image';
-import {
-  getTopGamesByRating,
-  getTopGamesByYear,
-  getPlatinadosGames,
-  getAvailableYears,
-  generateRankingHTML,
-  getRecentGames,
-  getGamesByStatus
-} from '../utils/exportUtils';
+import React, { useRef, useState } from 'react';
+import { CalendarDays, Check, Download, Gamepad2, History, Loader2, Medal, Star, Trophy, X } from 'lucide-react';
+import { toPng } from 'html-to-image';
+import { getAvailableYears, getGamesByStatus, getPlatinadosGames, getRecentGames, getTopGamesByRating, getTopGamesByYear, generateRankingHTML } from '../utils/exportUtils';
 
-const EXPORT_OPTIONS = [
-  { value: 'platinados', emoji: '🏆', title: 'Platinados', subtitle: '100% completos', accent: 'border-amber-500 bg-amber-500/10' },
-  { value: 'rating', emoji: '⭐', title: 'Melhor Avaliados', subtitle: 'Por nota', accent: 'border-violet-500 bg-violet-500/10' },
-  { value: 'year', emoji: '📅', title: 'Por Ano', subtitle: 'Escolha o ano', accent: 'border-blue-500 bg-blue-500/10' },
-  { value: 'recent', emoji: '🆕', title: 'Recém Adicionados', subtitle: 'Últimos jogos', accent: 'border-emerald-500 bg-emerald-500/10' },
-  { value: 'status', emoji: '🎮', title: 'Por Status', subtitle: 'Jogando, etc', accent: 'border-indigo-500 bg-indigo-500/10' },
+const TYPES = [
+  { value:'rating', label:'Melhores', icon:Star },
+  { value:'platinados', label:'Platinados', icon:Trophy },
+  { value:'recent', label:'Recentes', icon:History },
+  { value:'year', label:'Por ano', icon:CalendarDays },
+  { value:'status', label:'Por status', icon:Gamepad2 }
 ];
 
 const ExportModal = ({ games, onClose }) => {
-  const [exportType, setExportType] = useState('platinados');
-  const [selectedYear, setSelectedYear] = useState('');
-  const [selectedStatus, setSelectedStatus] = useState('playing');
-  const [isExporting, setIsExporting] = useState(false);
-  const [showRenderPreview, setShowRenderPreview] = useState(false);
+  const [type, setType] = useState('rating');
+  const [year, setYear] = useState('');
+  const [status, setStatus] = useState('playing');
+  const [exporting, setExporting] = useState(false);
+  const [feedback, setFeedback] = useState('');
   const previewRef = useRef(null);
+  const years = getAvailableYears(games);
 
-  const availableYears = getAvailableYears(games);
+  const selected = type === 'rating' ? getTopGamesByRating(games,10)
+    : type === 'platinados' ? getPlatinadosGames(games,10)
+    : type === 'recent' ? getRecentGames(games,10)
+    : type === 'year' ? (year ? getTopGamesByYear(games,year,10) : [])
+    : getGamesByStatus(games,status,10);
 
-  const getGamesForExport = () => {
-    switch (exportType) {
-      case 'platinados':
-        return getPlatinadosGames(games, 10);
-      case 'rating':
-        return getTopGamesByRating(games, 10);
-      case 'year':
-        return selectedYear ? getTopGamesByYear(games, selectedYear, 10) : [];
-      case 'recent':
-        return getRecentGames(games, 10);
-      case 'status':
-        return getGamesByStatus(games, selectedStatus, 10);
-      default:
-        return [];
-    }
-  };
+  const title = type === 'rating' ? 'Meus jogos favoritos'
+    : type === 'platinados' ? 'Hall dos platinados'
+    : type === 'recent' ? 'Jogos recentes'
+    : type === 'year' ? `Meu ano em jogos · ${year}`
+    : status === 'playing' ? 'Jogando agora'
+    : status === 'completed' ? 'Jogos finalizados'
+    : status === 'backlog' ? 'Meu backlog' : 'Jogos abandonados';
 
-  const getTitle = () => {
-    switch (exportType) {
-      case 'platinados':
-        return 'MEU TOP 10 - PLATINADOS 🏆';
-      case 'rating':
-        return 'MEU TOP 10 - MELHOR AVALIADOS';
-      case 'year':
-        return `MEU TOP 10 - ${selectedYear || 'ANO'}`;
-      case 'recent':
-        return 'RECÉM ADICIONADOS 🆕';
-      case 'status':
-        return `MEU TOP 10 - ${selectedStatus === 'playing' ? 'JOGANDO AGORA 🎮' : selectedStatus === 'completed' ? 'COMPLETADOS ✅' : selectedStatus === 'backlog' ? 'BACKLOG 📚' : 'ABANDONADOS ❌'}`;
-      default:
-        return 'MEU TOP 10';
-    }
-  };
-
-  const downloadImage = (dataUrl, filename) => {
-    const link = document.createElement('a');
-    link.download = filename;
-    link.href = dataUrl;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const handleExport = async () => {
-    if (!previewRef.current) {
-      alert('Erro: Elemento não encontrado');
-      return;
-    }
-
-    setIsExporting(true);
-    setShowRenderPreview(true);
-
-    const filename = `ja-joguei-top10-${exportType}${selectedYear ? '-' + selectedYear : ''}.png`;
-
+  const exportImage = async () => {
+    if (!previewRef.current || !selected.length) return;
+    setExporting(true); setFeedback('');
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      const images = previewRef.current.querySelectorAll('img');
-      await Promise.all(
-        Array.from(images).map(img => {
-          if (img.complete) return Promise.resolve();
-          return new Promise((resolve) => {
-            img.onload = resolve;
-            img.onerror = resolve;
-            setTimeout(resolve, 5000);
-          });
-        })
-      );
-
-      const dataUrl = await toPng(previewRef.current, {
-        quality: 0.95,
-        pixelRatio: 2,
-        backgroundColor: '#1e1b4b',
-        cacheBust: true,
-        width: 800,
-        height: previewRef.current.scrollHeight,
-        style: {
-          transform: 'scale(1)',
-          transformOrigin: 'top left',
-          width: '800px'
-        }
-      });
-
-      if (!dataUrl || dataUrl === 'data:,' || dataUrl.length < 100) {
-        throw new Error('Imagem vazia gerada');
-      }
-
-      downloadImage(dataUrl, filename);
-      alert('✅ Ranking exportado com sucesso!');
-
+      await Promise.all(Array.from(previewRef.current.querySelectorAll('img')).map(image => image.complete ? Promise.resolve() : new Promise(resolve => { image.onload=resolve; image.onerror=resolve; })));
+      const data = await toPng(previewRef.current, { pixelRatio:2, cacheBust:true, backgroundColor:'#080a0f', width:800, height:previewRef.current.scrollHeight });
+      const link=document.createElement('a'); link.download=`ja-joguei-${type}${year ? `-${year}` : ''}.png`; link.href=data; link.click();
+      setFeedback('Ranking baixado com sucesso.');
     } catch (error) {
-      console.error('Erro:', error);
-
-      try {
-        const dataUrl = await toJpeg(previewRef.current, {
-          quality: 0.95,
-          pixelRatio: 2,
-          backgroundColor: '#1e1b4b',
-          width: 800,
-          height: previewRef.current.scrollHeight,
-        });
-
-        if (!dataUrl || dataUrl === 'data:,' || dataUrl.length < 100) {
-          throw new Error('Falha na geração');
-        }
-
-        downloadImage(dataUrl.replace('image/jpeg', 'image/png'), filename);
-        alert('✅ Ranking exportado com sucesso!');
-
-      } catch (retryError) {
-        console.error('Falha total:', retryError);
-        alert('❌ Erro ao exportar. Tente:\n\n1. Fechar e reabrir o modal\n2. Usar navegador Chrome\n3. Verificar se as imagens carregaram');
-      }
-    } finally {
-      setIsExporting(false);
-      setShowRenderPreview(false);
-    }
+      console.error(error);
+      setFeedback('Não foi possível gerar a imagem. Verifique as capas e tente novamente.');
+    } finally { setExporting(false); }
   };
 
-  const gamesToExport = getGamesForExport();
+  return <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex sm:items-center sm:justify-center sm:p-5">
+    <div className="w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-5xl bg-[#0e1118] sm:rounded-[30px] border border-white/[0.09] overflow-y-auto">
+      <header className="sticky top-0 z-20 bg-[#0e1118]/90 backdrop-blur-xl border-b border-white/[0.07] px-5 sm:px-7 h-16 flex items-center justify-between">
+        <div><h2 className="font-extrabold">Criar ranking</h2><p className="hidden sm:block text-[10px] text-slate-500 mt-0.5">Transforme sua coleção em uma imagem para compartilhar</p></div>
+        <button onClick={onClose} disabled={exporting} className="icon-button"><X className="w-4 h-4" /></button>
+      </header>
 
-  return (
-    <div className="fixed inset-0 bg-black/70 z-50 flex sm:items-center sm:justify-center sm:p-4 overflow-y-auto">
-      <div className="bg-slate-900 w-full min-h-full sm:min-h-0 sm:rounded-2xl sm:border sm:border-slate-800 sm:max-w-4xl sm:max-h-[90vh] overflow-y-auto">
-        <div className="sticky top-0 z-10 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-4 flex justify-between items-center">
-          <h2 className="text-lg font-bold text-white">📊 Exportar Ranking</h2>
-          <button onClick={onClose} className="text-slate-400 active:text-white p-1" disabled={isExporting}>
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        <div className="p-4">
-          <div className="mb-5">
-            <label className="block text-slate-300 mb-3 font-medium text-sm">Escolha o tipo de ranking:</label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              {EXPORT_OPTIONS.map(opt => (
-                <button
-                  key={opt.value}
-                  onClick={() => setExportType(opt.value)}
-                  disabled={isExporting}
-                  className={`p-3 rounded-lg border transition disabled:opacity-50 text-left ${
-                    exportType === opt.value ? opt.accent : 'border-slate-800 bg-slate-800/50 active:border-slate-700'
-                  }`}
-                >
-                  <div className="text-xl mb-1">{opt.emoji}</div>
-                  <div className="text-white font-semibold text-sm">{opt.title}</div>
-                  <div className="text-slate-500 text-xs">{opt.subtitle}</div>
-                </button>
-              ))}
-            </div>
+      <div className="grid lg:grid-cols-[310px_1fr]">
+        <aside className="p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-white/[0.07]">
+          <p className="eyebrow mb-3">1 · Escolha a lista</p>
+          <div className="grid grid-cols-2 lg:grid-cols-1 gap-2">
+            {TYPES.map(({ value,label,icon:Icon }) => <button key={value} onClick={() => setType(value)} className={`p-3 rounded-2xl border flex items-center gap-3 text-left transition ${type === value ? 'border-lime-400/30 bg-lime-400/[0.08] text-white' : 'border-white/[0.07] bg-white/[0.025] text-slate-500 hover:text-slate-300'}`}><Icon className={`w-4 h-4 ${type === value ? 'text-lime-400' : ''}`} /><span className="text-xs font-bold">{label}</span>{type === value && <Check className="w-3.5 h-3.5 text-lime-400 ml-auto" />}</button>)}
           </div>
 
-          {exportType === 'year' && (
-            <div className="mb-5">
-              <label className="block text-slate-300 mb-2 font-medium text-sm">Selecione o ano:</label>
-              <select
-                value={selectedYear}
-                onChange={(e) => setSelectedYear(e.target.value)}
-                disabled={isExporting}
-                className="input-field disabled:opacity-50"
-                style={{ colorScheme: 'dark' }}
-              >
-                <option value="">Escolha um ano</option>
-                {availableYears.map(year => (
-                  <option key={year} value={year}>{year}</option>
-                ))}
-              </select>
-            </div>
-          )}
+          {type === 'year' && <select value={year} onChange={e => setYear(e.target.value)} className="input-field mt-4"><option value="">Selecione o ano</option>{years.map(item => <option key={item}>{item}</option>)}</select>}
+          {type === 'status' && <select value={status} onChange={e => setStatus(e.target.value)} className="input-field mt-4"><option value="playing">Jogando agora</option><option value="completed">Finalizados</option><option value="backlog">Backlog</option><option value="dropped">Abandonados</option></select>}
 
-          {exportType === 'status' && (
-            <div className="mb-5">
-              <label className="block text-slate-300 mb-2 font-medium text-sm">Selecione o status:</label>
-              <select
-                value={selectedStatus}
-                onChange={(e) => setSelectedStatus(e.target.value)}
-                disabled={isExporting}
-                className="input-field disabled:opacity-50"
-                style={{ colorScheme: 'dark' }}
-              >
-                <option value="playing">🎮 Jogando Agora</option>
-                <option value="completed">✅ Completados</option>
-                <option value="backlog">📚 Backlog</option>
-                <option value="dropped">❌ Abandonados</option>
-              </select>
-            </div>
-          )}
+          <div className="hidden lg:block mt-7 pt-6 border-t border-white/[0.07]">
+            <p className="eyebrow mb-3">2 · Exporte</p>
+            <button onClick={exportImage} disabled={exporting || !selected.length} className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 text-sm">{exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}{exporting ? 'Criando imagem...' : 'Baixar PNG'}</button>
+            <p className="text-[10px] text-slate-600 text-center mt-3">Imagem em alta resolução, pronta para compartilhar.</p>
+          </div>
+        </aside>
 
-          {gamesToExport.length > 0 && (
-            <div
-              style={{
-                position: showRenderPreview ? 'fixed' : 'absolute',
-                left: showRenderPreview ? '50%' : '-9999px',
-                top: showRenderPreview ? '50%' : '-9999px',
-                transform: showRenderPreview ? 'translate(-50%, -50%)' : 'none',
-                zIndex: showRenderPreview ? 9999 : -1,
-                width: '800px',
-                maxHeight: showRenderPreview ? '90vh' : 'none',
-                overflow: showRenderPreview ? 'auto' : 'visible',
-                backgroundColor: showRenderPreview ? '#1e1b4b' : 'transparent',
-                padding: showRenderPreview ? '20px' : '0',
-                borderRadius: showRenderPreview ? '10px' : '0',
-                boxShadow: showRenderPreview ? '0 0 50px rgba(0,0,0,0.5)' : 'none'
-              }}
-            >
-              <div
-                ref={previewRef}
-                dangerouslySetInnerHTML={{
-                  __html: generateRankingHTML(gamesToExport, getTitle())
-                }}
-              />
-              {showRenderPreview && (
-                <div className="mt-4 text-center text-white text-lg">
-                  <Loader2 className="w-8 h-8 animate-spin inline-block" />
-                  <p className="mt-2">Gerando imagem...</p>
-                  <p className="text-sm text-slate-300">Aguarde alguns segundos</p>
-                </div>
-              )}
-            </div>
-          )}
-
-          {gamesToExport.length > 0 ? (
-            <>
-              <div className="mb-5 surface p-4">
-                <h3 className="text-white font-semibold mb-3 text-sm">Resumo da Exportação</h3>
-                <div className="grid grid-cols-3 gap-3 text-center">
-                  <div className="bg-slate-800/70 rounded-lg p-3">
-                    <div className="text-xl font-bold text-violet-400">{gamesToExport.length}</div>
-                    <div className="text-slate-400 text-xs">Jogos</div>
-                  </div>
-                  <div className="bg-slate-800/70 rounded-lg p-3">
-                    <div className="text-xl font-bold text-amber-400">
-                      {(gamesToExport.reduce((acc, g) => acc + g.rating, 0) / gamesToExport.length).toFixed(1)}
-                    </div>
-                    <div className="text-slate-400 text-xs">Nota Média</div>
-                  </div>
-                  <div className="bg-slate-800/70 rounded-lg p-3">
-                    <div className="text-xl font-bold text-emerald-400">
-                      {gamesToExport.filter(g => g.platinado).length}
-                    </div>
-                    <div className="text-slate-400 text-xs">Platinados</div>
-                  </div>
-                </div>
-
-                <div className="mt-3 p-2.5 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-                  <p className="text-blue-300 text-xs text-center">
-                    A imagem será gerada em 800px • aguarde alguns segundos após clicar
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3 pb-safe">
-                <button
-                  onClick={handleExport}
-                  disabled={isExporting}
-                  className="btn-primary flex-1 py-3.5 flex items-center justify-center gap-2 text-sm"
-                >
-                  {isExporting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      Gerando imagem...
-                    </>
-                  ) : (
-                    <>
-                      <Download className="w-4 h-4" />
-                      Gerar e Baixar PNG
-                    </>
-                  )}
-                </button>
-                <button
-                  onClick={onClose}
-                  disabled={isExporting}
-                  className="btn-secondary px-6 py-3.5 text-sm disabled:opacity-50"
-                >
-                  Cancelar
-                </button>
-              </div>
-            </>
-          ) : (
-            <div className="text-center py-12 text-slate-500 text-sm">
-              {exportType === 'year' && !selectedYear
-                ? '📅 Selecione um ano para continuar'
-                : exportType === 'platinados'
-                ? '🏆 Você ainda não tem jogos platinados. Marque jogos como 100% completos para aparecerem aqui!'
-                : '❌ Nenhum jogo encontrado para este filtro'}
-            </div>
-          )}
-        </div>
+        <main className="p-5 sm:p-7 min-w-0">
+          <div className="flex items-end justify-between gap-4 mb-5"><div><p className="eyebrow mb-1">Prévia da lista</p><h3 className="text-xl sm:text-2xl font-extrabold">{title}</h3></div><span className="text-xs font-bold text-slate-500">{selected.length}/10 jogos</span></div>
+          {selected.length ? <div className="space-y-2">
+            {selected.map((game,index) => <div key={game.id} className="flex items-center gap-3 p-2.5 rounded-2xl border border-white/[0.07] bg-white/[0.025]"><span className={`w-8 text-center text-sm font-extrabold ${index < 3 ? 'text-lime-400' : 'text-slate-600'}`}>{String(index+1).padStart(2,'0')}</span><div className="w-12 h-12 rounded-xl overflow-hidden bg-white/5 shrink-0">{game.coverImage ? <img src={game.coverImage} alt="" className="w-full h-full object-cover" /> : <Medal className="w-5 h-5 m-3.5 text-slate-700" />}</div><div className="min-w-0 flex-1"><div className="font-bold text-sm truncate">{game.name}</div><div className="text-[10px] text-slate-600 mt-0.5">{game.platform}</div></div><div className="flex items-center gap-1 text-xs font-bold text-amber-300"><Star className="w-3 h-3 fill-current" />{game.rating}</div></div>)}
+          </div> : <div className="min-h-64 grid place-items-center border border-dashed border-white/[0.1] rounded-[24px] text-center p-6"><div><Medal className="w-8 h-8 text-slate-700 mx-auto mb-3" /><p className="font-bold text-slate-400">Nada para exportar</p><p className="text-xs text-slate-600 mt-1">{type === 'year' && !year ? 'Selecione um ano para montar a lista.' : 'Essa categoria ainda não possui jogos.'}</p></div></div>}
+          {feedback && <div className={`mt-4 p-3 rounded-xl text-xs font-bold ${feedback.includes('sucesso') ? 'bg-emerald-400/10 text-emerald-300' : 'bg-red-400/10 text-red-300'}`}>{feedback}</div>}
+        </main>
       </div>
-    </div>
-  );
-};
 
+      <div className="lg:hidden sticky bottom-0 p-4 bg-[#0e1118]/95 backdrop-blur border-t border-white/[0.07] pb-[calc(16px+env(safe-area-inset-bottom))]"><button onClick={exportImage} disabled={exporting || !selected.length} className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 text-sm">{exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}{exporting ? 'Criando imagem...' : 'Baixar ranking em PNG'}</button></div>
+
+      <div className="fixed -left-[9999px] top-0 w-[800px]"><div ref={previewRef} dangerouslySetInnerHTML={{ __html:generateRankingHTML(selected,title) }} /></div>
+    </div>
+  </div>;
+};
 export default ExportModal;
