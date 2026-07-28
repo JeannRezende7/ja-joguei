@@ -538,6 +538,355 @@ Mostrar jogos com informações incompletas:
 - Sem data de finalização.
 
 
+41. WIDGET NA TELA INICIAL (ANDROID) [PENDENTE]
+
+Oferecer um widget ou atalho instalável na tela inicial do Android, mostrando
+o jogo em andamento e um botão direto para "Continuar jogando" ou registrar
+uma sessão, sem precisar abrir o app inteiro.
+
+
+42. LEMBRETE DE RETOMADA [PENDENTE]
+
+Enviar uma notificação local discreta quando um jogo marcado como "Jogando"
+fica muito tempo sem atualização, convidando o usuário a continuar ou mover
+o jogo para o backlog.
+
+
+43. ASSISTENTE "O QUE EU JOGO AGORA?" [PENDENTE]
+
+Criar um pequeno questionário (tempo disponível, humor, plataforma) que
+sugere um jogo da própria biblioteca com base nas respostas. Diferente da
+Roletinha do Backlog, que é puramente aleatória.
+
+
+44. JOGOS RELACIONADOS [PENDENTE]
+
+Permitir vincular um jogo a DLCs, remasters ou sequências já cadastrados,
+formando um agrupamento visual dentro da biblioteca.
+
+
+45. IMPORTAÇÃO DIRETA DE LOJAS [PENDENTE]
+
+Complementar a importação por CSV/JSON com uma opção de importar a
+biblioteca a partir de um perfil público de Steam, Xbox ou PSN, revisando
+plataformas e status antes de salvar.
+
+
+46. PERFIS LOCAIS NO MESMO DISPOSITIVO [PENDENTE]
+
+Permitir alternar entre perfis diferentes no mesmo aparelho, para uso
+compartilhado em casa, sem exigir login e logout repetidos.
+
+
+47. TRILHA SONORA AMBIENTE OPCIONAL [PENDENTE]
+
+Adicionar uma música de fundo estilo chiptune, em loop curto, desativada por
+padrão e configurável junto com os efeitos sonoros.
+
+
+48. PÔSTER DA ESTANTE [PENDENTE]
+
+Gerar uma imagem única com as capas de vários jogos organizadas como um
+pôster para compartilhar a coleção inteira, complementando o cartão
+individual de jogo.
+
+
+49. MODO APRESENTAÇÃO [PENDENTE]
+
+Oferecer uma visualização em tela cheia, no estilo slideshow da estante
+pixel, pensada para exibir a coleção em um monitor ou TV.
+
+
+50. REGISTRO DE COM QUEM JOGOU [PENDENTE]
+
+Campo opcional para anotar amigos ou familiares em sessões cooperativas ou
+split-screen, sem depender de contas ou rede social.
+
+
+51. SUGESTÃO AUTOMÁTICA DE TAGS [PENDENTE]
+
+Ao cadastrar um jogo pela busca, sugerir tags com base no gênero retornado
+pela API, deixando o usuário apenas confirmar ou ajustar.
+
+
+52. STREAK DE CONSTÂNCIA [PENDENTE]
+
+Contar dias seguidos com ao menos uma sessão ou atualização registrada,
+como um indicador pessoal simples, sem ranking público.
+
+
+53. COMPARAR DOIS JOGOS [PENDENTE]
+
+Exibir dois jogos lado a lado com nota, tempo jogado, plataforma e status,
+para ajudar a decidir qual priorizar.
+
+
+54. PAINEL DE JOGOS ESQUECIDOS [PENDENTE]
+
+Destacar jogos marcados como "Jogando" que não recebem atualização há muito
+tempo, com atalho para retomar ou mover ao backlog.
+
+
+55. COMPARTILHAR PARA ADICIONAR (WEB SHARE TARGET) [PENDENTE]
+
+Registrar o app como destino de compartilhamento no Android, permitindo
+enviar um link ou nome de jogo de outro aplicativo direto para o fluxo de
+adicionar jogo do Já Joguei.
+
+
+56. EDITORA E DESENVOLVEDORA [PENDENTE]
+
+Adicionar campos opcionais de editora e desenvolvedora, com filtro por
+biblioteca.
+
+
+57. ANO DE LANÇAMENTO E FILTRO POR DÉCADA [PENDENTE]
+
+Registrar o ano de lançamento do jogo e permitir filtrar a biblioteca por
+década (anos 90, 2000, 2010...).
+
+
+58. INTERFACE MULTILÍNGUE [PENDENTE]
+
+Oferecer alternância entre português e inglês na interface, mantendo os
+dados do usuário inalterados.
+
+
+59. FORMA DE AQUISIÇÃO [PENDENTE]
+
+Registrar como o jogo foi obtido: comprado, assinatura (ex: Game Pass),
+emprestado, digital ou físico.
+
+
+60. CUSTO E VALOR POR HORA JOGADA [PENDENTE]
+
+Permitir informar o preço pago pelo jogo e calcular automaticamente o valor
+por hora com base no tempo jogado registrado.
+
+
+61. LINK EXTERNO OPCIONAL [PENDENTE]
+
+Adicionar um campo de link livre por jogo, para guias, trilha sonora ou
+anotações externas, sem integração automática.
+
+
+62. AVALIAÇÃO POR CATEGORIAS [PENDENTE]
+
+Substituir a nota única por notas separadas de gameplay, história, trilha
+sonora e arte, mantendo uma média geral.
+
+
+63. MOTIVO DE ABANDONO [PENDENTE]
+
+Ao marcar um jogo como abandonado, permitir registrar um motivo curto, para
+consulta pessoal futura.
+
+
+64. CLASSIFICAÇÃO INDICATIVA [PENDENTE]
+
+Registrar a classificação etária do jogo como informação de referência.
+
+
+65. LINHA DO TEMPO DA BIBLIOTECA [PENDENTE]
+
+Criar uma visualização cronológica dos jogos por data de início ou
+finalização, complementando o calendário.
+
+
+66. AGRUPAMENTO POR FRANQUIA [PENDENTE]
+
+Agrupar automaticamente jogos da mesma franquia ou série na biblioteca.
+
+
+67. FIXAR JOGOS NO TOPO [PENDENTE]
+
+Permitir fixar manualmente jogos específicos no topo da biblioteca.
+
+
+68. ARQUIVAR SEM EXCLUIR [PENDENTE]
+
+Permitir arquivar um jogo para tirá-lo da lista principal sem apagar seus
+dados, podendo desarquivar depois.
+
+
+69. MODO BIBLIOTECA COMPACTA [PENDENTE]
+
+Oferecer uma visualização somente com texto, sem capas, útil para conexões
+lentas ou preferência pessoal.
+
+
+70. FILTRO DE JOGOS CURTOS [PENDENTE]
+
+Filtrar a biblioteca por tempo estimado de conclusão, para escolher jogos
+rápidos em sessões curtas.
+
+
+71. SUGESTÃO POR SIMILARIDADE DE TAGS [PENDENTE]
+
+Sugerir o próximo jogo com base em tags parecidas com jogos já bem avaliados
+pelo usuário.
+
+
+72. TIMER FLUTUANTE DE SESSÃO [PENDENTE]
+
+Exibir um cronômetro flutuante e minimizável enquanto uma sessão de jogo
+está em andamento.
+
+
+73. RESUMO SEMANAL DE TEMPO JOGADO [PENDENTE]
+
+Mostrar um resumo em texto simples do tempo jogado na semana, sem depender
+de gráficos.
+
+
+74. META DE HORAS SEMANAIS [PENDENTE]
+
+Permitir definir uma meta pessoal de horas por semana e acompanhar o
+progresso de forma simples.
+
+
+75. LEMBRETE DE BACKLOG ESQUECIDO [PENDENTE]
+
+Destacar jogos comprados e nunca iniciados, parados no backlog há muito
+tempo.
+
+
+76. ANIVERSÁRIO DE FINALIZAÇÃO [PENDENTE]
+
+Notificar quando se completa um ano desde a finalização de um jogo
+("há 1 ano você zerou X").
+
+
+77. VERIFICAÇÃO DE INTEGRIDADE DOS DADOS [PENDENTE]
+
+Detectar registros com campos corrompidos ou inconsistentes e sugerir
+correção.
+
+
+78. EXPORTAÇÃO EM PDF [PENDENTE]
+
+Adicionar exportação em PDF como alternativa ao CSV/JSON já previstos.
+
+
+79. LOG DE EDIÇÕES POR JOGO [PENDENTE]
+
+Registrar um histórico simples de alterações de nota, comentário e outros
+campos de um jogo, além do histórico de status.
+
+
+80. MODO LEITURA TEMPORÁRIO [PENDENTE]
+
+Permitir travar temporariamente a edição da biblioteca, útil ao exibir o
+app em uma tela compartilhada ou TV.
+
+
+81. NAVEGAÇÃO POR TECLADO ENTRE JOGOS [PENDENTE]
+
+Na tela de detalhes, permitir avançar e voltar entre jogos da biblioteca
+usando as setas do teclado.
+
+
+82. PRÉ-VISUALIZAÇÃO RÁPIDA [PENDENTE]
+
+Ao pressionar e segurar um card, mostrar um resumo rápido em popup sem abrir
+a tela de detalhes completa.
+
+
+83. MODO COMPACTO PARA UMA MÃO [PENDENTE]
+
+Reorganizar elementos principais mais próximos da parte inferior da tela no
+celular, facilitando o uso com uma mão.
+
+
+84. EDITOR SIMPLES DE CAPA [PENDENTE]
+
+Permitir recortar e ajustar o enquadramento de uma capa customizada antes
+de salvar.
+
+
+85. LINK DIRETO PARA A LOJA [PENDENTE]
+
+Na tela de detalhes, oferecer um atalho para abrir a página do jogo na loja
+correspondente (Steam, PSN, Xbox).
+
+
+86. ATALHO PARA A FICHA DO JOGO [PENDENTE]
+
+Permitir abrir a ficha completa do jogo na fonte de busca usada pelo app,
+direto da tela de detalhes.
+
+
+87. TOUR GUIADO NA PRIMEIRA ABERTURA [PENDENTE]
+
+Apresentar uma introdução curta e opcional explicando as principais telas
+do app na primeira vez que o usuário entra.
+
+
+88. CENTRAL DE DICAS [PENDENTE]
+
+Criar uma seção simples de perguntas frequentes e dicas de uso dentro do
+próprio app.
+
+
+89. REORDENAÇÃO MANUAL POR ARRASTAR [PENDENTE]
+
+Permitir reordenar jogos manualmente por arrastar e soltar em listas
+personalizadas e na fila "Jogar em seguida".
+
+
+90. ÍCONE DE PLATAFORMA CUSTOMIZÁVEL [PENDENTE]
+
+Permitir escolher ou enviar um ícone próprio para representar cada
+plataforma cadastrada.
+
+
+91. PAPEL DE PAREDE PIXEL ALTERNATIVO [PENDENTE]
+
+Oferecer fundos alternativos em estilo pixel art para personalizar a
+aparência do app.
+
+
+92. RESUMO MENSAL EM TEXTO [PENDENTE]
+
+Gerar um resumo curto do mês (jogos finalizados, horas jogadas, destaque do
+mês), em formato de texto simples.
+
+
+93. DIVERSIDADE DE GÊNEROS JOGADOS [PENDENTE]
+
+Mostrar quantos gêneros diferentes o usuário jogou em um período, como
+indicador simples de variedade.
+
+
+94. ALERTA DE POSSÍVEL DUPLICATA AO ADICIONAR [PENDENTE]
+
+Durante o cadastro, avisar se já existe um jogo com nome parecido na
+biblioteca, antes de salvar.
+
+
+95. GALERIA DE SCREENSHOTS PESSOAIS [PENDENTE]
+
+Permitir anexar algumas capturas de tela pessoais a um jogo, além da capa
+oficial.
+
+
+96. CONFIRMAÇÃO AO SAIR SEM SALVAR [PENDENTE]
+
+Avisar o usuário ao tentar fechar um formulário com alterações não salvas.
+
+
+97. VALIDAÇÃO DE LINK DE CAPA [PENDENTE]
+
+Verificar e mostrar uma prévia da imagem antes de salvar uma URL manual de
+capa, avisando se o link estiver inválido.
+
+
+98. LIXEIRA TEMPORÁRIA [PENDENTE]
+
+Manter jogos excluídos em uma lixeira por um período antes da exclusão
+definitiva, complementando o "Desfazer" imediato.
+
+
 12. PRIORIDADE SUGERIDA PARA AS NOVAS IDEIAS
 --------------------------------------------
 
