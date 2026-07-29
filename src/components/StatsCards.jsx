@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, Gamepad2, Trophy, CheckCircle2, Play, ListPlus } from 'lucide-react';
+import { Star, Gamepad2, Trophy, CheckCircle2, Play, ListPlus, Heart } from 'lucide-react';
 
 const StatsCards = ({ stats, games }) => {
   const platinum = games.filter(game => game.platinado).length;
@@ -10,11 +10,12 @@ const StatsCards = ({ stats, games }) => {
     { label:'Jogando', value:stats.playing, icon:Play, color:'text-sky-300', bg:'bg-sky-400/10' },
     { label:'Nota média', value:stats.avgRating, icon:Star, color:'text-amber-300', bg:'bg-amber-400/10' },
     { label:'Platinados', value:platinum, icon:Trophy, color:'text-lime-300', bg:'bg-lime-400/10' },
+    { label:'Favoritos', value:stats.favorites || 0, icon:Heart, color:'text-pink-300', bg:'bg-pink-400/10' },
     { label:'No backlog', value:backlog, icon:ListPlus, color:'text-violet-300', bg:'bg-violet-400/10' }
   ];
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
+    <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-7 gap-3">
       {items.map(({ label, value, icon:Icon, color, bg }) => (
         <div key={label} className="retro-stat surface p-4 sm:p-5 hover:border-white/[0.14] transition">
           <div className={`w-9 h-9 rounded-xl grid place-items-center ${bg} ${color} mb-4`}><Icon className="w-4 h-4" /></div>

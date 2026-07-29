@@ -88,3 +88,11 @@ button { touch-action:manipulation; }
 .animate-fadeIn { animation:fadeIn .25s ease-out; }
 .animate-slideUp { animation:slideUp .25s ease-out; }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+:focus-visible { outline:2px solid var(--brand); outline-offset:2px; border-radius:2px; }
+.progress-track { @apply w-full h-2 rounded-full bg-white/[0.08] overflow-hidden; }
+.progress-fill { @apply h-full bg-lime-400 rounded-full transition-[width]; }
+.skeleton { position:relative; overflow:hidden; background:#171b24; }
+.skeleton::after { content:""; position:absolute; inset:0; transform:translateX(-100%); background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent); animation:skeletonSweep 1.6s infinite; }
+@keyframes skeletonSweep { 100% { transform:translateX(100%); } }
+@media(prefers-reduced-motion:reduce){ .skeleton::after { animation:none; } }

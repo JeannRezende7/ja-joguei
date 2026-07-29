@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, X, Image as ImageIcon, Trophy, Calendar } from 'lucide-react';
+import { Star, X, Image as ImageIcon, Trophy, Calendar, Clock, Percent } from 'lucide-react';
 import { PLATFORMS, STATUSES, TAG_OPTIONS } from '../data/constants';
 
 const GameForm = ({ formData, onChange, onToggleTag }) => {
@@ -148,6 +148,49 @@ const GameForm = ({ formData, onChange, onToggleTag }) => {
                 {formData.platinado ? '🏆 Platinado!' : 'Marcar como platinado'}
               </span>
             </label>
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label className="block text-slate-300 mb-1.5 text-sm font-medium flex items-center gap-1.5">
+              <Clock className="w-4 h-4" /> Tempo jogado <span className="text-slate-500 font-normal">(opcional)</span>
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="number"
+                min="0"
+                value={formData.hoursPlayed ?? ''}
+                onChange={(e) => onChange({ ...formData, hoursPlayed: e.target.value ? Number(e.target.value) : '' })}
+                className="input-field"
+                placeholder="Horas"
+              />
+              <input
+                type="number"
+                min="0"
+                max="59"
+                value={formData.minutesPlayed ?? ''}
+                onChange={(e) => onChange({ ...formData, minutesPlayed: e.target.value ? Number(e.target.value) : '' })}
+                className="input-field"
+                placeholder="Min"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-slate-300 mb-1.5 text-sm font-medium flex items-center gap-1.5">
+              <Percent className="w-4 h-4" /> Progresso {formData.progressPercent ? `· ${formData.progressPercent}%` : ''}
+            </label>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              value={formData.progressPercent || 0}
+              onChange={(e) => onChange({ ...formData, progressPercent: Number(e.target.value) })}
+              className="w-full accent-lime-400 h-[46px]"
+              aria-label="Progresso do jogo em porcentagem"
+            />
           </div>
         </div>
 

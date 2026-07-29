@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { CalendarDays, Check, Download, Gamepad2, History, Loader2, Medal, Star, Trophy, X } from 'lucide-react';
 import { toPng } from 'html-to-image';
 import { getAvailableYears, getGamesByStatus, getPlatinadosGames, getRecentGames, getTopGamesByRating, getTopGamesByYear, generateRankingHTML } from '../utils/exportUtils';
+import { useModalA11y } from '../hooks/useModalA11y';
 
 const TYPES = [
   { value:'rating', label:'Melhores', icon:Star },
@@ -18,6 +19,7 @@ const ExportModal = ({ games, onClose }) => {
   const [exporting, setExporting] = useState(false);
   const [feedback, setFeedback] = useState('');
   const previewRef = useRef(null);
+  const containerRef = useModalA11y(onClose);
   const years = getAvailableYears(games);
 
   const selected = type === 'rating' ? getTopGamesByRating(games,10)
@@ -48,8 +50,8 @@ const ExportModal = ({ games, onClose }) => {
     } finally { setExporting(false); }
   };
 
-  return <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex sm:items-center sm:justify-center sm:p-5">
-    <div className="w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-5xl bg-[#0e1118] sm:rounded-[30px] border border-white/[0.09] overflow-y-auto">
+  return <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex sm:items-center sm:justify-center sm:p-5" role="dialog" aria-modal="true" aria-label="Criar ranking">
+    <div ref={containerRef} tabIndex={-1} className="w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-5xl bg-[#0e1118] sm:rounded-[30px] border border-white/[0.09] overflow-y-auto">
       <header className="sticky top-0 z-20 bg-[#0e1118]/90 backdrop-blur-xl border-b border-white/[0.07] px-5 sm:px-7 h-16 flex items-center justify-between">
         <div><h2 className="font-extrabold">Criar ranking</h2><p className="hidden sm:block text-[10px] text-slate-500 mt-0.5">Transforme sua coleção em uma imagem para compartilhar</p></div>
         <button onClick={onClose} disabled={exporting} className="icon-button"><X className="w-4 h-4" /></button>

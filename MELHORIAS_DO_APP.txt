@@ -1,381 +1,250 @@
-PROPOSTA DE MELHORIAS — JÁ JOGUEI
-==================================
+ROADMAP DO APLICATIVO — JÁ JOGUEI
+=================================
 
-OBJETIVO PRINCIPAL
-------------------
+OBJETIVO DO PRODUTO
+-------------------
 
-Simplificar o aplicativo em torno de uma ação central:
+O Já Joguei deve ser uma biblioteca pessoal simples para registrar, organizar
+e lembrar experiências com jogos.
+
+A ação principal continua sendo:
 
 "Registrar rapidamente o que estou jogando."
 
-Atualmente, estatísticas, rankings, platinados, jogos ativos, filtros,
-exportação e biblioteca aparecem com muita importância ao mesmo tempo.
-Todos esses recursos são úteis, mas juntos deixam a experiência complexa.
+Novos recursos não devem transformar o aplicativo em rede social, obrigação
+diária ou formulário complexo. Recursos avançados devem ser opcionais e
+aparecer somente quando forem procurados.
 
 
-1. NOVA TELA INICIAL [CONCLUÍDO]
---------------------
+O QUE JÁ FOI ENTREGUE
+---------------------
 
-Criar uma tela inicial mais leve e pessoal, contendo:
-
-- Saudação ao usuário.
-- Seção "Continuar jogando", com no máximo três jogos.
-- Botão de destaque "Adicionar jogo".
-- Resumo curto: jogando, finalizados e backlog.
-- Atividade recente.
-
-A biblioteca completa, gráficos e rankings não precisam aparecer nessa tela.
-
-
-2. BIBLIOTECA [CONCLUÍDO — BASE IMPLEMENTADA]
--------------
-
-Transformar a biblioteca na principal tela de consulta:
-
-- Busca sempre visível.
-- Filtros rápidos:
-  - Todos
-  - Jogando
-  - Backlog
-  - Finalizados
-- Ordenação por:
-  - Adicionados recentemente
-  - Nome
-  - Nota
-- Alternância entre visualização em grade e lista.
-- Filtros avançados escondidos em um painel.
-
-No celular, considerar cards horizontais ou uma única coluna. Duas capas por
-linha podem comprimir informações e botões.
-
-
-3. TELA DE DETALHES DO JOGO [CONCLUÍDO]
----------------------------
-
-Atualmente, tocar em um card abre diretamente a edição. É melhor separar
-consulta e alteração.
-
-A nova tela de detalhes deve mostrar:
-
-- Capa e nome do jogo.
-- Status.
-- Plataforma.
-- Nota.
-- Data de conclusão.
-- Comentários.
-- Tags.
-- Progresso.
-- Botão "Editar".
-- Ações rápidas:
-  - Marcar como finalizado
-  - Abandonar
-  - Mover para o backlog
+[CONCLUÍDO] Nova identidade visual retro pixel art.
+[CONCLUÍDO] Tela inicial simplificada.
+[CONCLUÍDO] Biblioteca em uma área exclusiva.
+[CONCLUÍDO] Navegação separada entre Início, Biblioteca e Estatísticas.
+[CONCLUÍDO] Navegação inferior adaptada para Android.
+[CONCLUÍDO] Cadastro rápido com detalhes opcionais.
+[CONCLUÍDO] Visualização de detalhes separada da edição.
+[CONCLUÍDO] Cards responsivos para capas verticais e imagens horizontais.
+[CONCLUÍDO] Busca e filtros rápidos.
+[CONCLUÍDO] Ordenação e filtros persistentes.
+[CONCLUÍDO] Modal personalizado para confirmar exclusão.
+[CONCLUÍDO] Exportação visual de rankings.
+[CONCLUÍDO] Manifest, ícones e estrutura inicial de PWA.
+[CONCLUÍDO] Estatísticas básicas e área de platinados.
+[CONCLUÍDO] Toasts retrô com ações de desfazer (itens 1 e 3).
+[CONCLUÍDO] Confirmação ao sair de um formulário com alterações não salvas (item 2).
+[CONCLUÍDO] Lixeira temporária com restauração e expurgo automático em 30 dias (item 4).
+[CONCLUÍDO] Skeletons de carregamento na biblioteca e nos cartões de estatística (item 5).
+[CONCLUÍDO] Revisão de acessibilidade: foco visível, travamento de foco e Escape nos modais (item 6).
+[CONCLUÍDO] Jogos favoritos e "Salão das Lendas" (item 7).
+[CONCLUÍDO] Progresso percentual opcional (item 8).
+[CONCLUÍDO] Ações rápidas de status na tela de detalhes (item 9).
+[CONCLUÍDO] Histórico de status por jogo (item 10).
+[CONCLUÍDO] Detecção de duplicatas no cadastro (item 11).
+[CONCLUÍDO] Fila "Jogar em seguida" com até 5 jogos e reordenação manual (item 12).
+[CONCLUÍDO] Listas/coleções personalizadas (item 13).
+[CONCLUÍDO] Arquivar jogos sem excluir (item 14).
+[CONCLUÍDO] Modo compacto da biblioteca (item 15).
+[CONCLUÍDO] Diário de jornada com anotações datadas (item 16).
+[CONCLUÍDO] Tempo jogado opcional em horas e minutos (item 17).
+[CONCLUÍDO] Sistema de rejogadas com histórico de finalizações (item 18).
+[CONCLUÍDO] Retrospectiva anual por ano (item 19).
+[CONCLUÍDO] Resumo mensal na tela inicial (item 20).
 
 
-4. FLUXO SIMPLIFICADO PARA ADICIONAR JOGO [CONCLUÍDO]
------------------------------------------
+PONTOS PARCIALMENTE IMPLEMENTADOS
+--------------------------------
 
-Fluxo principal:
+[PARCIAL] Perfil:
 
-1. Pesquisar o nome do jogo.
-2. Selecionar um resultado.
-3. Escolher status e plataforma.
-4. Salvar.
+- Existe uma área básica da conta, mas não uma tela completa de preferências.
 
-Campos opcionais devem ficar dentro de "Mais detalhes":
+[PARCIAL] PWA:
 
-- Nota.
-- Comentário.
-- Data.
-- Tags.
-- URL manual da capa.
-- Platinado/100%.
+- A estrutura existe, mas instalação, atualização e funcionamento offline
+  precisam ser testados em dispositivos reais.
 
-O usuário deve conseguir cadastrar um jogo sem enfrentar um formulário longo.
+[PARCIAL] Estados vazios:
+
+- Existem nas telas principais, mas ainda faltam em alguns filtros e modais.
 
 
-5. PERFIL E ESTATÍSTICAS [CONCLUÍDO — BASE IMPLEMENTADA]
-------------------------
-
-Mover recursos secundários para uma tela de perfil ou resumo:
-
-- Estatísticas gerais.
-- Distribuição por plataforma.
-- Jogos platinados.
-- Rankings.
-- Exportação.
-- Configurações da conta.
-
-Esses recursos continuam disponíveis, mas deixam de competir com a biblioteca.
+AS 25 MELHORIAS RECOMENDADAS
+============================
 
 
-6. NAVEGAÇÃO [CONCLUÍDO]
-------------
-
-Navegação sugerida para celular:
-
-- Início.
-- Biblioteca.
-- Botão central "Adicionar".
-- Estatísticas.
-- Perfil.
-
-No desktop, usar uma barra lateral com as mesmas áreas. Isso cria uma
-experiência adequada para PC, em vez de apenas ampliar a interface mobile.
-
-
-7. MELHORIAS FUNCIONAIS
------------------------
-
-- Favoritos para destacar jogos marcantes.
-- Tempo jogado opcional.
-- Progresso percentual.
-- Separar "Quero jogar" de "Backlog".
-- Histórico de mudanças de status.
-- Ordenação e filtros persistentes. [CONCLUÍDO]
-- Notificações do tipo toast no lugar de alertas do navegador.
-- Modal próprio para confirmar exclusão. [CONCLUÍDO]
-- Skeletons durante carregamentos.
-- Estados vazios com explicações e ações claras.
-- Importação de biblioteca.
-- Exportação de dados e rankings. [CONCLUÍDO — RANKINGS]
-- Instalação como PWA no Android.
-- Funcionamento offline básico com sincronização posterior.
-
-
-8. ACESSIBILIDADE E USABILIDADE
--------------------------------
-
-- Manter áreas de toque com pelo menos 44px.
-- Garantir contraste adequado.
-- Exibir foco visível para quem usa teclado.
-- Usar textos claros nos botões.
-- Evitar depender somente de cores para comunicar status.
-- Respeitar a preferência de redução de movimentos.
-- Garantir que modais funcionem com teclado e leitores de tela.
-
-
-9. O QUE EVITAR NESTE MOMENTO
------------------------------
-
-Evitar adicionar antes da simplificação:
-
-- Rede social.
-- Reviews públicos.
-- Desafios.
-- Muitos gráficos.
-- Gamificação complexa.
-- Recursos que não ajudem diretamente a organizar a biblioteca.
-
-Essas funções podem aumentar a complexidade antes que o núcleo do produto
-esteja simples e agradável.
-
-
-10. ORDEM RECOMENDADA DE IMPLEMENTAÇÃO
+PRIORIDADE 1 — CONFIANÇA E USABILIDADE
 --------------------------------------
 
-Fase 1 — Simplificação principal
+1. TOASTS RETRÔ [CONCLUÍDO]
 
-1. Refazer a navegação. [CONCLUÍDO]
-2. Refazer a tela inicial. [CONCLUÍDO]
-3. Simplificar o fluxo de adicionar jogo. [CONCLUÍDO]
+Substituir todos os alertas nativos por notificações no estilo caixa de
+diálogo pixel art.
 
-Fase 2 — Organização
+Devem existir variações para:
 
-4. Criar uma tela exclusiva para a biblioteca. [CONCLUÍDO]
-5. Criar a tela de detalhes do jogo. [CONCLUÍDO]
-6. Separar visualização e edição. [CONCLUÍDO]
-
-Fase 3 — Recursos secundários
-
-7. Criar a tela de estatísticas/perfil. [CONCLUÍDO — ESTATÍSTICAS]
-8. Melhorar filtros e ordenação. [CONCLUÍDO]
-9. Substituir alertas por toasts e modais.
-
-Fase 4 — Evolução técnica
-
-10. Transformar o app em PWA.
-11. Adicionar funcionamento offline.
-12. Criar importação e backup da biblioteca.
+- Sucesso.
+- Erro.
+- Aviso.
+- Informação.
 
 
-RESULTADO ESPERADO
-------------------
+2. CONFIRMAÇÃO AO SAIR SEM SALVAR [CONCLUÍDO]
 
-O aplicativo deve parecer simples para quem quer apenas cadastrar e consultar
-jogos, mas continuar oferecendo recursos avançados quando o usuário procurar
-por eles.
-
-A prioridade não é adicionar mais funções. A prioridade é organizar as funções
-existentes e mostrar cada uma no momento certo.
+Avisar quando o usuário tentar fechar o cadastro ou a edição depois de alterar
+algum campo.
 
 
-11. NOVAS IDEIAS PARA EVOLUÇÃO
-------------------------------
+3. DESFAZER AÇÕES [CONCLUÍDO]
 
-As sugestões abaixo consideram o estado atual do aplicativo e sua nova
-identidade retro pixel art. Todos os itens estão inicialmente pendentes.
-
-
-1. MODO "ZERANDO AGORA" [PENDENTE]
-
-Criar uma área dedicada ao jogo principal do momento:
-
-- Progresso percentual.
-- Horas jogadas.
-- Última sessão.
-- Próximo objetivo pessoal.
-- Botão rápido para registrar uma nova sessão.
+Após excluir um jogo ou alterar seu status, mostrar uma opção temporária para
+desfazer a ação.
 
 
-2. DIÁRIO DE JORNADA [PENDENTE]
+4. LIXEIRA TEMPORÁRIA [CONCLUÍDO]
 
-Permitir pequenas anotações com data dentro de cada jogo, formando uma linha do
-tempo da experiência do usuário.
-
-Exemplos:
-
-- "Derrotei o primeiro chefe."
-- "Cheguei ao disco 2."
-- "Voltei a jogar depois de três meses."
+Manter jogos excluídos por um período antes da remoção definitiva. A lixeira
+complementa o botão imediato de desfazer.
 
 
-3. ESTANTE PIXEL PERSONALIZÁVEL [PENDENTE]
+5. SKELETONS DE CARREGAMENTO [CONCLUÍDO]
 
-Criar uma visualização alternativa da biblioteca como uma estante de
-cartuchos, caixas ou livros pixelados. Cada plataforma pode usar um formato
-visual diferente.
-
-
-4. CONQUISTAS PESSOAIS [PENDENTE]
-
-Adicionar conquistas internas baseadas no uso do aplicativo:
-
-- Primeiro jogo registrado.
-- Dez jogos finalizados.
-- Primeiro platinado.
-- Cinco plataformas diferentes.
-- Um ano usando o aplicativo.
-
-As conquistas devem ser opcionais e não bloquear recursos.
+Usar blocos pixelados com o formato dos cards e painéis enquanto os dados são
+carregados, evitando mudanças bruscas no layout.
 
 
-5. RETROSPECTIVA ANUAL [PENDENTE]
+6. REVISÃO DE ACESSIBILIDADE [CONCLUÍDO]
 
-Gerar automaticamente um resumo do ano:
+Revisar:
 
-- Quantos jogos foram finalizados.
-- Melhor nota.
-- Plataforma mais usada.
-- Gênero mais jogado.
-- Primeiro e último jogo do ano.
-- Quantidade de platinados.
-
-
-6. COMPARAÇÃO ENTRE ANOS [PENDENTE]
-
-Permitir comparar dois anos lado a lado para mostrar mudanças nos hábitos do
-usuário.
+- Contraste.
+- Tamanho mínimo de toque.
+- Navegação por teclado.
+- Foco visível.
+- Leitores de tela.
+- Travamento de foco nos modais.
+- Preferência de redução de movimentos.
+- Legibilidade das fontes pixeladas.
 
 
-7. ROLETINHA DO BACKLOG [PENDENTE]
+PRIORIDADE 2 — ORGANIZAÇÃO DA BIBLIOTECA
+----------------------------------------
 
-Criar uma roleta pixel art que escolha aleatoriamente um jogo do backlog.
+7. JOGOS FAVORITOS [CONCLUÍDO]
 
-Filtros opcionais:
-
-- Plataforma.
-- Gênero.
-- Tempo estimado.
-- Nota da comunidade.
-
-
-8. FILA "JOGAR EM SEGUIDA" [PENDENTE]
-
-Permitir selecionar até cinco jogos do backlog e organizá-los em uma fila
-manual de prioridade.
-
-
-9. NÍVEIS DE PRIORIDADE [PENDENTE]
-
-Adicionar prioridade aos jogos:
-
-- Quero muito jogar.
-- Jogarei em breve.
-- Sem pressa.
-- Talvez algum dia.
-
-
-10. JOGOS FAVORITOS [PENDENTE]
-
-Permitir favoritar jogos e criar uma galeria especial chamada "Salão das
+Permitir marcar jogos favoritos e reuni-los em uma área chamada "Salão das
 Lendas".
 
 
-11. LISTAS PERSONALIZADAS [PENDENTE]
+8. PROGRESSO PERCENTUAL [CONCLUÍDO]
 
-Permitir criar coleções como:
+Registrar de 0% a 100% para jogos em andamento. O campo deve ser opcional.
 
-- Melhores RPGs.
+
+9. AÇÕES RÁPIDAS DE STATUS [CONCLUÍDO]
+
+Na tela de detalhes, permitir:
+
+- Começar a jogar.
+- Marcar como finalizado.
+- Mover para o backlog.
+- Marcar como abandonado.
+
+Essas ações não devem exigir abrir o formulário completo.
+
+
+10. HISTÓRICO DE STATUS [CONCLUÍDO]
+
+Registrar quando o jogo entrou no backlog, começou a ser jogado, foi
+finalizado ou abandonado.
+
+
+11. DETECÇÃO DE DUPLICATAS [CONCLUÍDO]
+
+Avisar durante o cadastro quando já existir um jogo com nome semelhante.
+Permitir continuar caso seja outra plataforma ou edição.
+
+
+12. FILA "JOGAR EM SEGUIDA" [CONCLUÍDO]
+
+Permitir escolher até cinco jogos do backlog e organizá-los manualmente como
+próximas prioridades.
+
+
+13. LISTAS PERSONALIZADAS [CONCLUÍDO]
+
+Criar coleções próprias, como:
+
 - Jogos da infância.
+- Melhores RPGs.
 - Cooperativos.
-- Para jogar nas férias.
 - Jogos de terror.
+- Para jogar nas férias.
 
 
-12. DESAFIOS PESSOAIS [PENDENTE]
+14. ARQUIVAR SEM EXCLUIR [CONCLUÍDO]
 
-Criar metas privadas e opcionais:
-
-- Finalizar três jogos neste mês.
-- Limpar cinco itens do backlog.
-- Jogar um clássico.
-- Terminar um jogo sem iniciar outro.
+Retirar um jogo da biblioteca principal sem apagar seus dados, permitindo
+restaurá-lo depois.
 
 
-13. CALENDÁRIO DE JOGOS [PENDENTE]
+15. MODO COMPACTO DA BIBLIOTECA [CONCLUÍDO]
 
-Exibir em um calendário os dias em que jogos foram iniciados, atualizados ou
-finalizados.
-
-
-14. REGISTRO DE SESSÕES [PENDENTE]
-
-Permitir iniciar e encerrar uma sessão para registrar automaticamente o tempo
-jogado, sem exigir integração com as plataformas.
+Oferecer uma visualização em lista com menos imagens e maior densidade. É útil
+para bibliotecas grandes e conexões lentas.
 
 
-15. ESTIMATIVA PARA FINALIZAR [PENDENTE]
+PRIORIDADE 3 — MEMÓRIA E ACOMPANHAMENTO
+--------------------------------------
 
-Adicionar uma estimativa pessoal de horas restantes e mostrar uma previsão
-aproximada de conclusão.
+16. DIÁRIO DE JORNADA [CONCLUÍDO]
 
-
-16. HISTÓRICO DE STATUS [PENDENTE]
-
-Registrar quando o jogo entrou no backlog, começou a ser jogado, foi abandonado
-ou finalizado.
+Permitir anotações curtas com data dentro de cada jogo, formando uma linha do
+tempo pessoal da experiência.
 
 
-17. SISTEMA DE REJOGADAS [PENDENTE]
+17. TEMPO JOGADO OPCIONAL [CONCLUÍDO]
 
-Permitir marcar quantas vezes um jogo foi finalizado e manter datas diferentes
-para cada campanha.
-
-
-18. DIFICULDADE E MODO DE JOGO [PENDENTE]
-
-Registrar informações opcionais como:
-
-- Dificuldade escolhida.
-- Campanha solo ou cooperativa.
-- Personagem ou classe utilizada.
-- New Game Plus.
+Registrar manualmente horas e minutos. Não exigir cronômetro ou integração com
+plataformas.
 
 
-19. CARTÃO COMPARTILHÁVEL DE JOGO [PENDENTE]
+18. SISTEMA DE REJOGADAS [CONCLUÍDO]
 
-Além dos rankings, gerar uma imagem individual com:
+Registrar múltiplas finalizações do mesmo jogo, preservando a data de cada
+campanha.
+
+
+19. RETROSPECTIVA ANUAL [CONCLUÍDO]
+
+Gerar um resumo contendo:
+
+- Jogos finalizados.
+- Jogo mais bem avaliado.
+- Plataforma mais usada.
+- Gênero mais jogado.
+- Primeiro e último jogo do ano.
+- Platinados.
+
+
+20. RESUMO MENSAL [CONCLUÍDO]
+
+Mostrar um resumo curto do mês, sem excesso de gráficos:
+
+- Jogos iniciados.
+- Jogos finalizados.
+- Horas registradas.
+- Destaque do mês.
+
+
+PRIORIDADE 4 — DADOS E COMPARTILHAMENTO
+--------------------------------------
+
+21. CARTÃO COMPARTILHÁVEL DE JOGO [PENDENTE]
+
+Gerar uma imagem individual com:
 
 - Capa.
 - Nota.
@@ -385,528 +254,121 @@ Além dos rankings, gerar uma imagem individual com:
 - Selo de platinado.
 
 
-20. TEMAS RETRÔ ALTERNATIVOS [PENDENTE]
+22. IMPORTAÇÃO E BACKUP JSON/CSV [PENDENTE]
 
-Oferecer variações visuais mantendo o layout:
+Permitir:
 
-- Masmorra medieval.
-- Fliperama neon.
-- Console portátil verde.
-- RPG de 16 bits.
-- Terminal monocromático.
+- Exportar toda a biblioteca.
+- Importar um arquivo.
+- Revisar os dados antes de salvar.
+- Identificar possíveis duplicatas.
 
 
-21. CONTROLE DE INTENSIDADE PIXEL [PENDENTE]
+23. PWA E FUNCIONAMENTO OFFLINE [PENDENTE]
 
-Permitir escolher entre:
+Concluir e testar:
 
-- Visual moderno.
-- Retrô leve.
-- Pixel art completo.
+- Instalação no Android e desktop.
+- Cache da interface.
+- Consulta offline da biblioteca.
+- Fila de alterações locais.
+- Sincronização quando a conexão retornar.
+- Aviso de nova versão disponível.
 
-Essa configuração ajuda usuários que preferem maior legibilidade.
 
+PRIORIDADE 5 — DIFERENCIAIS CRIATIVOS
+-------------------------------------
 
-22. EFEITOS SONOROS OPCIONAIS [PENDENTE]
+24. ROLETA DO BACKLOG [PENDENTE]
 
-Adicionar sons discretos para salvar, abrir um painel, concluir um jogo ou
-desbloquear uma conquista. O som deve vir desativado por padrão.
+Escolher aleatoriamente um jogo do backlog.
 
+Filtros opcionais:
 
-23. ANIMAÇÕES DE SPRITES [PENDENTE]
+- Plataforma.
+- Gênero.
+- Prioridade.
+- Tempo estimado.
 
-Adicionar pequenas animações pixeladas em estados vazios, carregamentos e
-conquistas, respeitando a preferência de redução de movimentos.
 
+25. ESTANTE PIXEL PERSONALIZÁVEL [PENDENTE]
 
-24. AVATAR PIXEL PERSONALIZÁVEL [PENDENTE]
+Criar uma visualização alternativa da coleção como uma estante de cartuchos,
+caixas ou livros pixelados.
 
-Permitir montar um avatar simples escolhendo rosto, cabelo, roupa, cor e
-acessório.
+Essa visualização deve ser opcional e não substituir a biblioteca tradicional.
 
 
-25. BUSCA GLOBAL [PENDENTE]
+ORDEM RECOMENDADA DE IMPLEMENTAÇÃO
+----------------------------------
 
-Criar uma busca que encontre jogos, listas, comentários, tags e registros do
-diário em um único lugar.
-
-
-26. COMANDOS RÁPIDOS [PENDENTE]
-
-No desktop, permitir abrir uma paleta com Ctrl+K para:
-
-- Adicionar jogo.
-- Buscar na biblioteca.
-- Alterar status.
-- Abrir estatísticas.
-- Exportar ranking.
-
-
-27. AÇÕES POR GESTOS NO CELULAR [PENDENTE]
-
-Permitir deslizar um card:
-
-- Para a direita: marcar como favorito.
-- Para a esquerda: abrir ações rápidas.
-
-Os gestos devem ter alternativa por botão para acessibilidade.
-
-
-28. DUPLICATAS E VERSÕES [PENDENTE]
-
-Detectar possíveis jogos duplicados e permitir registrar versões diferentes do
-mesmo título, como PC, PlayStation e remaster.
-
-
-29. IMPORTAÇÃO INTELIGENTE [PENDENTE]
-
-Importar dados de arquivos CSV ou JSON e oferecer uma etapa para revisar
-plataformas, status e jogos duplicados antes de salvar.
-
-
-30. BACKUP AUTOMÁTICO [PENDENTE]
-
-Criar backups periódicos da biblioteca e permitir restaurar uma versão anterior.
-
-
-31. MODO OFFLINE [PENDENTE]
-
-Permitir consultar e editar a biblioteca sem internet. As alterações devem ser
-sincronizadas quando a conexão retornar.
-
-
-32. INSTALAÇÃO COMO APLICATIVO [PENDENTE]
-
-Transformar o projeto em PWA instalável no Android e no desktop, com ícone,
-tela inicial e atualização controlada.
-
-
-33. INDICADOR DE SINCRONIZAÇÃO [PENDENTE]
-
-Mostrar claramente se os dados estão:
-
-- Salvos.
-- Sincronizando.
-- Disponíveis apenas no dispositivo.
-- Com erro de sincronização.
-
-
-34. DESFAZER AÇÕES [PENDENTE]
-
-Após excluir ou alterar o status de um jogo, mostrar uma opção temporária
-"Desfazer" para evitar perda acidental.
-
-
-35. TOASTS RETRÔ [PENDENTE]
-
-Substituir todos os alertas restantes por notificações no estilo caixa de
-diálogo pixel art.
-
-
-36. SKELETONS TEMÁTICOS [PENDENTE]
-
-Criar carregamentos com blocos pixelados que preservem o formato da tela e
-evitem mudanças bruscas no layout.
-
-
-37. MODO DE ALTO CONTRASTE [PENDENTE]
-
-Oferecer uma opção com cores e contornos reforçados, especialmente útil para
-textos pixelados e telas pequenas.
-
-
-38. AJUSTE DE TAMANHO DA INTERFACE [PENDENTE]
-
-Permitir escolher densidade compacta, confortável ou ampliada, alterando
-fontes, espaçamentos e tamanho dos controles.
-
-
-39. RELATÓRIO DE ACESSIBILIDADE [PENDENTE]
-
-Revisar contraste, foco de teclado, leitores de tela, navegação em modais,
-rótulos de botões e áreas mínimas de toque.
-
-
-40. PAINEL DE QUALIDADE DOS DADOS [PENDENTE]
-
-Mostrar jogos com informações incompletas:
-
-- Sem capa.
-- Sem plataforma.
-- Sem nota.
-- Sem status atualizado.
-- Sem data de finalização.
-
-
-41. WIDGET NA TELA INICIAL (ANDROID) [PENDENTE]
-
-Oferecer um widget ou atalho instalável na tela inicial do Android, mostrando
-o jogo em andamento e um botão direto para "Continuar jogando" ou registrar
-uma sessão, sem precisar abrir o app inteiro.
-
-
-42. LEMBRETE DE RETOMADA [PENDENTE]
-
-Enviar uma notificação local discreta quando um jogo marcado como "Jogando"
-fica muito tempo sem atualização, convidando o usuário a continuar ou mover
-o jogo para o backlog.
-
-
-43. ASSISTENTE "O QUE EU JOGO AGORA?" [PENDENTE]
-
-Criar um pequeno questionário (tempo disponível, humor, plataforma) que
-sugere um jogo da própria biblioteca com base nas respostas. Diferente da
-Roletinha do Backlog, que é puramente aleatória.
-
-
-44. JOGOS RELACIONADOS [PENDENTE]
-
-Permitir vincular um jogo a DLCs, remasters ou sequências já cadastrados,
-formando um agrupamento visual dentro da biblioteca.
-
-
-45. IMPORTAÇÃO DIRETA DE LOJAS [PENDENTE]
-
-Complementar a importação por CSV/JSON com uma opção de importar a
-biblioteca a partir de um perfil público de Steam, Xbox ou PSN, revisando
-plataformas e status antes de salvar.
-
-
-46. PERFIS LOCAIS NO MESMO DISPOSITIVO [PENDENTE]
-
-Permitir alternar entre perfis diferentes no mesmo aparelho, para uso
-compartilhado em casa, sem exigir login e logout repetidos.
-
-
-47. TRILHA SONORA AMBIENTE OPCIONAL [PENDENTE]
-
-Adicionar uma música de fundo estilo chiptune, em loop curto, desativada por
-padrão e configurável junto com os efeitos sonoros.
-
-
-48. PÔSTER DA ESTANTE [PENDENTE]
-
-Gerar uma imagem única com as capas de vários jogos organizadas como um
-pôster para compartilhar a coleção inteira, complementando o cartão
-individual de jogo.
-
-
-49. MODO APRESENTAÇÃO [PENDENTE]
-
-Oferecer uma visualização em tela cheia, no estilo slideshow da estante
-pixel, pensada para exibir a coleção em um monitor ou TV.
-
-
-50. REGISTRO DE COM QUEM JOGOU [PENDENTE]
-
-Campo opcional para anotar amigos ou familiares em sessões cooperativas ou
-split-screen, sem depender de contas ou rede social.
-
-
-51. SUGESTÃO AUTOMÁTICA DE TAGS [PENDENTE]
-
-Ao cadastrar um jogo pela busca, sugerir tags com base no gênero retornado
-pela API, deixando o usuário apenas confirmar ou ajustar.
-
-
-52. STREAK DE CONSTÂNCIA [PENDENTE]
-
-Contar dias seguidos com ao menos uma sessão ou atualização registrada,
-como um indicador pessoal simples, sem ranking público.
-
-
-53. COMPARAR DOIS JOGOS [PENDENTE]
-
-Exibir dois jogos lado a lado com nota, tempo jogado, plataforma e status,
-para ajudar a decidir qual priorizar.
-
-
-54. PAINEL DE JOGOS ESQUECIDOS [PENDENTE]
-
-Destacar jogos marcados como "Jogando" que não recebem atualização há muito
-tempo, com atalho para retomar ou mover ao backlog.
-
-
-55. COMPARTILHAR PARA ADICIONAR (WEB SHARE TARGET) [PENDENTE]
-
-Registrar o app como destino de compartilhamento no Android, permitindo
-enviar um link ou nome de jogo de outro aplicativo direto para o fluxo de
-adicionar jogo do Já Joguei.
-
-
-56. EDITORA E DESENVOLVEDORA [PENDENTE]
-
-Adicionar campos opcionais de editora e desenvolvedora, com filtro por
-biblioteca.
-
-
-57. ANO DE LANÇAMENTO E FILTRO POR DÉCADA [PENDENTE]
-
-Registrar o ano de lançamento do jogo e permitir filtrar a biblioteca por
-década (anos 90, 2000, 2010...).
-
-
-58. INTERFACE MULTILÍNGUE [PENDENTE]
-
-Oferecer alternância entre português e inglês na interface, mantendo os
-dados do usuário inalterados.
-
-
-59. FORMA DE AQUISIÇÃO [PENDENTE]
-
-Registrar como o jogo foi obtido: comprado, assinatura (ex: Game Pass),
-emprestado, digital ou físico.
-
-
-60. CUSTO E VALOR POR HORA JOGADA [PENDENTE]
-
-Permitir informar o preço pago pelo jogo e calcular automaticamente o valor
-por hora com base no tempo jogado registrado.
-
-
-61. LINK EXTERNO OPCIONAL [PENDENTE]
-
-Adicionar um campo de link livre por jogo, para guias, trilha sonora ou
-anotações externas, sem integração automática.
-
-
-62. AVALIAÇÃO POR CATEGORIAS [PENDENTE]
-
-Substituir a nota única por notas separadas de gameplay, história, trilha
-sonora e arte, mantendo uma média geral.
-
-
-63. MOTIVO DE ABANDONO [PENDENTE]
-
-Ao marcar um jogo como abandonado, permitir registrar um motivo curto, para
-consulta pessoal futura.
-
-
-64. CLASSIFICAÇÃO INDICATIVA [PENDENTE]
-
-Registrar a classificação etária do jogo como informação de referência.
-
-
-65. LINHA DO TEMPO DA BIBLIOTECA [PENDENTE]
-
-Criar uma visualização cronológica dos jogos por data de início ou
-finalização, complementando o calendário.
-
-
-66. AGRUPAMENTO POR FRANQUIA [PENDENTE]
-
-Agrupar automaticamente jogos da mesma franquia ou série na biblioteca.
-
-
-67. FIXAR JOGOS NO TOPO [PENDENTE]
-
-Permitir fixar manualmente jogos específicos no topo da biblioteca.
-
-
-68. ARQUIVAR SEM EXCLUIR [PENDENTE]
-
-Permitir arquivar um jogo para tirá-lo da lista principal sem apagar seus
-dados, podendo desarquivar depois.
-
-
-69. MODO BIBLIOTECA COMPACTA [PENDENTE]
-
-Oferecer uma visualização somente com texto, sem capas, útil para conexões
-lentas ou preferência pessoal.
-
-
-70. FILTRO DE JOGOS CURTOS [PENDENTE]
-
-Filtrar a biblioteca por tempo estimado de conclusão, para escolher jogos
-rápidos em sessões curtas.
-
-
-71. SUGESTÃO POR SIMILARIDADE DE TAGS [PENDENTE]
-
-Sugerir o próximo jogo com base em tags parecidas com jogos já bem avaliados
-pelo usuário.
-
-
-72. TIMER FLUTUANTE DE SESSÃO [PENDENTE]
-
-Exibir um cronômetro flutuante e minimizável enquanto uma sessão de jogo
-está em andamento.
-
-
-73. RESUMO SEMANAL DE TEMPO JOGADO [PENDENTE]
-
-Mostrar um resumo em texto simples do tempo jogado na semana, sem depender
-de gráficos.
-
-
-74. META DE HORAS SEMANAIS [PENDENTE]
-
-Permitir definir uma meta pessoal de horas por semana e acompanhar o
-progresso de forma simples.
-
-
-75. LEMBRETE DE BACKLOG ESQUECIDO [PENDENTE]
-
-Destacar jogos comprados e nunca iniciados, parados no backlog há muito
-tempo.
-
-
-76. ANIVERSÁRIO DE FINALIZAÇÃO [PENDENTE]
-
-Notificar quando se completa um ano desde a finalização de um jogo
-("há 1 ano você zerou X").
-
-
-77. VERIFICAÇÃO DE INTEGRIDADE DOS DADOS [PENDENTE]
-
-Detectar registros com campos corrompidos ou inconsistentes e sugerir
-correção.
-
-
-78. EXPORTAÇÃO EM PDF [PENDENTE]
-
-Adicionar exportação em PDF como alternativa ao CSV/JSON já previstos.
-
-
-79. LOG DE EDIÇÕES POR JOGO [PENDENTE]
-
-Registrar um histórico simples de alterações de nota, comentário e outros
-campos de um jogo, além do histórico de status.
-
-
-80. MODO LEITURA TEMPORÁRIO [PENDENTE]
-
-Permitir travar temporariamente a edição da biblioteca, útil ao exibir o
-app em uma tela compartilhada ou TV.
-
-
-81. NAVEGAÇÃO POR TECLADO ENTRE JOGOS [PENDENTE]
-
-Na tela de detalhes, permitir avançar e voltar entre jogos da biblioteca
-usando as setas do teclado.
-
-
-82. PRÉ-VISUALIZAÇÃO RÁPIDA [PENDENTE]
-
-Ao pressionar e segurar um card, mostrar um resumo rápido em popup sem abrir
-a tela de detalhes completa.
-
-
-83. MODO COMPACTO PARA UMA MÃO [PENDENTE]
-
-Reorganizar elementos principais mais próximos da parte inferior da tela no
-celular, facilitando o uso com uma mão.
-
-
-84. EDITOR SIMPLES DE CAPA [PENDENTE]
-
-Permitir recortar e ajustar o enquadramento de uma capa customizada antes
-de salvar.
-
-
-85. LINK DIRETO PARA A LOJA [PENDENTE]
-
-Na tela de detalhes, oferecer um atalho para abrir a página do jogo na loja
-correspondente (Steam, PSN, Xbox).
-
-
-86. ATALHO PARA A FICHA DO JOGO [PENDENTE]
-
-Permitir abrir a ficha completa do jogo na fonte de busca usada pelo app,
-direto da tela de detalhes.
-
-
-87. TOUR GUIADO NA PRIMEIRA ABERTURA [PENDENTE]
-
-Apresentar uma introdução curta e opcional explicando as principais telas
-do app na primeira vez que o usuário entra.
-
-
-88. CENTRAL DE DICAS [PENDENTE]
-
-Criar uma seção simples de perguntas frequentes e dicas de uso dentro do
-próprio app.
-
-
-89. REORDENAÇÃO MANUAL POR ARRASTAR [PENDENTE]
-
-Permitir reordenar jogos manualmente por arrastar e soltar em listas
-personalizadas e na fila "Jogar em seguida".
-
-
-90. ÍCONE DE PLATAFORMA CUSTOMIZÁVEL [PENDENTE]
-
-Permitir escolher ou enviar um ícone próprio para representar cada
-plataforma cadastrada.
-
-
-91. PAPEL DE PAREDE PIXEL ALTERNATIVO [PENDENTE]
-
-Oferecer fundos alternativos em estilo pixel art para personalizar a
-aparência do app.
-
-
-92. RESUMO MENSAL EM TEXTO [PENDENTE]
-
-Gerar um resumo curto do mês (jogos finalizados, horas jogadas, destaque do
-mês), em formato de texto simples.
-
-
-93. DIVERSIDADE DE GÊNEROS JOGADOS [PENDENTE]
-
-Mostrar quantos gêneros diferentes o usuário jogou em um período, como
-indicador simples de variedade.
-
-
-94. ALERTA DE POSSÍVEL DUPLICATA AO ADICIONAR [PENDENTE]
-
-Durante o cadastro, avisar se já existe um jogo com nome parecido na
-biblioteca, antes de salvar.
-
-
-95. GALERIA DE SCREENSHOTS PESSOAIS [PENDENTE]
-
-Permitir anexar algumas capturas de tela pessoais a um jogo, além da capa
-oficial.
-
-
-96. CONFIRMAÇÃO AO SAIR SEM SALVAR [PENDENTE]
-
-Avisar o usuário ao tentar fechar um formulário com alterações não salvas.
-
-
-97. VALIDAÇÃO DE LINK DE CAPA [PENDENTE]
-
-Verificar e mostrar uma prévia da imagem antes de salvar uma URL manual de
-capa, avisando se o link estiver inválido.
-
-
-98. LIXEIRA TEMPORÁRIA [PENDENTE]
-
-Manter jogos excluídos em uma lixeira por um período antes da exclusão
-definitiva, complementando o "Desfazer" imediato.
-
-
-12. PRIORIDADE SUGERIDA PARA AS NOVAS IDEIAS
---------------------------------------------
-
-Próximas melhorias recomendadas:
+Fase 1 — Segurança e feedback [CONCLUÍDA]
 
 1. Toasts retrô.
-2. Desfazer ações.
-3. Histórico de status.
-4. Jogos favoritos e Salão das Lendas.
-5. Fila "Jogar em seguida".
-6. PWA instalável.
-7. Modo offline.
-8. Retrospectiva anual.
-9. Cartão compartilhável de jogo.
-10. Temas retrô alternativos.
+2. Confirmação ao sair sem salvar.
+3. Desfazer ações.
+4. Lixeira temporária.
+5. Skeletons.
+6. Acessibilidade.
 
-Recursos criativos para uma segunda etapa:
+Fase 2 — Biblioteca [CONCLUÍDA]
 
-11. Diário de jornada.
-12. Roletinha do backlog.
-13. Estante pixel personalizável.
-14. Conquistas pessoais.
-15. Avatar pixel personalizável.
+7. Favoritos.
+8. Progresso.
+9. Ações rápidas de status.
+10. Histórico de status.
+11. Duplicatas.
+12. Fila "Jogar em seguida".
+13. Listas personalizadas.
+14. Arquivamento.
+15. Modo compacto.
+
+Fase 3 — Memórias [CONCLUÍDA]
+
+16. Diário de jornada.
+17. Tempo jogado.
+18. Rejogadas.
+19. Retrospectiva anual.
+20. Resumo mensal.
+
+Fase 4 — Dados
+
+21. Cartão compartilhável.
+22. Importação e backup.
+23. PWA/offline.
+
+Fase 5 — Identidade
+
+24. Roleta do backlog.
+25. Estante pixel.
+
+
+CRITÉRIOS PARA ACEITAR UMA NOVA IDEIA
+-------------------------------------
+
+Antes de adicionar outro item ao roadmap, verificar:
+
+1. Ajuda a registrar, organizar ou lembrar jogos?
+2. Pode ser opcional sem atrapalhar o cadastro rápido?
+3. Não duplica um recurso existente?
+4. Funciona bem no Android e no desktop?
+5. O benefício justifica o custo de manutenção?
+6. Pode ser explicado ao usuário em uma frase?
+
+Se a maioria das respostas for "não", a ideia não deve entrar no roadmap.
+
+
+O QUE NÃO FAZER NESTE MOMENTO
+-----------------------------
+
+- Rede social.
+- Reviews públicos.
+- Ranking entre usuários.
+- Música ambiente.
+- Streaks obrigatórios.
+- Metas de tempo de tela.
+- Avatar complexo.
+- Vários temas antes de terminar o tema atual.
+- Integrações caras com Steam, PSN ou Xbox.
+- Campos demais no cadastro principal.
+- Recursos que dependam de aplicativo Android nativo.

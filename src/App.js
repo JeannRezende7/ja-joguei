@@ -1,36 +1,44 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Plus, ArrowDown, Sparkles } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Plus } from 'lucide-react';
 import LoginScreen from './components/LoginScreen';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
-import StatsCards from './components/StatsCards';
-import FilterBar from './components/FilterBar';
-import GameCard from './components/GameCard';
 import GameModal from './components/GameModal';
 import ExportModal from './components/ExportModal';
 import GameDetailsModal from './components/GameDetailsModal';
-import { HomeView, LibraryView, StatsView } from './components/AppContent';
+import ConfirmDialog from './components/ConfirmDialog';
+import { HomeView, LibraryView, StatsView, CollectionsPanel } from './components/AppContent';
 import { useGameSearch } from './hooks/useGameSearch';
 import { useAuth } from './hooks/useAuth';
-import { addGame, updateGame, deleteGame, getGames, logout } from './services/firebase';
-import { detectPlatform, mapGenresToTags, calculateStats, filterGames } from './utils/gameUtils';
+import { addGame, updateGame, deleteGame, softDeleteGame, restoreGame, getGames, logout } from './services/firebase';
+import { detectPlatform, mapGenresToTags, calculateStats, filterGames, activeGames, trashedGames, pushStatusHistory } from './utils/gameUtils';
+import { getLists, createList, deleteList, toggleGameInList, getQueue, addToQueue, removeFromQueue, moveInQueue, MAX_QUEUE_SIZE } from './utils/localLibrary';
+import { useToast } from './context/ToastContext';
+
+const TRASH_RETENTION_DAYS = 30;
 
 const JaJoguei = () => {
   const { user, loading: authLoading } = useAuth();
+  const toast = useToast();
   const [games, setGames] = useState([]);
   const [showAddModal, setShowAddModal] = useState(false);
   const [showExportModal, setShowExportModal] = useState(false);
+  const [showTrash, setShowTrash] = useState(false);
+  const [showCollections, setShowCollections] = useState(false);
   const [editingGame, setEditingGame] = useState(null);
-  const [selectedGame, setSelectedGame] = useState(null);
+  const [selectedGameId, setSelectedGameId] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
   const [filterPlatform, setFilterPlatform] = useState('all');
+  const [showArchived, setShowArchived] = useState(false);
+  const [viewMode, setViewMode] = useState(() => localStorage.getItem('ja-joguei-view-mode') || 'grid');
   const [sortOrder, setSortOrder] = useState(() => localStorage.getItem('ja-joguei-sort') || 'recent');
   const [loading, setLoading] = useState(false);
   const [activeView, setActiveView] = useState('home');
   const [deleteTarget, setDeleteTarget] = useState(null);
-
-  const libraryRef = useRef(null);
+  const [permanentDeleteTarget, setPermanentDeleteTarget] = useState(null);
+  const [lists, setLists] = useState([]);
+  const [queue, setQueue] = useState([]);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -60,19 +68,28 @@ const JaJoguei = () => {
         setLoading(true);
         try {
           const userGames = await getGames(user.uid);
-          setGames(userGames);
+          const cutoff = Date.now() - TRASH_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+          const expired = userGames.filter(g => g.deletedAt && new Date(g.deletedAt).getTime() < cutoff);
+          expired.forEach(g => deleteGame(user.uid, g.id).catch(() => {}));
+          const expiredIds = new Set(expired.map(g => g.id));
+          setGames(userGames.filter(g => !expiredIds.has(g.id)));
+          setLists(getLists(user.uid));
+          setQueue(getQueue(user.uid));
         } catch (error) {
           console.error('Erro ao carregar jogos:', error);
-          alert('Erro ao carregar seus jogos');
+          toast.error('Erro ao carregar seus jogos.');
         } finally {
           setLoading(false);
         }
       } else {
         setGames([]);
+        setLists([]);
+        setQueue([]);
       }
     };
 
     loadGames();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   useEffect(() => {
@@ -91,9 +108,10 @@ const JaJoguei = () => {
   useEffect(() => {
     localStorage.setItem('ja-joguei-library-filters', JSON.stringify({ status: filterStatus, platform: filterPlatform }));
     localStorage.setItem('ja-joguei-sort', sortOrder);
-  }, [filterStatus, filterPlatform, sortOrder]);
+    localStorage.setItem('ja-joguei-view-mode', viewMode);
+  }, [filterStatus, filterPlatform, sortOrder, viewMode]);
 
-  const handleLogin = (newUser) => {
+  const handleLogin = () => {
     // O useAuth já gerencia o estado do usuário
   };
 
@@ -103,6 +121,7 @@ const JaJoguei = () => {
       setGames([]);
     } catch (error) {
       console.error('Erro ao fazer logout:', error);
+      toast.error('Não foi possível sair da conta.');
     }
   };
 
@@ -129,7 +148,7 @@ const JaJoguei = () => {
 
   const handleAddGame = async () => {
     if (!formData.name.trim()) {
-      alert('Por favor, preencha o nome do jogo');
+      toast.warning('Preencha o nome do jogo.');
       return;
     }
 
@@ -139,9 +158,10 @@ const JaJoguei = () => {
       setGames([newGame, ...games]);
       setShowAddModal(false);
       resetForm();
+      toast.success(`${newGame.name} adicionado à sua biblioteca.`);
     } catch (error) {
       console.error('Erro ao adicionar jogo:', error);
-      alert('Erro ao adicionar jogo. Tente novamente');
+      toast.error('Erro ao adicionar jogo. Tente novamente.');
     } finally {
       setLoading(false);
     }
@@ -149,26 +169,31 @@ const JaJoguei = () => {
 
   const handleEditGame = async () => {
     if (!formData.name.trim()) {
-      alert('Por favor, preencha o nome do jogo');
+      toast.warning('Preencha o nome do jogo.');
       return;
     }
 
     setLoading(true);
     try {
-      await updateGame(user.uid, editingGame.id, formData);
+      const history = pushStatusHistory(editingGame, formData.status);
+      const payload = { ...formData, statusHistory: history };
+      await updateGame(user.uid, editingGame.id, payload);
       const updatedGames = games.map(g =>
-        g.id === editingGame.id ? { ...formData, id: g.id } : g
+        g.id === editingGame.id ? { ...g, ...payload, id: g.id } : g
       );
       setGames(updatedGames);
       setEditingGame(null);
       resetForm();
+      toast.success('Alterações salvas.');
     } catch (error) {
       console.error('Erro ao atualizar jogo:', error);
-      alert('Erro ao atualizar jogo. Tente novamente');
+      toast.error('Erro ao atualizar jogo. Tente novamente.');
     } finally {
       setLoading(false);
     }
   };
+
+  const patchGame = (id, patch) => setGames(prev => prev.map(g => (g.id === id ? { ...g, ...patch } : g)));
 
   const handleDeleteGame = (id) => {
     setDeleteTarget(games.find(game => game.id === id) || null);
@@ -176,29 +201,170 @@ const JaJoguei = () => {
 
   const confirmDeleteGame = async () => {
     if (!deleteTarget) return;
+    const target = deleteTarget;
     setLoading(true);
     try {
-      await deleteGame(user.uid, deleteTarget.id);
-      setGames(games.filter(game => game.id !== deleteTarget.id));
+      const deletedAt = await softDeleteGame(user.uid, target.id);
+      patchGame(target.id, { deletedAt });
       setDeleteTarget(null);
+      if (selectedGameId === target.id) setSelectedGameId(null);
+      toast('Jogo movido para a lixeira.', {
+        type: 'info',
+        action: { label: 'Desfazer', onClick: () => handleRestoreGame(target.id) }
+      });
     } catch (error) {
-      console.error('Erro ao deletar jogo:', error);
-      alert('Erro ao deletar jogo. Tente novamente');
+      console.error('Erro ao mover jogo para a lixeira:', error);
+      toast.error('Erro ao excluir jogo. Tente novamente.');
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleRestoreGame = async (id) => {
+    try {
+      await restoreGame(user.uid, id);
+      patchGame(id, { deletedAt: null });
+      toast.success('Jogo restaurado.');
+    } catch (error) {
+      console.error('Erro ao restaurar jogo:', error);
+      toast.error('Não foi possível restaurar o jogo.');
+    }
+  };
+
+  const confirmPermanentDelete = async () => {
+    if (!permanentDeleteTarget) return;
+    const target = permanentDeleteTarget;
+    setLoading(true);
+    try {
+      await deleteGame(user.uid, target.id);
+      setGames(prev => prev.filter(g => g.id !== target.id));
+      setPermanentDeleteTarget(null);
+      toast.success('Jogo excluído definitivamente.');
+    } catch (error) {
+      console.error('Erro ao excluir jogo definitivamente:', error);
+      toast.error('Erro ao excluir jogo. Tente novamente.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const quickChangeStatus = async (game, newStatus, { silent = false } = {}) => {
+    const previousStatus = game.status;
+    if (previousStatus === newStatus) return;
+    const history = pushStatusHistory(game, newStatus);
+    const patch = { status: newStatus, statusHistory: history };
+    if (newStatus === 'completed' && !game.dateFinished) {
+      patch.dateFinished = new Date().toISOString().split('T')[0];
+    }
+    try {
+      await updateGame(user.uid, game.id, patch);
+      patchGame(game.id, patch);
+      if (!silent) {
+        toast(`Status atualizado para "${patch.status === 'completed' ? 'Completo' : newStatus}".`, {
+          type: 'success',
+          action: { label: 'Desfazer', onClick: () => quickChangeStatus({ ...game, ...patch }, previousStatus, { silent: true }) }
+        });
+      }
+    } catch (error) {
+      console.error('Erro ao atualizar status:', error);
+      toast.error('Não foi possível atualizar o status.');
+    }
+  };
+
+  const toggleFavorite = async (game) => {
+    const favorite = !game.favorite;
+    try {
+      await updateGame(user.uid, game.id, { favorite });
+      patchGame(game.id, { favorite });
+    } catch (error) {
+      console.error('Erro ao favoritar jogo:', error);
+      toast.error('Não foi possível atualizar os favoritos.');
+    }
+  };
+
+  const toggleArchive = async (game) => {
+    const archived = !game.archived;
+    try {
+      await updateGame(user.uid, game.id, { archived });
+      patchGame(game.id, { archived });
+      toast(archived ? 'Jogo arquivado.' : 'Jogo desarquivado.', {
+        type: 'info',
+        action: { label: 'Desfazer', onClick: () => toggleArchive({ ...game, archived }) }
+      });
+    } catch (error) {
+      console.error('Erro ao arquivar jogo:', error);
+      toast.error('Não foi possível arquivar o jogo.');
+    }
+  };
+
+  const addJournalEntry = async (game, text) => {
+    const journal = [...(game.journal || []), { date: new Date().toISOString(), text }];
+    try {
+      await updateGame(user.uid, game.id, { journal });
+      patchGame(game.id, { journal });
+    } catch (error) {
+      console.error('Erro ao salvar anotação:', error);
+      toast.error('Não foi possível salvar a anotação.');
+    }
+  };
+
+  const registerCompletion = async (game) => {
+    const today = new Date().toISOString().split('T')[0];
+    const completions = [...(game.completions || []), { date: new Date().toISOString() }];
+    const history = pushStatusHistory(game, 'completed');
+    const patch = { completions, status: 'completed', dateFinished: today, statusHistory: history };
+    try {
+      await updateGame(user.uid, game.id, patch);
+      patchGame(game.id, patch);
+      toast.success('Nova finalização registrada!');
+    } catch (error) {
+      console.error('Erro ao registrar rejogada:', error);
+      toast.error('Não foi possível registrar a finalização.');
+    }
+  };
+
+  const toggleQueue = (game) => {
+    if (!user) return;
+    const inQueue = queue.includes(game.id);
+    if (!inQueue && queue.length >= MAX_QUEUE_SIZE) {
+      toast.warning('A fila "Jogar em seguida" já tem 5 jogos.');
+      return;
+    }
+    const updated = inQueue ? removeFromQueue(user.uid, game.id) : addToQueue(user.uid, game.id);
+    setQueue(updated);
+  };
+
+  const moveQueueItem = (gameId, direction) => {
+    if (!user) return;
+    setQueue(moveInQueue(user.uid, gameId, direction));
+  };
+
+  const createListHandler = (name) => {
+    if (!user) return;
+    setLists(createList(user.uid, name));
+  };
+
+  const deleteListHandler = (listId) => {
+    if (!user) return;
+    setLists(deleteList(user.uid, listId));
+  };
+
+  const toggleListHandler = (listId, gameId) => {
+    if (!user) return;
+    setLists(toggleGameInList(user.uid, listId, gameId));
   };
 
   const startEdit = (game) => {
     setEditingGame(game);
     setFormData(game);
     setSearchQuery(game.name);
+    setSelectedGameId(null);
   };
 
-  const openDetails = (game) => setSelectedGame(game);
+  const openDetails = (game) => setSelectedGameId(game.id);
 
   const editFromDetails = (game) => {
-    setSelectedGame(null);
+    setSelectedGameId(null);
     startEdit(game);
   };
 
@@ -227,20 +393,19 @@ const JaJoguei = () => {
     }));
   };
 
-  const scrollToLibrary = () => {
-    libraryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const library = useMemo(() => activeGames(games), [games]);
+  const visibleGames = useMemo(() => library.filter(g => !g.archived), [library]);
+  const trash = useMemo(() => trashedGames(games), [games]);
+  const selectedGame = games.find(g => g.id === selectedGameId) || null;
 
-  const filteredGamesList = [...filterGames(games, searchTerm, filterStatus, filterPlatform)].sort((a, b) => {
+  const filteredGamesList = [...filterGames(library, { searchTerm, status: filterStatus, platform: filterPlatform, showArchived })].sort((a, b) => {
     if (sortOrder === 'name') return a.name.localeCompare(b.name, 'pt-BR');
     if (sortOrder === 'rating') return (b.rating || 0) - (a.rating || 0);
-    if (sortOrder === 'oldest') return (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0);
-    return (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
+    if (sortOrder === 'oldest') return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
+    return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
   });
-  const stats = calculateStats(games);
-
-  const playingNow = games.filter(g => g.status === 'playing').slice(0, 3);
-  const platinadosGames = games.filter(g => g.platinado).slice(0, 10);
+  const stats = calculateStats(library);
+  const queuedGames = queue.map(id => library.find(g => g.id === id)).filter(Boolean);
 
   if (authLoading) {
     return (
@@ -268,8 +433,9 @@ const JaJoguei = () => {
       {activeView === 'home' && (
         <HomeView
           user={user}
-          games={games}
+          games={visibleGames}
           stats={stats}
+          loading={loading}
           onAdd={() => setShowAddModal(true)}
           onLibrary={() => setActiveView('library')}
           onOpen={openDetails}
@@ -278,12 +444,22 @@ const JaJoguei = () => {
 
       {activeView === 'library' && (
         <LibraryView
-          games={games}
+          games={library}
           filteredGames={filteredGamesList}
           loading={loading && !showAddModal && !editingGame}
           onOpen={openDetails}
           onDelete={handleDeleteGame}
           onAdd={() => setShowAddModal(true)}
+          onToggleFavorite={toggleFavorite}
+          viewMode={viewMode}
+          onChangeViewMode={setViewMode}
+          trashCount={trash.length}
+          onOpenTrash={() => setShowTrash(true)}
+          onOpenCollections={() => setShowCollections(true)}
+          queuedGames={queuedGames}
+          onMoveQueueItem={moveQueueItem}
+          onRemoveFromQueue={(id) => toggleQueue({ id })}
+          onOpenQueueGame={openDetails}
           filters={{
             searchTerm,
             onSearchChange: setSearchTerm,
@@ -292,178 +468,16 @@ const JaJoguei = () => {
             filterPlatform,
             onPlatformChange: setFilterPlatform,
             sortOrder,
-            onSortChange: setSortOrder
+            onSortChange: setSortOrder,
+            showArchived,
+            onToggleArchived: setShowArchived
           }}
         />
       )}
 
       {activeView === 'stats' && (
-        <StatsView stats={stats} games={games} onExport={() => setShowExportModal(true)} />
+        <StatsView stats={stats} games={library} onExport={() => setShowExportModal(true)} onOpen={openDetails} />
       )}
-
-      {false && <main className="app-container pt-7 sm:pt-10 space-y-12 sm:space-y-16 pb-28 md:pb-14">
-        <section className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#11141c] px-5 py-7 sm:p-10">
-          <div className="absolute -right-16 -top-24 w-72 h-72 rounded-full bg-lime-400/[0.08] blur-3xl pointer-events-none" />
-          <div className="relative max-w-2xl">
-            <div className="eyebrow flex items-center gap-2 mb-3"><Sparkles className="w-3.5 h-3.5" /> Seu espaço gamer</div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-[-.04em] leading-[1.05]">Cada jogo conta uma <span className="text-lime-400">história.</span></h2>
-            <p className="text-slate-400 text-sm sm:text-base mt-4 max-w-xl leading-relaxed">Organize o que você jogou, acompanhe seu backlog e guarde suas melhores experiências em um só lugar.</p>
-            <div className="flex flex-wrap gap-3 mt-6">
-              <button onClick={() => setShowAddModal(true)} className="btn-primary px-5 py-3 text-sm flex items-center gap-2"><Plus className="w-4 h-4" /> Adicionar jogo</button>
-              <button onClick={scrollToLibrary} className="btn-secondary px-5 py-3 text-sm flex items-center gap-2">Ver biblioteca <ArrowDown className="w-4 h-4" /></button>
-            </div>
-          </div>
-        </section>
-        {/* Estatísticas principais */}
-        <section>
-          <h2 className="text-lg md:text-2xl font-bold text-white mb-3 md:mb-4">
-            Suas Estatísticas
-          </h2>
-          <StatsCards stats={stats} games={games} />
-        </section>
-
-        {/* Adicionar Jogo (desktop - no mobile usa o botão flutuante) */}
-        <section className="hidden">
-          <button
-            onClick={() => setShowAddModal(true)}
-            disabled={loading}
-            className="btn-primary px-6 py-3 flex items-center justify-center gap-2 text-sm"
-          >
-            <Plus className="w-5 h-5" /> {loading ? 'Aguarde...' : 'Adicionar Novo Jogo'}
-          </button>
-        </section>
-
-        {/* Jogando Agora */}
-        {playingNow.length > 0 && (
-          <section>
-            <h2 className="text-lg md:text-2xl font-bold text-white mb-3 md:mb-4">
-              🔥 Jogando Agora
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {playingNow.map(game => (
-                <div
-                  key={game.id}
-                  className="surface overflow-hidden cursor-pointer hover:-translate-y-1 hover:border-white/[0.16] transition duration-300"
-                  onClick={() => startEdit(game)}
-                >
-                  {game.coverImage ? (
-                    <div className="w-full aspect-[16/9] overflow-hidden bg-slate-800">
-                      <img
-                        src={game.coverImage}
-                        alt={game.name}
-                        className="w-full h-full object-cover"
-                        onError={(e) => e.target.style.display = 'none'}
-                      />
-                    </div>
-                  ) : (
-                    <div className="w-full aspect-[3/4] md:aspect-[4/3] bg-slate-800 flex items-center justify-center text-4xl">
-                      🎮
-                    </div>
-                  )}
-                  <div className="p-3">
-                    <h3 className="text-sm md:text-base font-semibold text-white line-clamp-2 mb-1.5">{game.name}</h3>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="badge bg-blue-500/15 text-blue-400 border border-blue-500/20">Jogando</span>
-                      <span className="badge bg-slate-800 text-slate-300 border border-slate-700">{game.platform}</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Jogos Platinados */}
-        {platinadosGames.length > 0 && (
-          <section>
-            <h2 className="text-lg md:text-2xl font-bold text-white mb-3 md:mb-4">
-              🏆 Jogos Platinados
-            </h2>
-            <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-thin -mx-4 px-4 md:mx-0 md:px-0">
-              {platinadosGames.map((game) => (
-                <div
-                  key={game.id}
-                  className="flex-shrink-0 w-32 md:w-40 cursor-pointer"
-                  onClick={() => startEdit(game)}
-                >
-                  <div className="relative">
-                    {game.coverImage ? (
-                      <img
-                        src={game.coverImage}
-                        alt={game.name}
-                        className="w-full aspect-[3/4] object-cover rounded-lg"
-                        onError={(e) => e.target.src = ''}
-                      />
-                    ) : (
-                      <div className="w-full aspect-[3/4] bg-slate-800 rounded-lg flex items-center justify-center text-3xl">
-                        🎮
-                      </div>
-                    )}
-                    <div className="absolute top-1.5 right-1.5 bg-amber-500 text-black font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs">
-                      🏆
-                    </div>
-                  </div>
-                  <div className="mt-1.5">
-                    <h4 className="text-white text-xs font-medium truncate">{game.name}</h4>
-                    <p className="text-slate-500 text-[11px]">100% completo</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Filtros e Todos os Jogos */}
-        <section ref={libraryRef} className="scroll-mt-24">
-          <h2 className="text-lg md:text-2xl font-bold text-white mb-3 md:mb-4">
-            Todos os Jogos ({filteredGamesList.length})
-          </h2>
-
-          <FilterBar
-            searchTerm={searchTerm}
-            onSearchChange={setSearchTerm}
-            filterStatus={filterStatus}
-            onStatusChange={setFilterStatus}
-            filterPlatform={filterPlatform}
-            onPlatformChange={setFilterPlatform}
-          />
-
-          {loading && !showAddModal && !editingGame ? (
-            <div className="text-center py-16">
-              <div className="text-slate-400">Carregando jogos...</div>
-            </div>
-          ) : filteredGamesList.length === 0 ? (
-            <div className="text-center py-16">
-              <p className="text-slate-500 text-sm">
-                {games.length === 0
-                  ? 'Nenhum jogo adicionado ainda. Comece agora!'
-                  : 'Nenhum jogo encontrado com os filtros aplicados.'}
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-5">
-              {filteredGamesList.map(game => (
-                <GameCard
-                  key={game.id}
-                  game={game}
-                  onEdit={startEdit}
-                  onDelete={handleDeleteGame}
-                />
-              ))}
-            </div>
-          )}
-        </section>
-      </main>}
-
-      {/* Botão flutuante de adicionar jogo (mobile) */}
-      <button
-        onClick={() => setShowAddModal(true)}
-        disabled={loading}
-        className="hidden"
-        aria-label="Adicionar jogo"
-      >
-        <Plus className="w-6 h-6" />
-      </button>
 
       <BottomNav
         user={user}
@@ -477,6 +491,8 @@ const JaJoguei = () => {
       {(showAddModal || editingGame) && (
         <GameModal
           isEditing={!!editingGame}
+          editingGameId={editingGame?.id || null}
+          games={library}
           formData={formData}
           searchQuery={searchQuery}
           searchResults={searchResults}
@@ -496,32 +512,105 @@ const JaJoguei = () => {
       )}
 
       {selectedGame && (
-        <GameDetailsModal game={selectedGame} onClose={() => setSelectedGame(null)} onEdit={editFromDetails} />
+        <GameDetailsModal
+          game={selectedGame}
+          onClose={() => setSelectedGameId(null)}
+          onEdit={editFromDetails}
+          onQuickStatus={quickChangeStatus}
+          onToggleFavorite={toggleFavorite}
+          onToggleArchive={toggleArchive}
+          onAddJournalEntry={addJournalEntry}
+          onRegisterCompletion={registerCompletion}
+          onToggleQueue={toggleQueue}
+          isQueued={queue.includes(selectedGame.id)}
+          queueFull={queue.length >= MAX_QUEUE_SIZE}
+          lists={lists}
+          onToggleList={toggleListHandler}
+          onCreateList={createListHandler}
+        />
       )}
 
       {deleteTarget && (
-        <div className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-end sm:items-center sm:justify-center sm:p-5" role="alertdialog" aria-modal="true">
-          <button className="absolute inset-0 w-full" onClick={() => setDeleteTarget(null)} aria-label="Cancelar exclusão" />
-          <div className="relative w-full sm:max-w-sm surface-raised rounded-b-none sm:rounded-b-2xl p-5 sm:p-6 animate-slideUp">
-            <div className="w-11 h-11 rounded-2xl bg-red-500/10 text-red-300 grid place-items-center mb-4"><Plus className="w-5 h-5 rotate-45" /></div>
-            <h2 className="text-xl font-extrabold">Excluir este jogo?</h2>
-            <p className="text-sm text-slate-400 mt-2 leading-relaxed"><b className="text-slate-200">{deleteTarget.name}</b> será removido permanentemente da sua biblioteca.</p>
-            <div className="grid grid-cols-2 gap-3 mt-6">
-              <button onClick={() => setDeleteTarget(null)} disabled={loading} className="btn-secondary py-3 text-sm">Cancelar</button>
-              <button onClick={confirmDeleteGame} disabled={loading} className="btn-danger py-3 text-sm">{loading ? 'Excluindo...' : 'Excluir jogo'}</button>
-            </div>
-          </div>
-        </div>
+        <ConfirmDialog
+          title="Excluir este jogo?"
+          description={<>O jogo <b className="text-slate-200">{deleteTarget.name}</b> vai para a lixeira e pode ser restaurado por {TRASH_RETENTION_DAYS} dias.</>}
+          confirmLabel={loading ? 'Excluindo...' : 'Excluir jogo'}
+          danger
+          busy={loading}
+          onConfirm={confirmDeleteGame}
+          onCancel={() => setDeleteTarget(null)}
+        />
+      )}
+
+      {permanentDeleteTarget && (
+        <ConfirmDialog
+          title="Excluir definitivamente?"
+          description={<>Essa ação não pode ser desfeita. <b className="text-slate-200">{permanentDeleteTarget.name}</b> será apagado para sempre.</>}
+          confirmLabel={loading ? 'Excluindo...' : 'Excluir para sempre'}
+          danger
+          busy={loading}
+          onConfirm={confirmPermanentDelete}
+          onCancel={() => setPermanentDeleteTarget(null)}
+        />
+      )}
+
+      {showCollections && (
+        <CollectionsPanel
+          lists={lists}
+          games={library}
+          onDeleteList={deleteListHandler}
+          onClose={() => setShowCollections(false)}
+          onOpenGame={(game) => { setShowCollections(false); openDetails(game); }}
+        />
+      )}
+
+      {showTrash && (
+        <TrashPanel
+          games={trash}
+          retentionDays={TRASH_RETENTION_DAYS}
+          onClose={() => setShowTrash(false)}
+          onRestore={handleRestoreGame}
+          onPermanentDelete={setPermanentDeleteTarget}
+        />
       )}
 
       {showExportModal && (
         <ExportModal
-          games={games}
+          games={library}
           onClose={() => setShowExportModal(false)}
         />
       )}
     </div>
   );
 };
+
+const TrashPanel = ({ games, retentionDays, onClose, onRestore, onPermanentDelete }) => (
+  <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center sm:justify-center sm:p-5" role="dialog" aria-modal="true" aria-label="Lixeira">
+    <button className="absolute inset-0 w-full" onClick={onClose} aria-label="Fechar lixeira" />
+    <div className="relative w-full sm:max-w-lg max-h-[85vh] overflow-y-auto surface-raised rounded-b-none sm:rounded-b-2xl p-5 sm:p-6 animate-slideUp">
+      <div className="flex items-center justify-between mb-1">
+        <h2 className="text-xl font-extrabold">Lixeira</h2>
+        <button onClick={onClose} className="icon-button" aria-label="Fechar"><Plus className="w-4 h-4 rotate-45" /></button>
+      </div>
+      <p className="text-xs text-slate-500 mb-5">Jogos excluídos ficam aqui por {retentionDays} dias antes de serem apagados para sempre.</p>
+      {games.length === 0 ? (
+        <p className="text-sm text-slate-500 py-8 text-center">A lixeira está vazia.</p>
+      ) : (
+        <div className="space-y-2">
+          {games.map(game => (
+            <div key={game.id} className="flex items-center gap-3 p-2.5 rounded-xl border border-white/[0.07] bg-white/[0.025]">
+              <div className="min-w-0 flex-1">
+                <div className="font-bold text-sm truncate">{game.name}</div>
+                <div className="text-[10px] text-slate-600">Excluído em {new Date(game.deletedAt).toLocaleDateString('pt-BR')}</div>
+              </div>
+              <button onClick={() => onRestore(game.id)} className="btn-secondary px-3 py-2 text-[11px] shrink-0">Restaurar</button>
+              <button onClick={() => onPermanentDelete(game)} className="btn-danger px-3 py-2 text-[11px] shrink-0">Excluir</button>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+);
 
 export default JaJoguei;

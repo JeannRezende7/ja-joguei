@@ -10,10 +10,12 @@ const FilterBar = ({
   filterPlatform,
   onPlatformChange,
   sortOrder = 'recent',
-  onSortChange
+  onSortChange,
+  showArchived = false,
+  onToggleArchived
 }) => {
   const [showFilters, setShowFilters] = useState(false);
-  const activeFilterCount = (filterStatus !== 'all' ? 1 : 0) + (filterPlatform !== 'all' ? 1 : 0);
+  const activeFilterCount = (filterStatus !== 'all' ? 1 : 0) + (filterPlatform !== 'all' ? 1 : 0) + (showArchived ? 1 : 0);
 
   return (
     <div className="mb-6 surface p-2 sm:p-3">
@@ -127,6 +129,13 @@ const FilterBar = ({
                   ))}
                 </div>
               </div>
+
+              {onToggleArchived && (
+                <label className="flex items-center gap-3 p-3 bg-slate-800/70 border border-slate-700 rounded-lg cursor-pointer">
+                  <input type="checkbox" checked={showArchived} onChange={e => onToggleArchived(e.target.checked)} className="w-5 h-5 accent-violet-500 cursor-pointer" />
+                  <span className="text-white text-sm font-medium">Mostrar jogos arquivados</span>
+                </label>
+              )}
             </div>
 
             <button

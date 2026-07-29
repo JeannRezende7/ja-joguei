@@ -98,12 +98,36 @@ export const updateGame = async (userId, gameId, gameData) => {
   }
 };
 
+// Exclusão definitiva (usada a partir da lixeira ou pela limpeza automática).
 export const deleteGame = async (userId, gameId) => {
   try {
     const gameRef = doc(db, 'users', userId, 'games', gameId);
     await deleteDoc(gameRef);
   } catch (error) {
     console.error('Erro ao deletar jogo:', error);
+    throw error;
+  }
+};
+
+// Move o jogo para a lixeira temporária em vez de apagar imediatamente.
+export const softDeleteGame = async (userId, gameId) => {
+  try {
+    const gameRef = doc(db, 'users', userId, 'games', gameId);
+    const deletedAt = new Date().toISOString();
+    await updateDoc(gameRef, { deletedAt });
+    return deletedAt;
+  } catch (error) {
+    console.error('Erro ao mover jogo para a lixeira:', error);
+    throw error;
+  }
+};
+
+export const restoreGame = async (userId, gameId) => {
+  try {
+    const gameRef = doc(db, 'users', userId, 'games', gameId);
+    await updateDoc(gameRef, { deletedAt: null });
+  } catch (error) {
+    console.error('Erro ao restaurar jogo:', error);
     throw error;
   }
 };
