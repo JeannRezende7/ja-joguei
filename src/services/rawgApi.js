@@ -24,6 +24,14 @@ export const searchGames = async (query) => {
       throw new Error(`HTTP ${response.status}`);
     }
     
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      const body = await response.text();
+      throw new Error(
+        `A API retornou ${contentType || 'um formato desconhecido'} em vez de JSON: ${body.slice(0, 80)}`
+      );
+    }
+
     const data = await response.json();
     const results = data.results || [];
     
