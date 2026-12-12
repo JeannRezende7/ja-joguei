@@ -41,8 +41,8 @@ const ExportModal = ({ games, onClose }) => {
     setExporting(true); setFeedback('');
     try {
       await Promise.all(Array.from(previewRef.current.querySelectorAll('img')).map(image => image.complete ? Promise.resolve() : new Promise(resolve => { image.onload=resolve; image.onerror=resolve; })));
-      const data = await toPng(previewRef.current, { pixelRatio:2, cacheBust:true, backgroundColor:'#f1e7d3', width:800, height:previewRef.current.scrollHeight });
-      const link=document.createElement('a'); link.download=`ja-joguei-${type}${year ? `-${year}` : ''}.png`; link.href=data; link.click();
+      const data = await toPng(previewRef.current, { pixelRatio:2, cacheBust:true, backgroundColor:'#f6f1e7', width:800, height:previewRef.current.scrollHeight });
+      const link=document.createElement('a'); link.download=`diario-de-jogos-${type}${year ? `-${year}` : ''}.png`; link.href=data; link.click();
       setFeedback('Ranking baixado com sucesso.');
     } catch (error) {
       console.error(error);
@@ -52,7 +52,7 @@ const ExportModal = ({ games, onClose }) => {
 
   return <div className="fixed inset-0 z-50  flex sm:items-center sm:justify-center sm:p-5" role="dialog" aria-modal="true" aria-label="Criar ranking">
     <div ref={containerRef} tabIndex={-1} className="w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-5xl surface-raised rounded-b-none sm:rounded-b-[22px] overflow-y-auto">
-      <header className="sticky top-0 z-20 px-5 sm:px-7 h-16 flex items-center justify-between" style={{ background: 'rgba(33,26,20,.94)', borderBottom: '1px solid var(--line)' }}>
+      <header className="sticky top-0 z-20 px-5 sm:px-7 h-16 flex items-center justify-between" style={{ background: 'var(--header)', borderBottom: '1px solid var(--line)' }}>
         <div><h2 className="font-extrabold">Criar ranking</h2><p className="hidden sm:block text-xs font-semibold mt-0.5">Transforme sua coleção em uma imagem para compartilhar</p></div>
         <button onClick={onClose} disabled={exporting} className="icon-button"><X className="w-4 h-4" /></button>
       </header>
@@ -77,13 +77,13 @@ const ExportModal = ({ games, onClose }) => {
         <main className="p-5 sm:p-7 min-w-0">
           <div className="flex items-end justify-between gap-4 mb-5"><div><p className="eyebrow mb-1">Prévia da lista</p><h3 className="text-xl sm:text-2xl font-extrabold">{title}</h3></div><span className="text-xs font-bold">{selected.length}/10 jogos</span></div>
           {selected.length ? <div className="space-y-2">
-            {selected.map((game,index) => <div key={game.id} className="flex items-center gap-3 p-2.5 rounded-2xl surface"><span className={`w-8 text-center text-sm font-extrabold ${index < 3 ? '' : 'opacity-50'}`}>{String(index+1).padStart(2,'0')}</span><div className="w-12 h-12 rounded-xl overflow-hidden  shrink-0">{game.coverImage ? <img src={game.coverImage} alt="" className="w-full h-full object-cover" /> : <Medal className="w-5 h-5 m-3.5 " />}</div><div className="min-w-0 flex-1"><div className="font-bold text-sm truncate">{game.name}</div><div className="text-xs font-semibold mt-0.5">{game.platform}</div></div><div className="flex items-center gap-1 text-xs font-bold text-amber-600"><Star className="w-3 h-3 fill-current" />{game.rating}</div></div>)}
+            {selected.map((game,index) => <div key={game.id} className="flex items-center gap-3 p-2.5 rounded-2xl surface"><span className={`w-8 text-center text-sm font-extrabold ${index < 3 ? '' : 'opacity-50'}`}>{String(index+1).padStart(2,'0')}</span><div className="w-12 h-12 rounded-xl overflow-hidden  shrink-0">{game.coverImage ? <img src={game.coverImage} alt="" className="w-full h-full object-cover" /> : <Medal className="w-5 h-5 m-3.5 " />}</div><div className="min-w-0 flex-1"><div className="font-bold text-sm truncate">{game.name}</div><div className="text-xs font-semibold mt-0.5">{game.platform}</div></div><div className="flex items-center gap-1 text-xs font-bold" style={{ color: 'var(--gold)' }}><Star className="w-3 h-3 fill-current" />{game.rating}</div></div>)}
           </div> : <div className="min-h-64 grid place-items-center rounded-[24px] text-center p-6"><div><Medal className="w-8 h-8  mx-auto mb-3" /><p className="font-bold">Nada para exportar</p><p className="text-xs font-semibold mt-1">{type === 'year' && !year ? 'Selecione um ano para montar a lista.' : 'Essa categoria ainda não possui jogos.'}</p></div></div>}
-          {feedback && <div className={`mt-4 p-3 rounded-xl text-xs font-bold ${feedback.includes('sucesso') ? 'bg-[#e6efe4] text-[#35503a]' : 'bg-[#3a211a] text-[#f0b49a]'}`}>{feedback}</div>}
+          {feedback && <div className="mt-4 p-3 rounded-xl text-xs font-bold" style={{ background: feedback.includes('sucesso') ? 'var(--green-soft)' : 'var(--danger-soft)', color: feedback.includes('sucesso') ? 'var(--green)' : 'var(--danger)' }}>{feedback}</div>}
         </main>
       </div>
 
-      <div className="lg:hidden sticky bottom-0 p-4 pb-[calc(16px+env(safe-area-inset-bottom))]" style={{ background: 'rgba(33,26,20,.94)', borderTop: '1px solid var(--line)' }}><button onClick={exportImage} disabled={exporting || !selected.length} className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 text-sm">{exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}{exporting ? 'Criando imagem...' : 'Baixar ranking em PNG'}</button></div>
+      <div className="lg:hidden sticky bottom-0 p-4 pb-[calc(16px+env(safe-area-inset-bottom))]" style={{ background: 'var(--header)', borderTop: '1px solid var(--line)' }}><button onClick={exportImage} disabled={exporting || !selected.length} className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 text-sm">{exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}{exporting ? 'Criando imagem...' : 'Baixar ranking em PNG'}</button></div>
 
       <div className="fixed -left-[9999px] top-0 w-[800px]"><div ref={previewRef} dangerouslySetInnerHTML={{ __html:generateRankingHTML(selected,title) }} /></div>
     </div>

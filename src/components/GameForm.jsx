@@ -12,7 +12,7 @@ const GameForm = ({ formData, onChange, onToggleTag }) => {
     <div className="space-y-5">
       <div className="flex gap-4">
         <div className="shrink-0 w-24">
-          <div className="aspect-[3/4] rounded-[6px] overflow-hidden -rotate-1" style={{ boxShadow: '5px 10px 20px rgba(64,40,18,.3)' }}>
+          <div className="aspect-[3/4] rounded-[6px] overflow-hidden -rotate-1" style={{ border: '1px solid var(--line)', boxShadow: 'var(--shadow)' }}>
             <CoverArt game={{ name: formData.name || 'Novo jogo', platform: formData.platform, coverImage: formData.coverImage }} />
           </div>
           {formData.coverImage && (
@@ -57,7 +57,7 @@ const GameForm = ({ formData, onChange, onToggleTag }) => {
           <div className="flex gap-1 pt-1" role="group" aria-label="Minha nota">
             {[1, 2, 3, 4, 5].map(rating => (
               <button key={rating} type="button" onClick={() => set({ rating })} className="transition active:scale-90" aria-label={`Nota ${rating} de 5`} aria-pressed={formData.rating === rating}>
-                <Star className={`w-7 h-7 ${rating <= formData.rating ? 'fill-amber-500 text-amber-500' : ''}`} style={rating <= formData.rating ? undefined : { color: '#d8c6a4' }} />
+                <Star className={`w-7 h-7 ${rating <= formData.rating ? 'star-on' : 'star-off'}`} />
               </button>
             ))}
           </div>
@@ -70,7 +70,7 @@ const GameForm = ({ formData, onChange, onToggleTag }) => {
           id="game-notes"
           value={formData.notes || ''}
           onChange={e => set({ notes: e.target.value })}
-          className="input-field handwritten !text-[21px] resize-none"
+          className="input-field handwritten !text-[22px] resize-none"
           rows="3"
           placeholder="Como foi jogar? O que ficou na memória?"
         />

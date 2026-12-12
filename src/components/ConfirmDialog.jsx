@@ -16,9 +16,9 @@ const ConfirmDialog = ({
 
   return (
     <div className="fixed inset-0 z-[60] flex items-end sm:items-center sm:justify-center sm:p-5" role="alertdialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
-      <button className="absolute inset-0 w-full" style={{ background: 'rgba(52,38,26,.55)' }} onClick={onCancel} aria-label="Cancelar" />
+      <button className="absolute inset-0 w-full" style={{ background: 'var(--overlay)' }} onClick={onCancel} aria-label="Cancelar" />
       <div ref={containerRef} tabIndex={-1} className="relative w-full sm:max-w-sm surface-raised rounded-b-none sm:rounded-b-2xl p-5 sm:p-6 animate-slideUp">
-        <div className={`w-11 h-11 rounded-2xl grid place-items-center mb-4 ${danger ? 'bg-[#3a211a] text-[#f0b49a]' : 'bg-[#2a221a] text-[#d97742]'}`}>
+        <div className="w-11 h-11 rounded-2xl grid place-items-center mb-4" style={{ background: danger ? 'var(--danger-soft)' : 'var(--accent-soft)', color: danger ? 'var(--danger)' : 'var(--accent)' }}>
           <AlertTriangle className="w-5 h-5" />
         </div>
         <h2 id="confirm-dialog-title" className="text-xl font-extrabold">{title}</h2>

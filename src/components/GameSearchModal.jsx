@@ -21,7 +21,7 @@ const GameSearchModal = ({ searchQuery, onSearchChange, searchResults, isSearchi
 
     {!isSearching && searchQuery.length >= 2 && searchResults.length === 0 && showResults && (
       <p className="text-sm font-semibold mt-3 px-1" style={{ color: 'var(--muted)' }}>
-        Não achei esse jogo. Sem problema: preencha o nome abaixo e guarde assim mesmo.
+        Não achei esse jogo. Sem problema: preencha o nome abaixo e registre assim mesmo.
       </p>
     )}
 
@@ -31,9 +31,9 @@ const GameSearchModal = ({ searchQuery, onSearchChange, searchResults, isSearchi
           <li key={game.id}>
             <button
               onClick={() => onSelectGame(game)}
-              className="w-full p-3 flex items-center gap-3.5 text-left transition hover:bg-[#2a221a]"
+              className="w-full p-3 flex items-center gap-3.5 text-left transition hover-surface"
             >
-              <span className="w-11 h-[60px] shrink-0 rounded-[4px] overflow-hidden grid place-items-center" style={{ background: 'var(--paper-2)' }}>
+              <span className="w-11 h-[60px] shrink-0 rounded-[4px] overflow-hidden grid place-items-center" style={{ background: 'var(--surface-2)' }}>
                 {game.coverImage ? (
                   <img
                     src={game.coverImage}

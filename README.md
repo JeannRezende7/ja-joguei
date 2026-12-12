@@ -1,25 +1,23 @@
-# Já Joguei — minha vitrine de jogos
+# Diário de Jogos
 
-Aplicativo web simples e acolhedor para guardar os jogos que você já jogou:
-a capa de cada jogo flutua em destaque numa **vitrine escura elegante** e,
-ao tocar nela, abre uma **página pautada** com a capa real, sua nota
-e suas anotações.
+Aplicativo web para registrar os jogos que você jogou: capa real, nota em
+estrelas, situação, horas, favorito e anotações datadas — como um diário
+editorial da sua vida jogando.
 
 ## Como é
 
-- **Uma tela só**: a vitrine, agrupada por situação (Jogando, Terminei,
-  Quero jogar, Abandonei), com busca discreta, etiquetas simples de filtro, carimbo de situação
-  em cada capa e botão Anotações com tudo que você escreveu.
-- **Livro aberto**: capa real do jogo, nota em estrelas, situação, horas,
-  favorito e anotações em página de caderno.
-- **Adicionar sem burocracia**: digite o nome, escolha o resultado e a busca
+- **Três abas**: **Diário** (estatísticas, jogando agora e anotações
+  recentes), **Coleção** (grade densa de capas com busca e filtros por
+  situação) e **Ano** (retrospectiva dos jogos zerados por ano e mês).
+- **Tema claro e escuro**, alternáveis pelo botão lua/sol, seguindo o
+  aparelho ao abrir e lembrando a preferência.
+- **Folha do jogo**: ao tocar numa capa, dá para avaliar, mudar a situação,
+  ajustar horas, favoritar e escrever a anotação ali mesmo.
+- **Registrar sem burocracia**: digite o nome, escolha o resultado e a busca
   automática preenche capa, ano, gênero, desenvolvedora e sinopse
   (RAWG → Steam → Wikipedia; tudo editável, cadastro manual continua).
 - Login com email/senha ou Google; jogos salvos na sua conta (Firestore).
 - Exportar ranking e lixeira ficam recolhidos no menu "···".
-
-Recursos antigos (estatísticas, coleções, fila, diário) saíram da frente para
-o app ficar simples; os dados continuam preservados.
 
 Teste agora mesmo :)
 https://ja-joguei.netlify.app/

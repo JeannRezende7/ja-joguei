@@ -1,39 +1,19 @@
 {
-  "short_name": "Já Joguei",
-  "name": "Já Joguei - Gerenciador de Jogos",
-  "description": "Organize e gerencie sua biblioteca de jogos pessoal.",
+  "short_name": "Diário de Jogos",
+  "name": "Diário de Jogos",
+  "description": "Registre os jogos que você jogou, suas notas, situações e anotações.",
   "icons": [
-    {
-      "src": "icons/icon-192.png",
-      "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-maskable-192.png",
-      "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "maskable"
-    },
-    {
-      "src": "icons/icon-maskable-512.png",
-      "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "maskable"
-    }
+    { "src": "icons/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "icons/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "type": "image/png", "sizes": "192x192", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
   ],
   "start_url": ".",
   "id": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#080a0f",
-  "background_color": "#080a0f",
+  "theme_color": "#f6f1e7",
+  "background_color": "#f6f1e7",
   "lang": "pt-BR"
 }

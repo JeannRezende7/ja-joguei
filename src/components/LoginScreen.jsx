@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { loginWithGoogle, loginWithEmail, registerWithEmail } from '../services/firebase';
+import AppIcon from './AppIcon';
 
-const LoginScreen = ({ onLogin }) => {
+const LoginScreen = ({ onLogin, theme, onToggleTheme }) => {
   const [loginMode, setLoginMode] = useState('login');
   const [authData, setAuthData] = useState({
     email: '',
@@ -72,19 +74,23 @@ const LoginScreen = ({ onLogin }) => {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="surface-raised w-full max-w-md p-6 sm:p-8">
+      <div className="surface-raised w-full max-w-md p-6 sm:p-8 relative">
+        <button
+          onClick={onToggleTheme}
+          className="icon-button absolute top-4 right-4"
+          aria-label={theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'}
+          aria-pressed={theme === 'dark'}
+          title={theme === 'dark' ? 'Tema claro' : 'Tema escuro'}
+        >
+          {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+        </button>
         <div className="text-center mb-8">
-          <div className="mini-spines justify-center mb-4" aria-hidden="true">
-            <span style={{ height: 36, background: '#7a3b2e' }} />
-            <span style={{ height: 44, background: '#496b4f' }} />
-            <span style={{ height: 40, background: '#31556e' }} />
-            <span style={{ height: 42, background: '#9a6b2f', transform: 'rotate(8deg)', transformOrigin: 'bottom left' }} />
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold mb-1">Já Joguei</h1>
-          <p className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>Sua estante de jogos, com anotações</p>
+          <div className="flex justify-center mb-4"><AppIcon size={76} /></div>
+          <h1 className="text-3xl sm:text-4xl font-black mb-1">Diário de Jogos</h1>
+          <p className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>O que você jogou, o que você achou</p>
         </div>
 
-        <div className="flex gap-2 mb-6 p-1 rounded-full" style={{ background: 'var(--paper-2)', border: '1px solid var(--line)' }}>
+        <div className="flex gap-2 mb-6 p-1 rounded-full" style={{ background: 'var(--surface-2)', border: '1px solid var(--line)' }}>
           <button
             onClick={() => { setLoginMode('login'); setError(''); }}
             className={`flex-1 py-2 rounded-full text-sm font-extrabold transition ${
@@ -104,7 +110,7 @@ const LoginScreen = ({ onLogin }) => {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-2xl text-sm font-semibold" style={{ background: '#fbe9e2', border: '1px solid #efc4b2', color: '#9a3b1e' }}>
+          <div className="mb-4 p-3 rounded-2xl text-sm font-semibold" style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger-line)', color: 'var(--danger)' }}>
             {error}
           </div>
         )}
@@ -151,7 +157,7 @@ const LoginScreen = ({ onLogin }) => {
             <div className="w-full" style={{ borderTop: '1px solid var(--line)' }}></div>
           </div>
           <div className="relative flex justify-center text-xs">
-            <span className="px-2 font-bold" style={{ background: 'var(--paper)', color: 'var(--muted)' }}>ou</span>
+            <span className="px-2 font-bold" style={{ background: 'var(--surface)', color: 'var(--muted)' }}>ou</span>
           </div>
         </div>
 

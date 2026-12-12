@@ -5,10 +5,10 @@ const ToastContext = createContext(null);
 
 const ICONS = { success: CheckCircle2, error: XCircle, warning: AlertTriangle, info: Info };
 const ACCENTS = {
-  success: 'text-[#4d6b4f]',
-  error: 'text-[#9a3b1e]',
-  warning: 'text-[#9a6b2f]',
-  info: 'text-[#31556e]'
+  success: '',
+  error: '',
+  warning: '',
+  info: ''
 };
 
 let idCounter = 0;

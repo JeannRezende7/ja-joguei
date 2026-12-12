@@ -6,9 +6,10 @@ import GameModal from './components/GameModal';
 import ExportModal from './components/ExportModal';
 import GameDetailsModal from './components/GameDetailsModal';
 import ConfirmDialog from './components/ConfirmDialog';
-import { ShelfView } from './components/AppContent';
+import { DiaryView } from './components/AppContent';
 import { useGameSearch } from './hooks/useGameSearch';
 import { useAuth } from './hooks/useAuth';
+import { useTheme } from './hooks/useTheme';
 import { addGame, updateGame, deleteGame, softDeleteGame, restoreGame, getGames, logout } from './services/firebase';
 import { detectPlatform, mapGenresToTags, filterGames, activeGames, trashedGames, pushStatusHistory } from './utils/gameUtils';
 import { useToast } from './context/ToastContext';
@@ -16,8 +17,9 @@ import { fetchSteamDetails } from './services/gameSearchApi';
 
 const TRASH_RETENTION_DAYS = 30;
 
-const JaJoguei = () => {
+const DiarioDeJogos = () => {
   const { user, loading: authLoading } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const toast = useToast();
   const [games, setGames] = useState([]);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -150,7 +152,7 @@ const JaJoguei = () => {
       setGames([newGame, ...games]);
       setShowAddModal(false);
       resetForm();
-      toast.success(`${newGame.name} adicionado à sua biblioteca.`);
+      toast.success(`${newGame.name} registrado no diário.`);
     } catch (error) {
       console.error('Erro ao adicionar jogo:', error);
       toast.error('Erro ao adicionar jogo. Tente novamente.');
@@ -274,6 +276,17 @@ const JaJoguei = () => {
     }
   };
 
+  const patchGameFields = async (game, patch, message) => {
+    try {
+      await updateGame(user.uid, game.id, patch);
+      patchGame(game.id, patch);
+      if (message) toast.success(message);
+    } catch (error) {
+      console.error('Erro ao atualizar jogo:', error);
+      toast.error('Não foi possível guardar a alteração.');
+    }
+  };
+
   const startEdit = (game) => {
     setEditingGame(game);
     setFormData(game);
@@ -330,19 +343,21 @@ const JaJoguei = () => {
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="handwritten text-3xl" style={{ color: 'var(--muted)' }}>abrindo a estante…</div>
+        <div className="handwritten text-3xl" style={{ color: 'var(--muted)' }}>abrindo o diário…</div>
       </div>
     );
   }
 
   if (!user) {
-    return <LoginScreen onLogin={handleLogin} />;
+    return <LoginScreen onLogin={handleLogin} theme={theme} onToggleTheme={toggleTheme} />;
   }
 
   return (
     <div className="min-h-screen">
       <Header
         user={user}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onLogout={handleLogout}
         onExport={() => setShowExportModal(true)}
         onAdd={() => setShowAddModal(true)}
@@ -350,7 +365,7 @@ const JaJoguei = () => {
         trashCount={trash.length}
       />
 
-      <ShelfView
+      <DiaryView
         games={library}
         filteredGames={filteredGamesList}
         loading={loading && !showAddModal && !editingGame}
@@ -399,6 +414,7 @@ const JaJoguei = () => {
           onDelete={handleDeleteGame}
           onQuickStatus={quickChangeStatus}
           onToggleFavorite={toggleFavorite}
+          onPatch={patchGameFields}
         />
       )}
 
@@ -448,7 +464,7 @@ const JaJoguei = () => {
 
 const TrashPanel = ({ games, retentionDays, onClose, onRestore, onPermanentDelete }) => (
   <div className="fixed inset-0 z-50 flex items-end sm:items-center sm:justify-center sm:p-5" role="dialog" aria-modal="true" aria-label="Lixeira">
-    <button className="absolute inset-0 w-full" style={{ background: 'rgba(52,38,26,.55)' }} onClick={onClose} aria-label="Fechar lixeira" />
+    <button className="absolute inset-0 w-full" style={{ background: 'var(--overlay)' }} onClick={onClose} aria-label="Fechar lixeira" />
     <div className="relative w-full sm:max-w-lg max-h-[85vh] overflow-y-auto surface-raised rounded-b-none sm:rounded-b-2xl p-5 sm:p-6 animate-slideUp">
       <div className="flex items-center justify-between mb-1">
         <h2 className="text-xl font-extrabold">Lixeira</h2>
@@ -460,7 +476,7 @@ const TrashPanel = ({ games, retentionDays, onClose, onRestore, onPermanentDelet
       ) : (
         <div className="space-y-2">
           {games.map(game => (
-            <div key={game.id} className="flex items-center gap-3 p-3 rounded-2xl" style={{ border: '1px solid var(--line)', background: '#211a14' }}>
+            <div key={game.id} className="flex items-center gap-3 p-3 rounded-2xl" style={{ border: '1px solid var(--line)', background: 'var(--surface-2)' }}>
               <div className="min-w-0 flex-1">
                 <div className="font-bold text-sm truncate">{game.name}</div>
                 <div className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>Excluído em {new Date(game.deletedAt).toLocaleDateString('pt-BR')}</div>
@@ -475,4 +491,4 @@ const TrashPanel = ({ games, retentionDays, onClose, onRestore, onPermanentDelet
   </div>
 );
 
-export default JaJoguei;
+export default DiarioDeJogos;
