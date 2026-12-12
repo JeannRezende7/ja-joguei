@@ -18,14 +18,13 @@ test('estante agrupa por situação e abre o jogo ao tocar no case', () => {
   expect(onOpen).toHaveBeenCalledWith(games[0]);
 });
 
-test('case mostra capa real, faixa da plataforma e etiqueta com ano e nota', () => {
+test('vitrine mostra capa real flutuando e etiqueta com plataforma, ano e nota', () => {
   render(<GameShelf games={games} onOpen={() => {}} />);
   expect(screen.getByAltText('Capa de Hades II')).toBeTruthy();
-  expect(screen.getByText('PC')).toBeTruthy();
   expect(screen.getByText('Switch')).toBeTruthy();
   expect(screen.getByText('PlayStation')).toBeTruthy();
-  expect(screen.getByText(/2025 · ★ 5/)).toBeTruthy();
-  // Sem capa: case gerado com título, nunca imagem quebrada
+  expect(screen.getByText(/PC · 2025 · ★ 5/)).toBeTruthy();
+  // Sem capa: arte gerada com título, nunca imagem quebrada
   expect(screen.getByLabelText('Capa gerada de Celeste')).toBeTruthy();
 });
 

@@ -31,7 +31,7 @@ const GameSearchModal = ({ searchQuery, onSearchChange, searchResults, isSearchi
           <li key={game.id}>
             <button
               onClick={() => onSelectGame(game)}
-              className="w-full p-3 flex items-center gap-3.5 text-left transition hover:bg-[#f8efdc]"
+              className="w-full p-3 flex items-center gap-3.5 text-left transition hover:bg-[#2a221a]"
             >
               <span className="w-11 h-[60px] shrink-0 rounded-[4px] overflow-hidden grid place-items-center" style={{ background: 'var(--paper-2)' }}>
                 {game.coverImage ? (

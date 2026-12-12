@@ -1,13 +1,13 @@
-# Já Joguei — minha estante de jogos
+# Já Joguei — minha vitrine de jogos
 
 Aplicativo web simples e acolhedor para guardar os jogos que você já jogou:
-cada jogo vira um **livrinho de lombada colorida numa estante de madeira** e,
-ao tocar nele, o livro abre numa **página pautada** com a capa real, sua nota
+a capa de cada jogo flutua em destaque numa **vitrine escura elegante** e,
+ao tocar nela, abre uma **página pautada** com a capa real, sua nota
 e suas anotações.
 
 ## Como é
 
-- **Uma tela só**: a estante, agrupada por situação (Jogando, Terminei,
+- **Uma tela só**: a vitrine, agrupada por situação (Jogando, Terminei,
   Quero jogar, Abandonei), com busca discreta e etiquetas simples de filtro.
 - **Livro aberto**: capa real do jogo, nota em estrelas, situação, horas,
   favorito e anotações em página de caderno.

@@ -14,11 +14,11 @@ export const ShelfView = ({
   <main className="app-container pt-7 sm:pt-10 pb-16">
     <div className="flex items-end justify-between gap-4 flex-wrap">
       <div>
-        <h2 className="text-3xl sm:text-4xl font-bold leading-tight">Minha estante</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold leading-tight">Minha vitrine</h2>
         <p className="text-sm font-semibold mt-1" style={{ color: 'var(--muted)' }}>
           {games.length === 0
             ? 'Nenhum jogo por aqui ainda'
-            : `${games.length} ${games.length === 1 ? 'jogo guardado' : 'jogos guardados'} — toque num livro para abrir`}
+            : `${games.length} ${games.length === 1 ? 'jogo guardado' : 'jogos guardados'} — toque numa capa para abrir`}
         </p>
       </div>
       <label className="relative w-full sm:w-64">
@@ -27,8 +27,8 @@ export const ShelfView = ({
           value={searchTerm}
           onChange={e => onSearchChange(e.target.value)}
           className="input-field !pl-10 !rounded-full"
-          placeholder="Procurar na estante…"
-          aria-label="Procurar jogo na estante"
+          placeholder="Procurar na vitrine…"
+          aria-label="Procurar jogo na vitrine"
         />
       </label>
     </div>
@@ -92,9 +92,9 @@ export const ShelfView = ({
             <span style={{ height: 44, background: '#31556e' }} />
             <span style={{ height: 46, background: '#9a6b2f', transform: 'rotate(8deg)', transformOrigin: 'bottom left' }} />
           </div>
-          <h3 className="text-2xl font-bold">Sua estante está vazia</h3>
+          <h3 className="text-2xl font-bold">Sua vitrine está vazia</h3>
           <p className="text-sm font-semibold mt-2 max-w-sm mx-auto" style={{ color: 'var(--muted)' }}>
-            Adicione o primeiro jogo que você jogou — ele vira um livrinho aqui, com espaço para suas anotações.
+            Adicione o primeiro jogo que você jogou — a capa dele fica em destaque aqui, com espaço para suas anotações.
           </p>
           <button onClick={onAdd} className="btn-primary px-6 py-3 text-sm mt-6 inline-flex items-center gap-2">
             <Plus className="w-4 h-4" /> Adicionar meu primeiro jogo

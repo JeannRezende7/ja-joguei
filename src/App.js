@@ -460,7 +460,7 @@ const TrashPanel = ({ games, retentionDays, onClose, onRestore, onPermanentDelet
       ) : (
         <div className="space-y-2">
           {games.map(game => (
-            <div key={game.id} className="flex items-center gap-3 p-3 rounded-2xl" style={{ border: '1px solid var(--line)', background: '#fffdf7' }}>
+            <div key={game.id} className="flex items-center gap-3 p-3 rounded-2xl" style={{ border: '1px solid var(--line)', background: '#211a14' }}>
               <div className="min-w-0 flex-1">
                 <div className="font-bold text-sm truncate">{game.name}</div>
                 <div className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>Excluído em {new Date(game.deletedAt).toLocaleDateString('pt-BR')}</div>

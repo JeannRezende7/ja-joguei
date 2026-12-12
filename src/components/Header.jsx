@@ -24,20 +24,20 @@ const Header = ({ user, onLogout, onExport, onAdd, onOpenTrash, trashCount = 0 }
   const item = (Icon, label, action) => (
     <button
       onClick={() => { setMenu(false); action(); }}
-      className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-left hover:bg-[#f8efdc] transition"
+      className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-left hover:bg-[#2a221a] transition"
     >
       <Icon className="w-4 h-4" style={{ color: 'var(--muted)' }} /> {label}
     </button>
   );
 
   return (
-    <header className="sticky top-0 z-30 backdrop-blur-md" style={{ background: 'rgba(241,231,211,.88)', borderBottom: '1px solid var(--line)' }}>
+    <header className="sticky top-0 z-30 backdrop-blur-md" style={{ background: 'rgba(20,17,14,.88)', borderBottom: '1px solid var(--line)' }}>
       <div className="app-container h-16 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <MiniSpines />
           <div className="min-w-0">
             <h1 className="text-[22px] leading-none font-bold">Já Joguei</h1>
-            <p className="text-xs font-semibold truncate" style={{ color: 'var(--muted)' }}>minha estante de jogos</p>
+            <p className="text-xs font-semibold truncate" style={{ color: 'var(--muted)' }}>minha vitrine de jogos</p>
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">

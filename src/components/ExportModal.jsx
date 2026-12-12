@@ -52,7 +52,7 @@ const ExportModal = ({ games, onClose }) => {
 
   return <div className="fixed inset-0 z-50  flex sm:items-center sm:justify-center sm:p-5" role="dialog" aria-modal="true" aria-label="Criar ranking">
     <div ref={containerRef} tabIndex={-1} className="w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-5xl surface-raised rounded-b-none sm:rounded-b-[22px] overflow-y-auto">
-      <header className="sticky top-0 z-20 px-5 sm:px-7 h-16 flex items-center justify-between" style={{ background: 'rgba(255,250,240,.94)', borderBottom: '1px solid var(--line)' }}>
+      <header className="sticky top-0 z-20 px-5 sm:px-7 h-16 flex items-center justify-between" style={{ background: 'rgba(33,26,20,.94)', borderBottom: '1px solid var(--line)' }}>
         <div><h2 className="font-extrabold">Criar ranking</h2><p className="hidden sm:block text-xs font-semibold mt-0.5">Transforme sua coleção em uma imagem para compartilhar</p></div>
         <button onClick={onClose} disabled={exporting} className="icon-button"><X className="w-4 h-4" /></button>
       </header>
@@ -79,11 +79,11 @@ const ExportModal = ({ games, onClose }) => {
           {selected.length ? <div className="space-y-2">
             {selected.map((game,index) => <div key={game.id} className="flex items-center gap-3 p-2.5 rounded-2xl surface"><span className={`w-8 text-center text-sm font-extrabold ${index < 3 ? '' : 'opacity-50'}`}>{String(index+1).padStart(2,'0')}</span><div className="w-12 h-12 rounded-xl overflow-hidden  shrink-0">{game.coverImage ? <img src={game.coverImage} alt="" className="w-full h-full object-cover" /> : <Medal className="w-5 h-5 m-3.5 " />}</div><div className="min-w-0 flex-1"><div className="font-bold text-sm truncate">{game.name}</div><div className="text-xs font-semibold mt-0.5">{game.platform}</div></div><div className="flex items-center gap-1 text-xs font-bold text-amber-600"><Star className="w-3 h-3 fill-current" />{game.rating}</div></div>)}
           </div> : <div className="min-h-64 grid place-items-center rounded-[24px] text-center p-6"><div><Medal className="w-8 h-8  mx-auto mb-3" /><p className="font-bold">Nada para exportar</p><p className="text-xs font-semibold mt-1">{type === 'year' && !year ? 'Selecione um ano para montar a lista.' : 'Essa categoria ainda não possui jogos.'}</p></div></div>}
-          {feedback && <div className={`mt-4 p-3 rounded-xl text-xs font-bold ${feedback.includes('sucesso') ? 'bg-[#e6efe4] text-[#35503a]' : 'bg-[#fbe9e2] text-[#9a3b1e]'}`}>{feedback}</div>}
+          {feedback && <div className={`mt-4 p-3 rounded-xl text-xs font-bold ${feedback.includes('sucesso') ? 'bg-[#e6efe4] text-[#35503a]' : 'bg-[#3a211a] text-[#f0b49a]'}`}>{feedback}</div>}
         </main>
       </div>
 
-      <div className="lg:hidden sticky bottom-0 p-4 pb-[calc(16px+env(safe-area-inset-bottom))]" style={{ background: 'rgba(255,250,240,.94)', borderTop: '1px solid var(--line)' }}><button onClick={exportImage} disabled={exporting || !selected.length} className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 text-sm">{exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}{exporting ? 'Criando imagem...' : 'Baixar ranking em PNG'}</button></div>
+      <div className="lg:hidden sticky bottom-0 p-4 pb-[calc(16px+env(safe-area-inset-bottom))]" style={{ background: 'rgba(33,26,20,.94)', borderTop: '1px solid var(--line)' }}><button onClick={exportImage} disabled={exporting || !selected.length} className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 text-sm">{exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}{exporting ? 'Criando imagem...' : 'Baixar ranking em PNG'}</button></div>
 
       <div className="fixed -left-[9999px] top-0 w-[800px]"><div ref={previewRef} dangerouslySetInnerHTML={{ __html:generateRankingHTML(selected,title) }} /></div>
     </div>

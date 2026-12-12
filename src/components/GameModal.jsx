@@ -31,7 +31,7 @@ const GameModal = ({
         className="relative w-full sm:max-w-xl max-h-[94vh] overflow-y-auto animate-slideUp rounded-t-[22px] sm:rounded-[22px] flex flex-col"
         style={{ background: 'var(--paper)', border: '1px solid var(--line)', boxShadow: '0 30px 70px rgba(64,40,18,.35)' }}
       >
-        <div className="sticky top-0 z-10 px-5 sm:px-7 py-4 flex items-center justify-between" style={{ background: 'rgba(255,250,240,.94)', borderBottom: '1px solid var(--line)' }}>
+        <div className="sticky top-0 z-10 px-5 sm:px-7 py-4 flex items-center justify-between" style={{ background: 'rgba(33,26,20,.94)', borderBottom: '1px solid var(--line)' }}>
           <h2 className="text-[22px] font-bold">{isEditing ? 'Editar o livro' : 'Um livro novo para a estante'}</h2>
           <button onClick={attemptClose} className="icon-button" aria-label="Fechar"><X className="w-4 h-4" /></button>
         </div>
@@ -56,7 +56,7 @@ const GameModal = ({
           <GameForm formData={formData} onChange={onFormChange} onToggleTag={onToggleTag} />
         </div>
 
-        <div className="sticky bottom-0 px-5 sm:px-7 py-4 flex gap-3 pb-safe" style={{ background: 'rgba(255,250,240,.94)', borderTop: '1px solid var(--line)' }}>
+        <div className="sticky bottom-0 px-5 sm:px-7 py-4 flex gap-3 pb-safe" style={{ background: 'rgba(33,26,20,.94)', borderTop: '1px solid var(--line)' }}>
           <button onClick={onSave} className="btn-primary flex-1 py-3.5 flex items-center justify-center gap-2 text-[15px]">
             <Check className="w-4 h-4" /> {isEditing ? 'Salvar' : 'Guardar na estante'}
           </button>

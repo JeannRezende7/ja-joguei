@@ -3,9 +3,9 @@ import { Star } from 'lucide-react';
 import { STATUSES } from '../data/constants';
 import CoverArt from './CoverArt';
 
-// Prateleira de caixas de jogo: cada jogo é um case em pé, de frente, com a
-// capa real ocupando a frente e a faixa da plataforma no topo, como caixa de
-// verdade. Ao tocar, abre a página pautada com as anotações.
+// Vitrine (ideia A aprovada pelo Jeann): fundo escuro elegante e a capa real
+// flutuando em destaque, com sombra e reflexo, como vitrine de coleção.
+// Ao tocar, abre a página pautada com as anotações.
 const PLATFORM_BANDS = [
   { match: /playstation|ps[1-5]|psp|vita/i, label: 'PlayStation', color: '#1f4e9e' },
   { match: /xbox/i, label: 'Xbox', color: '#2e7d32' },
@@ -23,7 +23,7 @@ export const platformBand = (platform = '') => {
 export const GameCase = ({ game, onOpen }) => {
   const status = STATUSES.find(item => item.value === game.status);
   const band = platformBand(game.platform);
-  const meta = [game.releaseYear || null, game.rating ? `★ ${game.rating}` : null]
+  const meta = [band.label, game.releaseYear || null, game.rating ? `★ ${game.rating}` : null]
     .filter(Boolean).join(' · ');
   return (
     <button
@@ -34,14 +34,12 @@ export const GameCase = ({ game, onOpen }) => {
       title={game.name}
     >
       <span className="case-body">
-        <span className="case-band" style={{ background: band.color }}>{band.label}</span>
         <span className="case-cover">
           <CoverArt game={game} hidePlatform />
         </span>
         {game.favorite && <span className="case-star" title="Favorito"><Star className="w-3.5 h-3.5 fill-current" /></span>}
         {game.platinado && <span className="case-platinum" title="Platinado / 100%">100%</span>}
       </span>
-      <span className="case-plank" aria-hidden="true" />
       <span className="case-label">
         <span className="case-title">{game.name}</span>
         {meta && <span className="case-meta">{meta}</span>}
@@ -73,7 +71,7 @@ const GameShelf = ({ games, onOpen }) => {
   return (
     <div className="space-y-9">
       {groups.map(({ status, games: groupGames }) => (
-        <section key={status.value} aria-label={`Prateleira ${status.label}`}>
+        <section key={status.value} aria-label={`Vitrine ${status.label}`}>
           <div className="flex items-baseline gap-2.5 mb-3 px-1">
             <h2 className="text-xl sm:text-2xl font-bold">{status.label}</h2>
             <span className="text-[13px] font-bold" style={{ color: 'var(--muted)' }}>
