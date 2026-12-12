@@ -20,7 +20,7 @@ const GameForm = ({ formData, onChange, onToggleTag }) => {
             <img
               src={formData.coverImage}
               alt="Capa"
-              className="w-full h-48 object-cover rounded-lg"
+              className="w-36 aspect-[3/4] object-cover rounded-lg shadow-lg"
               onError={(e) => { e.target.style.display = 'none'; }}
             />
             <button
@@ -192,6 +192,22 @@ const GameForm = ({ formData, onChange, onToggleTag }) => {
               aria-label="Progresso do jogo em porcentagem"
             />
           </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="block text-slate-300 mb-1.5 text-sm font-medium">Ano de lançamento</label>
+            <input type="number" min="1950" max="2100" value={formData.releaseYear || ''} onChange={e => onChange({ ...formData, releaseYear: e.target.value ? Number(e.target.value) : '' })} className="input-field" placeholder="Ex: 2017" />
+          </div>
+          <div>
+            <label className="block text-slate-300 mb-1.5 text-sm font-medium">Desenvolvedora</label>
+            <input type="text" value={formData.developer || ''} onChange={e => onChange({ ...formData, developer: e.target.value })} className="input-field" placeholder="Ex: Nintendo" />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-slate-300 mb-1.5 text-sm font-medium">Sinopse <span className="text-slate-500 font-normal">(preenchida pela busca, editável)</span></label>
+          <textarea value={formData.synopsis || ''} onChange={e => onChange({ ...formData, synopsis: e.target.value })} className="input-field resize-none" rows="3" placeholder="Sobre o que é o jogo..." />
         </div>
 
         <div>

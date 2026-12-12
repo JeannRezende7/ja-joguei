@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUp, FolderOpen, Gamepad2, LayoutGrid, LayoutList, Library, Plus, Star, Trash2, Trophy, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, FolderOpen, Gamepad2, LayoutGrid, LayoutList, LibraryBig, Library, Plus, Star, Trash2, Trophy, X } from 'lucide-react';
 import StatsCards from './StatsCards';
 import FilterBar from './FilterBar';
 import GameCard from './GameCard';
+import GameShelf, { ShelfRow } from './GameShelf';
 import { GameGridSkeleton, StatCardsSkeleton } from './Skeletons';
 import { getAvailableYears } from '../utils/exportUtils';
 import { getYearRetrospective, getMonthlySummary } from '../utils/gameUtils';
@@ -77,7 +78,7 @@ export const HomeView = ({ user, games, stats, loading, onAdd, onLibrary, onOpen
 
       {recent.length > 0 && <section>
         <SectionHeading kicker="Últimos registros" title="Adicionados recentemente" action={<button onClick={onLibrary} className="text-xs font-bold text-lime-400 flex items-center gap-1.5">Ver todos <ArrowRight className="w-3.5 h-3.5" /></button>} />
-        <div className="grid md:grid-cols-2 gap-4">{recent.map(game => <GameCard key={game.id} game={game} onEdit={onOpen} minimal />)}</div>
+        <ShelfRow games={recent} onOpen={onOpen} />
       </section>}
     </main>
   );
@@ -124,6 +125,7 @@ export const LibraryView = ({
       </div>
       <div className="flex items-center gap-2">
         <div className="flex rounded-xl border border-white/[0.08] overflow-hidden" role="group" aria-label="Modo de visualização">
+          <button onClick={() => onChangeViewMode('shelf')} aria-pressed={viewMode === 'shelf'} className={`p-2.5 ${viewMode === 'shelf' ? 'bg-lime-400 text-black' : 'bg-white/[0.03] text-slate-400'}`} aria-label="Visualização em estante"><LibraryBig className="w-4 h-4" /></button>
           <button onClick={() => onChangeViewMode('grid')} aria-pressed={viewMode === 'grid'} className={`p-2.5 ${viewMode === 'grid' ? 'bg-lime-400 text-black' : 'bg-white/[0.03] text-slate-400'}`} aria-label="Visualização em grade"><LayoutGrid className="w-4 h-4" /></button>
           <button onClick={() => onChangeViewMode('compact')} aria-pressed={viewMode === 'compact'} className={`p-2.5 ${viewMode === 'compact' ? 'bg-lime-400 text-black' : 'bg-white/[0.03] text-slate-400'}`} aria-label="Visualização compacta"><LayoutList className="w-4 h-4" /></button>
         </div>
@@ -140,7 +142,9 @@ export const LibraryView = ({
     <FilterBar {...filters} />
     {loading ? <GameGridSkeleton /> :
       filteredGames.length === 0 ? <Empty icon={Library} title={games.length ? 'Nenhum resultado encontrado' : 'Sua biblioteca está vazia'} subtitle={games.length ? 'Tente remover alguns filtros.' : 'Adicione seu primeiro jogo para começar.'} /> :
-      viewMode === 'compact' ? (
+      viewMode === 'shelf' ? (
+        <GameShelf games={filteredGames} onOpen={onOpen} onToggleFavorite={onToggleFavorite} />
+      ) : viewMode === 'compact' ? (
         <div className="space-y-2">{filteredGames.map(game => <GameCard key={game.id} game={game} onEdit={onOpen} onToggleFavorite={onToggleFavorite} compact />)}</div>
       ) : (
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">{filteredGames.map(game => <GameCard key={game.id} game={game} onEdit={onOpen} onDelete={onDelete} onToggleFavorite={onToggleFavorite} />)}</div>

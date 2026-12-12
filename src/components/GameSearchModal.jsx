@@ -49,9 +49,9 @@ const GameSearchModal = ({
               onClick={() => onSelectGame(game)}
               className="w-full p-3 active:bg-slate-800 transition flex items-center gap-3 text-left border-b border-slate-800 last:border-0"
             >
-              <div className="w-14 h-14 flex-shrink-0 bg-slate-800 rounded-md overflow-hidden">
-                {game.background_image ? (
-                  <img src={game.background_image} alt={game.name} className="w-full h-full object-cover" />
+              <div className="w-11 h-[60px] flex-shrink-0 bg-slate-800 rounded-md overflow-hidden">
+                {game.coverImage ? (
+                  <img src={game.coverImage} alt={game.name} loading="lazy" className="w-full h-full object-cover" onError={e => { if (game.coverFallback && e.currentTarget.src !== game.coverFallback) e.currentTarget.src = game.coverFallback; else e.currentTarget.style.display = 'none'; }} />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-2xl">🎮</div>
                 )}
@@ -59,11 +59,12 @@ const GameSearchModal = ({
               <div className="flex-1 min-w-0">
                 <div className="text-white font-semibold text-sm truncate">{game.name}</div>
                 <div className="text-slate-500 text-xs mt-0.5">
-                  {game.released && `${new Date(game.released).getFullYear()}`}
-                  {game.rating ? ` • ⭐ ${game.rating.toFixed(1)}` : ''}
+                  {game.releaseYear || ''}
+                  {game.genres?.length ? `${game.releaseYear ? ' • ' : ''}${game.genres.slice(0, 2).join(', ')}` : ''}
+                  {game.source ? ` • via ${game.source}` : ''}
                 </div>
                 <div className="text-violet-400 text-xs mt-0.5 truncate">
-                  {game.platforms?.slice(0, 3).map(p => p.platform.name).join(', ')}
+                  {game.platforms?.slice(0, 3).join(', ')}
                 </div>
               </div>
               <Check className="w-4 h-4 text-emerald-400 flex-shrink-0" />

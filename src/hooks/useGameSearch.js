@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { searchGames } from '../services/rawgApi';
+import { searchGames } from '../services/gameSearchApi';
 
 export const useGameSearch = () => {
   const [searchQuery, setSearchQuery] = useState('');

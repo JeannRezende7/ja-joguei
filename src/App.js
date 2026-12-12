@@ -14,6 +14,7 @@ import { addGame, updateGame, deleteGame, softDeleteGame, restoreGame, getGames,
 import { detectPlatform, mapGenresToTags, calculateStats, filterGames, activeGames, trashedGames, pushStatusHistory } from './utils/gameUtils';
 import { getLists, createList, deleteList, toggleGameInList, getQueue, addToQueue, removeFromQueue, moveInQueue, MAX_QUEUE_SIZE } from './utils/localLibrary';
 import { useToast } from './context/ToastContext';
+import { fetchSteamDetails } from './services/gameSearchApi';
 
 const TRASH_RETENTION_DAYS = 30;
 
@@ -31,7 +32,7 @@ const JaJoguei = () => {
   const [filterStatus, setFilterStatus] = useState('all');
   const [filterPlatform, setFilterPlatform] = useState('all');
   const [showArchived, setShowArchived] = useState(false);
-  const [viewMode, setViewMode] = useState(() => localStorage.getItem('ja-joguei-view-mode') || 'grid');
+  const [viewMode, setViewMode] = useState(() => localStorage.getItem('ja-joguei-view-mode-v2') || 'shelf');
   const [sortOrder, setSortOrder] = useState(() => localStorage.getItem('ja-joguei-sort') || 'recent');
   const [loading, setLoading] = useState(false);
   const [activeView, setActiveView] = useState('home');
@@ -49,7 +50,10 @@ const JaJoguei = () => {
     platinado: false,
     notes: '',
     tags: [],
-    coverImage: ''
+    coverImage: '',
+    releaseYear: '',
+    developer: '',
+    synopsis: ''
   });
 
   const {
@@ -108,7 +112,7 @@ const JaJoguei = () => {
   useEffect(() => {
     localStorage.setItem('ja-joguei-library-filters', JSON.stringify({ status: filterStatus, platform: filterPlatform }));
     localStorage.setItem('ja-joguei-sort', sortOrder);
-    localStorage.setItem('ja-joguei-view-mode', viewMode);
+    localStorage.setItem('ja-joguei-view-mode-v2', viewMode);
   }, [filterStatus, filterPlatform, sortOrder, viewMode]);
 
   const handleLogin = () => {
@@ -125,22 +129,22 @@ const JaJoguei = () => {
     }
   };
 
-  const handleSelectGameFromAPI = (game) => {
-    const detectedPlatform = detectPlatform(game.platforms);
-    const apiTags = mapGenresToTags(game.genres);
+  const handleSelectGameFromAPI = async (result) => {
+    // Resultado já normalizado (RAWG/Steam/Wikipedia); Steam ganha detalhes.
+    const game = await fetchSteamDetails(result);
+    const detectedPlatform = detectPlatform((game.platforms || []).map(name => ({ platform: { name } })));
+    const apiTags = mapGenresToTags((game.genres || []).map(name => ({ name })));
 
-    const coverImage = game.background_image ||
-                      (game.short_screenshots && game.short_screenshots[0]?.image) ||
-                      '';
-
-    setFormData({
-      ...formData,
+    setFormData(prev => ({
+      ...prev,
       name: game.name,
-      coverImage,
+      coverImage: game.coverImage || prev.coverImage || '',
       platform: detectedPlatform,
-      tags: [...new Set([...apiTags])].slice(0, 5),
-      rating: game.rating ? Math.round(game.rating) : 5
-    });
+      tags: [...new Set(apiTags)].slice(0, 5),
+      releaseYear: game.releaseYear || prev.releaseYear || '',
+      developer: game.developer || prev.developer || '',
+      synopsis: game.synopsis || prev.synopsis || ''
+    }));
 
     setSearchQuery(game.name);
     setShowResults(false);
@@ -378,7 +382,10 @@ const JaJoguei = () => {
       platinado: false,
       notes: '',
       tags: [],
-      coverImage: ''
+      coverImage: '',
+      releaseYear: '',
+      developer: '',
+      synopsis: ''
     });
     setSearchQuery('');
     setShowResults(false);

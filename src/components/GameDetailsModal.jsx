@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { STATUSES } from '../data/constants';
 import { playedHoursLabel } from '../utils/gameUtils';
+import CoverArt from './CoverArt';
 import { useModalA11y } from '../hooks/useModalA11y';
 
 const QUICK_ACTIONS = [
@@ -60,10 +61,10 @@ const GameDetailsModal = ({
       <button className="absolute inset-0 w-full cursor-default" onClick={onClose} aria-label="Fechar detalhes" />
       <article ref={containerRef} tabIndex={-1} className="relative w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto bg-[#11141c] sm:rounded-[30px] rounded-t-[30px] border border-white/[0.09] animate-slideUp">
         <div className="relative h-56 sm:h-72 overflow-hidden">
-          {game.coverImage ? <>
-            <img src={game.coverImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-55" />
-            <img src={game.coverImage} alt={`Imagem de ${game.name}`} className="relative w-full h-full object-contain" />
-          </> : <div className="w-full h-full grid place-items-center bg-[#171b24]"><Gamepad2 className="w-12 h-12 text-slate-700" /></div>}
+          {game.coverImage ? <img src={game.coverImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-55" /> : <div className="absolute inset-0 bg-[#171b24]" />}
+          <div className="absolute left-5 sm:left-8 bottom-4 w-28 sm:w-36 aspect-[3/4] rounded-md overflow-hidden border border-white/20 shadow-[8px_14px_28px_rgba(0,0,0,.6)] rotate-[-2deg]">
+            <CoverArt game={game} />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#11141c] via-transparent to-black/30" />
           <button onClick={onClose} className="icon-button absolute top-4 right-4 z-10" aria-label="Fechar"><X className="w-4 h-4" /></button>
           <button
@@ -76,7 +77,7 @@ const GameDetailsModal = ({
           </button>
         </div>
 
-        <div className="relative -mt-12 p-5 sm:p-8 pt-0">
+        <div className="relative p-5 sm:p-8 pt-5">
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <div>
               <div className="flex flex-wrap gap-2 mb-3">
@@ -125,6 +126,8 @@ const GameDetailsModal = ({
             <Info icon={Calendar} label="Finalização" value={date} />
             <Info icon={Tag} label="Gêneros" value={game.tags?.length ? game.tags.slice(0,2).join(', ') : 'Não informado'} />
             {playtime && <Info icon={Clock} label="Tempo jogado" value={playtime} />}
+            {game.releaseYear ? <Info icon={Calendar} label="Lançamento" value={String(game.releaseYear)} /> : null}
+            {game.developer ? <Info icon={Gamepad2} label="Desenvolvedora" value={game.developer} /> : null}
             {!!game.progressPercent && <Info icon={Percent} label="Progresso" value={`${game.progressPercent}%`} />}
           </div>
 
@@ -134,9 +137,18 @@ const GameDetailsModal = ({
             </div>
           )}
 
+          {game.synopsis?.trim() && (
+            <section className="mt-7 border-t border-white/[0.07] pt-6">
+              <h3 className="text-xs font-extrabold uppercase tracking-[.15em] text-slate-500 flex items-center gap-2"><BookOpen className="w-4 h-4" /> Sobre o jogo</h3>
+              <p className="text-sm text-slate-300 leading-relaxed mt-3 whitespace-pre-wrap">{game.synopsis}</p>
+            </section>
+          )}
+
           <section className="mt-7 border-t border-white/[0.07] pt-6">
             <h3 className="text-xs font-extrabold uppercase tracking-[.15em] text-slate-500 flex items-center gap-2"><MessageSquare className="w-4 h-4" /> Suas impressões</h3>
-            <p className="text-sm text-slate-300 leading-relaxed mt-3 whitespace-pre-wrap">{game.notes?.trim() || 'Você ainda não escreveu nada sobre este jogo.'}</p>
+            <div className="notebook-page mt-3">
+              <p className="text-[15px] whitespace-pre-wrap">{game.notes?.trim() || 'Você ainda não escreveu nada sobre este jogo. Toque em Editar jogo para anotar aqui.'}</p>
+            </div>
           </section>
 
           <section className="mt-7 border-t border-white/[0.07] pt-6">
