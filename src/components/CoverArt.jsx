@@ -15,7 +15,7 @@ export const paletteFor = (name = '') => {
   return PALETTES[hash % PALETTES.length];
 };
 
-const CoverArt = ({ game, className = '' }) => {
+const CoverArt = ({ game, className = '', hidePlatform = false }) => {
   const [failed, setFailed] = useState(false);
   const [usedFallback, setUsedFallback] = useState(false);
   const src = usedFallback ? game.coverFallback : game.coverImage;
@@ -29,7 +29,7 @@ const CoverArt = ({ game, className = '' }) => {
         role="img"
         aria-label={`Capa gerada de ${game.name}`}
       >
-        <span className="cover-generated-platform">{game.platform || 'Jogo'}</span>
+        {!hidePlatform && <span className="cover-generated-platform">{game.platform || 'Jogo'}</span>}
         <span className="cover-generated-title">{game.name}</span>
         <Gamepad2 className="cover-generated-icon" aria-hidden="true" />
       </div>

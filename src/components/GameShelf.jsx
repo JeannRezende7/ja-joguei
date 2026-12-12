@@ -1,55 +1,59 @@
 import React from 'react';
 import { Star } from 'lucide-react';
 import { STATUSES } from '../data/constants';
+import CoverArt from './CoverArt';
 
-// Lombadas de livro: cor estável por jogo, altura/largura variando um pouco,
-// título vertical legível. A capa real aparece ao abrir o livro.
-const SPINE_COLORS = [
-  ['#7a3b2e', '#5d2a20'], ['#496b4f', '#35503a'], ['#31556e', '#223e52'],
-  ['#8a5a33', '#68401f'], ['#6b4a7a', '#4e355c'], ['#9a6b2f', '#75501f'],
-  ['#7a2e3f', '#5c2130'], ['#2f5d5a', '#214542'], ['#54503a', '#3e3b2a'],
-  ['#93502c', '#6f3a1f']
+// Prateleira de caixas de jogo: cada jogo é um case em pé, de frente, com a
+// capa real ocupando a frente e a faixa da plataforma no topo, como caixa de
+// verdade. Ao tocar, abre a página pautada com as anotações.
+const PLATFORM_BANDS = [
+  { match: /playstation|ps[1-5]|psp|vita/i, label: 'PlayStation', color: '#1f4e9e' },
+  { match: /xbox/i, label: 'Xbox', color: '#2e7d32' },
+  { match: /switch|nintendo|wii|gamecube|3ds|ds\b/i, label: 'Switch', color: '#c62828' },
+  { match: /mobile|ios|android|celular/i, label: 'Mobile', color: '#5b4a8a' },
+  { match: /pc|steam|windows|linux|mac/i, label: 'PC', color: '#2b2b30' }
 ];
 
-export const spineFor = (name = '') => {
-  let hash = 0;
-  for (let i = 0; i < name.length; i += 1) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
-  return {
-    colors: SPINE_COLORS[hash % SPINE_COLORS.length],
-    height: 158 + (hash % 5) * 4,          // 158–174 (desktop)
-    mobileHeight: 142 + (hash % 5) * 4,    // 142–158 (celular)
-    width: 36 + (Math.min(name.length, 28) % 4) * 5 + (hash % 3) * 2
-  };
+export const platformBand = (platform = '') => {
+  const band = PLATFORM_BANDS.find(item => item.match.test(platform));
+  if (band) return { label: band.label, color: band.color };
+  return { label: platform || 'Jogo', color: '#6b5844' };
 };
 
-const isMobile = () => typeof window !== 'undefined' && window.innerWidth <= 640;
-
-export const BookSpine = ({ game, onOpen }) => {
-  const { colors, height, mobileHeight, width } = spineFor(game.name);
+export const GameCase = ({ game, onOpen }) => {
   const status = STATUSES.find(item => item.value === game.status);
+  const band = platformBand(game.platform);
+  const meta = [game.releaseYear || null, game.rating ? `★ ${game.rating}` : null]
+    .filter(Boolean).join(' · ');
   return (
     <button
       type="button"
       onClick={() => onOpen(game)}
-      className="book"
-      style={{ width, height: isMobile() ? mobileHeight : height }}
+      className="game-case"
       aria-label={`Abrir ${game.name}${status ? `, ${status.label}` : ''}`}
       title={game.name}
     >
-      <span className="book-spine" style={{ background: `linear-gradient(90deg, ${colors[0]}, ${colors[1]})` }}>
-        <span className="book-title" style={{ fontSize: game.name.length > 22 ? 11.5 : game.name.length > 15 ? 12.5 : undefined }}>{game.name}</span>
-        <span className="book-foot">{game.platform || ''}</span>
+      <span className="case-body">
+        <span className="case-band" style={{ background: band.color }}>{band.label}</span>
+        <span className="case-cover">
+          <CoverArt game={game} hidePlatform />
+        </span>
+        {game.favorite && <span className="case-star" title="Favorito"><Star className="w-3.5 h-3.5 fill-current" /></span>}
+        {game.platinado && <span className="case-platinum" title="Platinado / 100%">100%</span>}
       </span>
-      {game.favorite && <span className="book-star" title="Favorito"><Star className="w-3 h-3 fill-current" /></span>}
-      {game.platinado && <span className="book-platinum" title="Platinado / 100%" />}
+      <span className="case-plank" aria-hidden="true" />
+      <span className="case-label">
+        <span className="case-title">{game.name}</span>
+        {meta && <span className="case-meta">{meta}</span>}
+      </span>
     </button>
   );
 };
 
 export const ShelfRow = ({ games, onOpen }) => (
   <div className="shelf-board">
-    <div className="books-row">
-      {games.map(game => <BookSpine key={game.id} game={game} onOpen={onOpen} />)}
+    <div className="cases-grid">
+      {games.map(game => <GameCase key={game.id} game={game} onOpen={onOpen} />)}
     </div>
   </div>
 );
