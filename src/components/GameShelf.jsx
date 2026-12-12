@@ -1,86 +1,82 @@
 import React from 'react';
-import { Star, Trophy } from 'lucide-react';
-import CoverArt from './CoverArt';
+import { Star } from 'lucide-react';
 import { STATUSES } from '../data/constants';
 
-const statusAccent = {
-  playing: '#38bdf8',
-  completed: '#34d399',
-  backlog: '#a78bfa',
-  dropped: '#f87171'
+// Lombadas de livro: cor estável por jogo, altura/largura variando um pouco,
+// título vertical legível. A capa real aparece ao abrir o livro.
+const SPINE_COLORS = [
+  ['#7a3b2e', '#5d2a20'], ['#496b4f', '#35503a'], ['#31556e', '#223e52'],
+  ['#8a5a33', '#68401f'], ['#6b4a7a', '#4e355c'], ['#9a6b2f', '#75501f'],
+  ['#7a2e3f', '#5c2130'], ['#2f5d5a', '#214542'], ['#54503a', '#3e3b2a'],
+  ['#93502c', '#6f3a1f']
+];
+
+export const spineFor = (name = '') => {
+  let hash = 0;
+  for (let i = 0; i < name.length; i += 1) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+  return {
+    colors: SPINE_COLORS[hash % SPINE_COLORS.length],
+    height: 158 + (hash % 5) * 4,          // 158–174 (desktop)
+    mobileHeight: 142 + (hash % 5) * 4,    // 142–158 (celular)
+    width: 36 + (Math.min(name.length, 28) % 4) * 5 + (hash % 3) * 2
+  };
 };
 
-// Um jogo em pé na prateleira: capa real (ou gerada), lombada, sombra e
-// etiqueta com nome/nota abaixo da tábua.
-export const ShelfGame = ({ game, onOpen, onToggleFavorite }) => {
+const isMobile = () => typeof window !== 'undefined' && window.innerWidth <= 640;
+
+export const BookSpine = ({ game, onOpen }) => {
+  const { colors, height, mobileHeight, width } = spineFor(game.name);
   const status = STATUSES.find(item => item.value === game.status);
   return (
-    <div className={`shelf-game ${game.archived ? 'opacity-60' : ''}`}>
-      <button
-        type="button"
-        onClick={() => onOpen(game)}
-        className="shelf-cover-button"
-        aria-label={`Abrir ${game.name}${status ? `, ${status.label}` : ''}`}
-      >
-        <span className="shelf-spine" style={{ background: statusAccent[game.status] || '#64748b' }} aria-hidden="true" />
-        <CoverArt game={game} />
-        {game.platinado && (
-          <span className="shelf-badge shelf-badge-platinum" title="Platinado / 100%"><Trophy className="w-3 h-3" /></span>
-        )}
-      </button>
-      {onToggleFavorite && (
-        <button
-          type="button"
-          onClick={() => onToggleFavorite(game)}
-          className={`shelf-favorite ${game.favorite ? 'is-favorite' : ''}`}
-          aria-label={game.favorite ? `Remover ${game.name} dos favoritos` : `Favoritar ${game.name}`}
-          aria-pressed={!!game.favorite}
-        >
-          <Star className={`w-3.5 h-3.5 ${game.favorite ? 'fill-current' : ''}`} />
-        </button>
-      )}
-      <div className="shelf-label">
-        <span className="shelf-title">{game.name}</span>
-        <span className="shelf-meta">
-          {game.platform}{game.releaseYear ? ` · ${game.releaseYear}` : ''}
-          {game.rating ? <> · <Star className="inline w-3 h-3 -mt-0.5 fill-amber-300 text-amber-300" /> {game.rating}</> : null}
-        </span>
-      </div>
-    </div>
+    <button
+      type="button"
+      onClick={() => onOpen(game)}
+      className="book"
+      style={{ width, height: isMobile() ? mobileHeight : height }}
+      aria-label={`Abrir ${game.name}${status ? `, ${status.label}` : ''}`}
+      title={game.name}
+    >
+      <span className="book-spine" style={{ background: `linear-gradient(90deg, ${colors[0]}, ${colors[1]})` }}>
+        <span className="book-title" style={{ fontSize: game.name.length > 22 ? 11.5 : game.name.length > 15 ? 12.5 : undefined }}>{game.name}</span>
+        <span className="book-foot">{game.platform || ''}</span>
+      </span>
+      {game.favorite && <span className="book-star" title="Favorito"><Star className="w-3 h-3 fill-current" /></span>}
+      {game.platinado && <span className="book-platinum" title="Platinado / 100%" />}
+    </button>
   );
 };
 
-// Prateleira de madeira com os jogos em pé sobre a tábua.
-export const ShelfRow = ({ games, onOpen, onToggleFavorite }) => (
-  <div className="shelf-row">
-    <div className="shelf-games">
-      {games.map(game => (
-        <ShelfGame key={game.id} game={game} onOpen={onOpen} onToggleFavorite={onToggleFavorite} />
-      ))}
+export const ShelfRow = ({ games, onOpen }) => (
+  <div className="shelf-board">
+    <div className="books-row">
+      {games.map(game => <BookSpine key={game.id} game={game} onOpen={onOpen} />)}
     </div>
-    <div className="shelf-plank" aria-hidden="true" />
   </div>
 );
 
-// Biblioteca em estante, agrupada por situação (respeita busca/filtros já
-// aplicados na lista recebida).
-const GameShelf = ({ games, onOpen, onToggleFavorite }) => {
-  const groups = STATUSES
-    .map(status => ({ status, games: games.filter(game => game.status === status.value) }))
+const ORDER = ['playing', 'completed', 'backlog', 'dropped'];
+
+const GameShelf = ({ games, onOpen }) => {
+  const groups = ORDER
+    .map(value => ({
+      status: STATUSES.find(s => s.value === value) || { value, label: value },
+      games: games.filter(game => game.status === value)
+    }))
     .filter(group => group.games.length > 0);
-  const ungrouped = games.filter(game => !STATUSES.some(status => status.value === game.status));
+  const ungrouped = games.filter(game => !ORDER.includes(game.status));
   if (ungrouped.length > 0) groups.push({ status: { value: 'other', label: 'Outros' }, games: ungrouped });
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-9">
       {groups.map(({ status, games: groupGames }) => (
         <section key={status.value} aria-label={`Prateleira ${status.label}`}>
-          <div className="flex items-baseline gap-2.5 mb-3">
-            <span className="w-2.5 h-2.5 rounded-sm shrink-0 self-center" style={{ background: statusAccent[status.value] || '#64748b' }} aria-hidden="true" />
-            <h2 className="retro-section-title text-white">{status.label}</h2>
-            <span className="text-xs font-bold text-slate-500">{groupGames.length} {groupGames.length === 1 ? 'jogo' : 'jogos'}</span>
+          <div className="flex items-baseline gap-2.5 mb-3 px-1">
+            <h2 className="text-xl sm:text-2xl font-bold">{status.label}</h2>
+            <span className="text-[13px] font-bold" style={{ color: 'var(--muted)' }}>
+              {groupGames.length} {groupGames.length === 1 ? 'jogo' : 'jogos'}
+            </span>
           </div>
-          <ShelfRow games={groupGames} onOpen={onOpen} onToggleFavorite={onToggleFavorite} />
+          <ShelfRow games={groupGames} onOpen={onOpen} />
         </section>
       ))}
     </div>

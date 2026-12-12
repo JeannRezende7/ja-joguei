@@ -15,14 +15,14 @@ const ConfirmDialog = ({
   const containerRef = useModalA11y(onCancel);
 
   return (
-    <div className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-end sm:items-center sm:justify-center sm:p-5" role="alertdialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
-      <button className="absolute inset-0 w-full" onClick={onCancel} aria-label="Cancelar" />
+    <div className="fixed inset-0 z-[60] flex items-end sm:items-center sm:justify-center sm:p-5" role="alertdialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
+      <button className="absolute inset-0 w-full" style={{ background: 'rgba(52,38,26,.55)' }} onClick={onCancel} aria-label="Cancelar" />
       <div ref={containerRef} tabIndex={-1} className="relative w-full sm:max-w-sm surface-raised rounded-b-none sm:rounded-b-2xl p-5 sm:p-6 animate-slideUp">
-        <div className={`w-11 h-11 rounded-2xl grid place-items-center mb-4 ${danger ? 'bg-red-500/10 text-red-300' : 'bg-lime-400/10 text-lime-300'}`}>
+        <div className={`w-11 h-11 rounded-2xl grid place-items-center mb-4 ${danger ? 'bg-[#fbe9e2] text-[#9a3b1e]' : 'bg-[#f8efdc] text-[#a84e2b]'}`}>
           <AlertTriangle className="w-5 h-5" />
         </div>
         <h2 id="confirm-dialog-title" className="text-xl font-extrabold">{title}</h2>
-        {description && <p className="text-sm text-slate-400 mt-2 leading-relaxed">{description}</p>}
+        {description && <p className="text-sm font-semibold mt-2 leading-relaxed" style={{ color: 'var(--muted)' }}>{description}</p>}
         <div className="grid grid-cols-2 gap-3 mt-6">
           <button onClick={onCancel} disabled={busy} className="btn-secondary py-3 text-sm">{cancelLabel}</button>
           <button onClick={onConfirm} disabled={busy} className={busy ? 'btn-secondary py-3 text-sm' : `${danger ? 'btn-danger' : 'btn-primary'} py-3 text-sm`}>{busy ? 'Aguarde...' : confirmLabel}</button>

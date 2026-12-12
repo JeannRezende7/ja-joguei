@@ -1,10 +1,10 @@
 export const PLATFORMS = ['PC', 'PlayStation', 'Xbox', 'Nintendo Switch', 'Mobile', 'Outro'];
 
 export const STATUSES = [
-  { value:'completed', label:'Completo', color:'bg-emerald-500/15 text-emerald-300 border border-emerald-500/20' },
-  { value:'playing', label:'Jogando', color:'bg-sky-500/15 text-sky-300 border border-sky-500/20' },
-  { value:'dropped', label:'Abandonado', color:'bg-red-500/15 text-red-300 border border-red-500/20' },
-  { value:'backlog', label:'Backlog', color:'bg-violet-500/15 text-violet-300 border border-violet-500/20' }
+  { value:'completed', label:'Terminei', color:'' },
+  { value:'playing', label:'Jogando', color:'' },
+  { value:'dropped', label:'Abandonei', color:'' },
+  { value:'backlog', label:'Quero jogar', color:'' }
 ];
 
 export const TAG_OPTIONS = ['RPG', 'Ação', 'Aventura', 'Estratégia', 'Indie', 'Multiplayer', 'História', 'Souls-like'];

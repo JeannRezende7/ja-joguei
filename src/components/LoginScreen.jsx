@@ -71,27 +71,32 @@ const LoginScreen = ({ onLogin }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
+    <div className="min-h-screen flex items-center justify-center p-4">
       <div className="surface-raised w-full max-w-md p-6 sm:p-8">
         <div className="text-center mb-8">
-          <div className="text-5xl mb-3">🎮</div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1">Já Joguei</h1>
-          <p className="text-slate-400 text-sm">Organize sua biblioteca de jogos</p>
+          <div className="mini-spines justify-center mb-4" aria-hidden="true">
+            <span style={{ height: 36, background: '#7a3b2e' }} />
+            <span style={{ height: 44, background: '#496b4f' }} />
+            <span style={{ height: 40, background: '#31556e' }} />
+            <span style={{ height: 42, background: '#9a6b2f', transform: 'rotate(8deg)', transformOrigin: 'bottom left' }} />
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-bold mb-1">Já Joguei</h1>
+          <p className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>Sua estante de jogos, com anotações</p>
         </div>
 
-        <div className="flex gap-2 mb-6 bg-slate-800/70 p-1 rounded-lg">
+        <div className="flex gap-2 mb-6 p-1 rounded-full" style={{ background: 'var(--paper-2)', border: '1px solid var(--line)' }}>
           <button
             onClick={() => { setLoginMode('login'); setError(''); }}
-            className={`flex-1 py-2 rounded-md text-sm font-semibold transition ${
-              loginMode === 'login' ? 'bg-violet-600 text-white' : 'text-slate-400'
+            className={`flex-1 py-2 rounded-full text-sm font-extrabold transition ${
+              loginMode === 'login' ? 'chip-active' : ''
             }`}
           >
             Login
           </button>
           <button
             onClick={() => { setLoginMode('register'); setError(''); }}
-            className={`flex-1 py-2 rounded-md text-sm font-semibold transition ${
-              loginMode === 'register' ? 'bg-violet-600 text-white' : 'text-slate-400'
+            className={`flex-1 py-2 rounded-full text-sm font-extrabold transition ${
+              loginMode === 'register' ? 'chip-active' : ''
             }`}
           >
             Registrar
@@ -99,7 +104,7 @@ const LoginScreen = ({ onLogin }) => {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-red-500/10 border border-red-500/20 text-red-400 rounded-lg text-sm">
+          <div className="mb-4 p-3 rounded-2xl text-sm font-semibold" style={{ background: '#fbe9e2', border: '1px solid #efc4b2', color: '#9a3b1e' }}>
             {error}
           </div>
         )}
@@ -143,17 +148,17 @@ const LoginScreen = ({ onLogin }) => {
 
         <div className="relative my-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-800"></div>
+            <div className="w-full" style={{ borderTop: '1px solid var(--line)' }}></div>
           </div>
           <div className="relative flex justify-center text-xs">
-            <span className="px-2 bg-slate-900 text-slate-500">ou</span>
+            <span className="px-2 font-bold" style={{ background: 'var(--paper)', color: 'var(--muted)' }}>ou</span>
           </div>
         </div>
 
         <button
           onClick={handleGoogleLogin}
           disabled={loading}
-          className="w-full bg-white text-slate-800 py-3 rounded-lg font-semibold transition flex items-center justify-center gap-2 disabled:opacity-50 text-sm active:scale-[0.98]"
+          className="btn-secondary w-full py-3 flex items-center justify-center gap-2 disabled:opacity-50 text-sm"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -165,7 +170,7 @@ const LoginScreen = ({ onLogin }) => {
         </button>
 
         {loginMode === 'register' && (
-          <p className="text-xs text-slate-500 text-center mt-4">
+          <p className="text-xs font-semibold text-center mt-4" style={{ color: 'var(--muted)' }}>
             Ao criar uma conta, você concorda com nossos termos de uso
           </p>
         )}

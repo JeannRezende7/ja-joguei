@@ -1,30 +1,69 @@
-import React from 'react';
-import { BarChart3, Download, Gamepad2, Library, LogOut, Plus } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Download, LogOut, MoreHorizontal, Plus, Trash2 } from 'lucide-react';
 
-const navItems = [
-  { value:'home', label:'Início' },
-  { value:'library', label:'Biblioteca', icon:Library },
-  { value:'stats', label:'Estatísticas', icon:BarChart3 }
-];
-
-const Header = ({ user, onLogout, onExport, onAdd, activeView, onNavigate }) => (
-  <header className="sticky top-0 z-30 bg-[#0a0d0b]/95 backdrop-blur-xl border-b-4 border-[#5f351a] shadow-[0_3px_0_#1b100a]">
-    <div className="app-container h-16 md:h-[72px] flex items-center justify-between gap-6">
-      <button onClick={() => onNavigate('home')} className="flex items-center gap-3 shrink-0 text-left">
-        <div className="w-10 h-10 rounded-sm border-2 border-lime-200 bg-lime-400 text-black grid place-items-center shadow-[3px_3px_0_#314604]"><Gamepad2 className="w-5 h-5" strokeWidth={2.5} /></div>
-        <div><h1 className="pixel-font text-xs md:text-sm font-extrabold text-lime-300 leading-none">Já Joguei</h1><span className="retro-text hidden lg:block text-base text-[#8db5d1] mt-1">Sua vida em jogos</span></div>
-      </button>
-
-      <nav className="hidden md:flex items-center self-stretch">
-        {navItems.map(item => <button key={item.value} onClick={() => onNavigate(item.value)} className={`relative h-full px-4 text-xs font-bold transition ${activeView === item.value ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}>{item.label}{activeView === item.value && <span className="absolute bottom-0 inset-x-4 h-0.5 bg-lime-400 rounded-t" />}</button>)}
-      </nav>
-
-      <div className="hidden md:flex items-center gap-2 ml-auto">
-        <button onClick={onExport} className="icon-button" aria-label="Exportar ranking"><Download className="w-4 h-4" /></button>
-        <button onClick={onAdd} className="btn-primary px-4 py-2.5 text-xs flex items-center gap-2"><Plus className="w-4 h-4" /> Adicionar</button>
-        <button onClick={onLogout} className="ml-1 w-9 h-9 rounded-full bg-white/[0.07] text-xs font-extrabold text-slate-300 grid place-items-center hover:bg-red-500/15 hover:text-red-300 transition" title={`Sair da conta de ${user.displayName}`}><LogOut className="w-3.5 h-3.5" /></button>
-      </div>
-    </div>
-  </header>
+const MiniSpines = () => (
+  <span className="mini-spines" aria-hidden="true">
+    <span style={{ height: 28, background: '#7a3b2e' }} />
+    <span style={{ height: 34, background: '#496b4f' }} />
+    <span style={{ height: 30, background: '#31556e' }} />
+    <span style={{ height: 33, background: '#9a6b2f', transform: 'rotate(7deg)', transformOrigin: 'bottom left' }} />
+  </span>
 );
+
+const Header = ({ user, onLogout, onExport, onAdd, onOpenTrash, trashCount = 0 }) => {
+  const [menu, setMenu] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!menu) return undefined;
+    const close = (event) => { if (!menuRef.current?.contains(event.target)) setMenu(false); };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [menu]);
+
+  const item = (Icon, label, action) => (
+    <button
+      onClick={() => { setMenu(false); action(); }}
+      className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-left hover:bg-[#f8efdc] transition"
+    >
+      <Icon className="w-4 h-4" style={{ color: 'var(--muted)' }} /> {label}
+    </button>
+  );
+
+  return (
+    <header className="sticky top-0 z-30 backdrop-blur-md" style={{ background: 'rgba(241,231,211,.88)', borderBottom: '1px solid var(--line)' }}>
+      <div className="app-container h-16 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <MiniSpines />
+          <div className="min-w-0">
+            <h1 className="text-[22px] leading-none font-bold">Já Joguei</h1>
+            <p className="text-xs font-semibold truncate" style={{ color: 'var(--muted)' }}>minha estante de jogos</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <button onClick={onAdd} className="btn-primary px-4 sm:px-5 py-2.5 text-sm flex items-center gap-1.5">
+            <Plus className="w-4 h-4" /> <span className="hidden sm:inline">Adicionar jogo</span><span className="sm:hidden">Adicionar</span>
+          </button>
+          <div className="relative" ref={menuRef}>
+            <button onClick={() => setMenu(v => !v)} className="icon-button" aria-label="Mais opções" aria-expanded={menu}>
+              <MoreHorizontal className="w-5 h-5" />
+            </button>
+            {menu && (
+              <div className="absolute right-0 top-[calc(100%+8px)] w-60 surface-raised py-2 animate-fadeIn z-40">
+                <div className="px-4 py-2 mb-1" style={{ borderBottom: '1px solid var(--line)' }}>
+                  <div className="font-extrabold text-sm truncate">{user.displayName || 'Minha conta'}</div>
+                  <div className="text-xs truncate" style={{ color: 'var(--muted)' }}>{user.email}</div>
+                </div>
+                {item(Download, 'Exportar ranking', onExport)}
+                {item(Trash2, trashCount > 0 ? `Lixeira (${trashCount})` : 'Lixeira', onOpenTrash)}
+                {item(LogOut, 'Sair da conta', onLogout)}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};
+
 export default Header;

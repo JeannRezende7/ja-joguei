@@ -5,10 +5,10 @@ const ToastContext = createContext(null);
 
 const ICONS = { success: CheckCircle2, error: XCircle, warning: AlertTriangle, info: Info };
 const ACCENTS = {
-  success: 'border-l-emerald-400 text-emerald-300',
-  error: 'border-l-red-400 text-red-300',
-  warning: 'border-l-amber-400 text-amber-300',
-  info: 'border-l-sky-400 text-sky-300'
+  success: 'text-[#4d6b4f]',
+  error: 'text-[#9a3b1e]',
+  warning: 'text-[#9a6b2f]',
+  info: 'text-[#31556e]'
 };
 
 let idCounter = 0;
@@ -39,7 +39,7 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={{ toast }}>
       {children}
-      <div className="fixed z-[100] inset-x-3 bottom-[calc(86px+env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-5 sm:bottom-5 flex flex-col gap-2 sm:w-80 pointer-events-none">
+      <div className="fixed z-[100] inset-x-3 bottom-[calc(16px+env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-5 sm:bottom-5 flex flex-col gap-2 sm:w-80 pointer-events-none">
         {toasts.map(item => {
           const Icon = ICONS[item.type] || Info;
           return (
@@ -47,21 +47,21 @@ export const ToastProvider = ({ children }) => {
               key={item.id}
               role={item.type === 'error' ? 'alert' : 'status'}
               aria-live={item.type === 'error' ? 'assertive' : 'polite'}
-              className={`retro-frame pointer-events-auto bg-[#12151d] border-l-4 ${ACCENTS[item.type] || ACCENTS.info} p-3.5 flex items-start gap-2.5 animate-slideUp`}
+              className={`surface-raised pointer-events-auto p-3.5 flex items-start gap-2.5 animate-slideUp ${ACCENTS[item.type] || ACCENTS.info}`}
             >
               <Icon className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-white leading-snug">{item.message}</p>
+                <p className="text-[13px] font-bold leading-snug" style={{ color: 'var(--ink)' }}>{item.message}</p>
                 {item.action && (
                   <button
                     onClick={() => { item.action.onClick(); removeToast(item.id); }}
-                    className="mt-2 text-[10px] font-extrabold uppercase tracking-wider text-lime-400 hover:text-lime-300"
+                    className="mt-2 text-xs font-extrabold uppercase tracking-wider" style={{ color: 'var(--accent)' }}
                   >
                     {item.action.label}
                   </button>
                 )}
               </div>
-              <button onClick={() => removeToast(item.id)} aria-label="Fechar notificação" className="shrink-0 text-slate-500 hover:text-white p-0.5">
+              <button onClick={() => removeToast(item.id)} aria-label="Fechar notificação" className="shrink-0 p-0.5" style={{ color: 'var(--muted)' }}>
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>

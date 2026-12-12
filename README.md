@@ -1,30 +1,29 @@
-# 🎮 Já Joguei - Gerenciador de Jogos
+# Já Joguei — minha estante de jogos
 
-Aplicativo web para organizar e gerenciar sua biblioteca de jogos pessoal.
+Aplicativo web simples e acolhedor para guardar os jogos que você já jogou:
+cada jogo vira um **livrinho de lombada colorida numa estante de madeira** e,
+ao tocar nele, o livro abre numa **página pautada** com a capa real, sua nota
+e suas anotações.
 
-## 🚀 Recursos
+## Como é
 
-- ✅ Sistema de Login (Email/Senha ou Google Demo)
-- ✅ Adicionar, editar e deletar jogos
-- ✅ Avaliação com estrelas (1-5)
-- ✅ Status (Completado, Jogando, Abandonado, Backlog)
-- ✅ Múltiplas plataformas (PC, PlayStation, Xbox, Switch, Mobile)
-- ✅ Tags/Gêneros personalizáveis
-- ✅ Registro de horas jogadas e data de finalização
-- ✅ Notas e comentários pessoais
-- ✅ Filtros por status e plataforma
-- ✅ Busca por nome
-- ✅ Estatísticas (total, completados, média de notas, horas)
-- ✅ **Estante de jogos**: biblioteca como prateleira de madeira, capas reais em pé agrupadas por situação (grade e lista compacta continuam disponíveis)
-- ✅ **Busca automática**: digitar o nome busca em RAWG, Steam e Wikipedia e preenche capa, ano, gênero, desenvolvedora e sinopse (tudo editável; cadastro manual continua)
-- ✅ Jogo sem capa ganha capa gerada com título e plataforma
-- ✅ Design moderno e responsivo
-- ✅ Dados salvos localmente no navegador
+- **Uma tela só**: a estante, agrupada por situação (Jogando, Terminei,
+  Quero jogar, Abandonei), com busca discreta e etiquetas simples de filtro.
+- **Livro aberto**: capa real do jogo, nota em estrelas, situação, horas,
+  favorito e anotações em página de caderno.
+- **Adicionar sem burocracia**: digite o nome, escolha o resultado e a busca
+  automática preenche capa, ano, gênero, desenvolvedora e sinopse
+  (RAWG → Steam → Wikipedia; tudo editável, cadastro manual continua).
+- Login com email/senha ou Google; jogos salvos na sua conta (Firestore).
+- Exportar ranking e lixeira ficam recolhidos no menu "···".
+
+Recursos antigos (estatísticas, coleções, fila, diário) saíram da frente para
+o app ficar simples; os dados continuam preservados.
 
 Teste agora mesmo :)
 https://ja-joguei.netlify.app/
 
-## 🔎 Busca de capas e informações
+## Busca de capas e informações
 
 A busca usa, nesta ordem: RAWG (chave `RAWG_KEY` na função Netlify
 `netlify/functions/game-search.js`), Steam (mesma função, pois a loja não
