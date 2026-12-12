@@ -27,7 +27,7 @@ const STAMP_COLORS = {
   dropped: '#9a3b2e'
 };
 
-export const GameCase = ({ game, onOpen, showStamps = true, showReflection = true }) => {
+export const GameCase = ({ game, onOpen }) => {
   const status = STATUSES.find(item => item.value === game.status);
   const band = platformBand(game.platform);
   const meta = [band.label, game.releaseYear || null, game.rating ? `★ ${game.rating}` : null]
@@ -40,11 +40,11 @@ export const GameCase = ({ game, onOpen, showStamps = true, showReflection = tru
       aria-label={`Abrir ${game.name}${status ? `, ${status.label}` : ''}`}
       title={game.name}
     >
-      <span className={`case-body ${showReflection ? '' : 'case-no-reflection'}`}>
+      <span className="case-body">
         <span className="case-cover">
           <CoverArt game={game} hidePlatform />
         </span>
-        {showStamps && status && (
+        {status && (
           <span className="case-stamp" style={{ '--stamp': STAMP_COLORS[game.status] || '#6b5844' }} aria-hidden="true">
             {status.label}
           </span>
@@ -60,22 +60,17 @@ export const GameCase = ({ game, onOpen, showStamps = true, showReflection = tru
   );
 };
 
-export const ShelfRow = ({ games, onOpen, showStamps, showReflection }) => (
+export const ShelfRow = ({ games, onOpen }) => (
   <div className="shelf-board">
     <div className="cases-grid">
-      {games.map(game => (
-        <GameCase key={game.id} game={game} onOpen={onOpen} showStamps={showStamps} showReflection={showReflection} />
-      ))}
+      {games.map(game => <GameCase key={game.id} game={game} onOpen={onOpen} />)}
     </div>
   </div>
 );
 
 const ORDER = ['playing', 'completed', 'backlog', 'dropped'];
 
-const GameShelf = ({ games, onOpen, grouped = true, showStamps = true, showReflection = true }) => {
-  if (!grouped) {
-    return <ShelfRow games={games} onOpen={onOpen} showStamps={showStamps} showReflection={showReflection} />;
-  }
+const GameShelf = ({ games, onOpen }) => {
   const groups = ORDER
     .map(value => ({
       status: STATUSES.find(s => s.value === value) || { value, label: value },
@@ -90,12 +85,12 @@ const GameShelf = ({ games, onOpen, grouped = true, showStamps = true, showRefle
       {groups.map(({ status, games: groupGames }) => (
         <section key={status.value} aria-label={`Vitrine ${status.label}`}>
           <div className="flex items-baseline gap-2.5 mb-3 px-1">
-            <h2 className="text-xl sm:text-2xl font-bold page-title">{status.label}</h2>
-            <span className="text-[13px] font-bold page-subtitle">
+            <h2 className="text-xl sm:text-2xl font-bold">{status.label}</h2>
+            <span className="text-[13px] font-bold" style={{ color: 'var(--muted)' }}>
               {groupGames.length} {groupGames.length === 1 ? 'jogo' : 'jogos'}
             </span>
           </div>
-          <ShelfRow games={groupGames} onOpen={onOpen} showStamps={showStamps} showReflection={showReflection} />
+          <ShelfRow games={groupGames} onOpen={onOpen} />
         </section>
       ))}
     </div>

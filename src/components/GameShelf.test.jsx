@@ -11,10 +11,11 @@ const games = [
 test('estante agrupa por situação e abre o jogo ao tocar no case', () => {
   const onOpen = jest.fn();
   render(<GameShelf games={games} onOpen={onOpen} />);
-  // Título do grupo + carimbo na capa
-  expect(screen.getAllByText('Jogando').length).toBeGreaterThanOrEqual(2);
-  expect(screen.getAllByText('Terminei').length).toBeGreaterThanOrEqual(2);
-  expect(screen.getAllByText('Quero jogar').length).toBeGreaterThanOrEqual(2);
+  expect(screen.getByRole('heading', { name: 'Jogando' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'Terminei' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'Quero jogar' })).toBeTruthy();
+  // Carimbo de situação na capa, sem menu lateral
+  expect(document.querySelectorAll('.case-stamp')).toHaveLength(3);
   fireEvent.click(screen.getByRole('button', { name: /Abrir Hades II/ }));
   expect(onOpen).toHaveBeenCalledWith(games[0]);
 });

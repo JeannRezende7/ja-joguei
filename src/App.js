@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Plus } from 'lucide-react';
 import LoginScreen from './components/LoginScreen';
-import BookSidebar from './components/BookSidebar';
+import Header from './components/Header';
 import GameModal from './components/GameModal';
 import ExportModal from './components/ExportModal';
 import GameDetailsModal from './components/GameDetailsModal';
@@ -26,19 +26,10 @@ const JaJoguei = () => {
   const [editingGame, setEditingGame] = useState(null);
   const [selectedGameId, setSelectedGameId] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [section, setSection] = useState('vitrine');
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(
-    () => localStorage.getItem('ja-joguei-menu-recolhido') === '1'
-  );
-  const [prefs, setPrefs] = useState(() => {
-    try {
-      return { stamps: true, reflection: true, ...JSON.parse(localStorage.getItem('ja-joguei-vitrine') || '{}') };
-    } catch (error) {
-      return { stamps: true, reflection: true };
-    }
-  });
+  const [filterStatus, setFilterStatus] = useState('all');
   const [filterPlatform, setFilterPlatform] = useState('all');
   const [sortOrder, setSortOrder] = useState(() => localStorage.getItem('ja-joguei-sort') || 'recent');
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [loading, setLoading] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [permanentDeleteTarget, setPermanentDeleteTarget] = useState(null);
@@ -99,6 +90,7 @@ const JaJoguei = () => {
     if (saved) {
       try {
         const filters = JSON.parse(saved);
+        setFilterStatus(filters.status || 'all');
         setFilterPlatform(filters.platform || 'all');
       } catch (error) {
         localStorage.removeItem('ja-joguei-library-filters');
@@ -107,17 +99,9 @@ const JaJoguei = () => {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('ja-joguei-library-filters', JSON.stringify({ platform: filterPlatform }));
+    localStorage.setItem('ja-joguei-library-filters', JSON.stringify({ status: filterStatus, platform: filterPlatform }));
     localStorage.setItem('ja-joguei-sort', sortOrder);
-  }, [filterPlatform, sortOrder]);
-
-  useEffect(() => {
-    localStorage.setItem('ja-joguei-menu-recolhido', sidebarCollapsed ? '1' : '0');
-  }, [sidebarCollapsed]);
-
-  useEffect(() => {
-    localStorage.setItem('ja-joguei-vitrine', JSON.stringify(prefs));
-  }, [prefs]);
+  }, [filterStatus, filterPlatform, sortOrder]);
 
   const handleLogin = () => {
     // O useAuth já gerencia o estado do usuário
@@ -336,16 +320,7 @@ const JaJoguei = () => {
   const trash = useMemo(() => trashedGames(games), [games]);
   const selectedGame = games.find(g => g.id === selectedGameId) || null;
 
-  const statusSections = ['playing', 'completed', 'backlog', 'dropped'];
-  const sectionGames = section === 'favorites'
-    ? library.filter(g => g.favorite)
-    : library;
-  const filteredGamesList = [...filterGames(sectionGames, {
-    searchTerm,
-    status: statusSections.includes(section) ? section : 'all',
-    platform: filterPlatform,
-    showArchived: true
-  })].sort((a, b) => {
+  const filteredGamesList = [...filterGames(onlyFavorites ? library.filter(g => g.favorite) : library, { searchTerm, status: filterStatus, platform: filterPlatform, showArchived: true })].sort((a, b) => {
     if (sortOrder === 'name') return a.name.localeCompare(b.name, 'pt-BR');
     if (sortOrder === 'rating') return (b.rating || 0) - (a.rating || 0);
     if (sortOrder === 'oldest') return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
@@ -364,22 +339,15 @@ const JaJoguei = () => {
     return <LoginScreen onLogin={handleLogin} />;
   }
 
-  const sectionCounts = {
-    playing: library.filter(g => g.status === 'playing').length,
-    completed: library.filter(g => g.status === 'completed').length,
-    backlog: library.filter(g => g.status === 'backlog').length,
-    favorites: library.filter(g => g.favorite).length,
-    notes: library.filter(g => g.notes?.trim()).length
-  };
-
   return (
-    <div className="book-shell">
-      <BookSidebar
-        section={section}
-        onSectionChange={setSection}
-        collapsed={sidebarCollapsed}
-        onToggleCollapsed={() => setSidebarCollapsed(v => !v)}
-        counts={sectionCounts}
+    <div className="min-h-screen">
+      <Header
+        user={user}
+        onLogout={handleLogout}
+        onExport={() => setShowExportModal(true)}
+        onAdd={() => setShowAddModal(true)}
+        onOpenTrash={() => setShowTrash(true)}
+        trashCount={trash.length}
       />
 
       <ShelfView
@@ -388,22 +356,16 @@ const JaJoguei = () => {
         loading={loading && !showAddModal && !editingGame}
         onOpen={openDetails}
         onAdd={() => setShowAddModal(true)}
-        section={section}
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
+        filterStatus={filterStatus}
+        onStatusChange={setFilterStatus}
         filterPlatform={filterPlatform}
         onPlatformChange={setFilterPlatform}
         sortOrder={sortOrder}
         onSortChange={setSortOrder}
-        showStamps={prefs.stamps}
-        showReflection={prefs.reflection}
-        user={user}
-        onLogout={handleLogout}
-        onExport={() => setShowExportModal(true)}
-        onOpenTrash={() => setShowTrash(true)}
-        trashCount={trash.length}
-        prefs={prefs}
-        onPrefsChange={setPrefs}
+        onlyFavorites={onlyFavorites}
+        onToggleFavorites={() => setOnlyFavorites(v => !v)}
       />
 
       {(showAddModal || editingGame) && (

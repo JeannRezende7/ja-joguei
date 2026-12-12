@@ -4,7 +4,7 @@ import { Gamepad2 } from 'lucide-react';
 // Capa do jogo em pé, como caixa na prateleira. Sem capa (ou capa quebrada),
 // gera uma capa bonita com título e plataforma — nunca imagem quebrada.
 const PALETTES = [
-  ['#7a3b2e', '#5d2a20'], ['#16283f', '#0f1c2e'], ['#31556e', '#223e52'],
+  ['#7a3b2e', '#5d2a20'], ['#496b4f', '#35503a'], ['#31556e', '#223e52'],
   ['#8a5a33', '#68401f'], ['#6b4a7a', '#4e355c'], ['#9a6b2f', '#75501f'],
   ['#7a2e3f', '#5c2130'], ['#2f5d5a', '#214542']
 ];

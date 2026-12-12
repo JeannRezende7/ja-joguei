@@ -76,7 +76,7 @@ const LoginScreen = ({ onLogin }) => {
         <div className="text-center mb-8">
           <div className="mini-spines justify-center mb-4" aria-hidden="true">
             <span style={{ height: 36, background: '#7a3b2e' }} />
-            <span style={{ height: 44, background: '#16283f' }} />
+            <span style={{ height: 44, background: '#496b4f' }} />
             <span style={{ height: 40, background: '#31556e' }} />
             <span style={{ height: 42, background: '#9a6b2f', transform: 'rotate(8deg)', transformOrigin: 'bottom left' }} />
           </div>

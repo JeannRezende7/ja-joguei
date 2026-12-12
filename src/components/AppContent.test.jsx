@@ -1,51 +1,39 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { ShelfView } from './AppContent';
 
 const games = [
-  { id: '1', name: 'Hades II', platform: 'PC', status: 'playing', favorite: true, rating: 5, notes: 'Viciei no loop.' },
-  { id: '2', name: 'Celeste', platform: 'Nintendo Switch', status: 'completed', rating: 5 }
+  { id: '1', name: 'Hades II', platform: 'PC', status: 'playing', notes: 'Viciante demais.' },
+  { id: '2', name: 'Celeste', platform: 'Nintendo Switch', status: 'completed' }
 ];
 
-const baseProps = {
-  games,
-  filteredGames: games,
-  loading: false,
-  onOpen: () => {},
-  onAdd: () => {},
-  searchTerm: '',
-  onSearchChange: () => {},
-  filterPlatform: 'all',
-  onPlatformChange: () => {},
-  sortOrder: 'recent',
-  onSortChange: () => {},
-  showStamps: true,
-  showReflection: true,
-  user: { displayName: 'Jeann', email: 'jeann@example.com' },
-  onLogout: () => {},
-  onExport: () => {},
-  onOpenTrash: () => {},
-  trashCount: 0,
-  prefs: { stamps: true, reflection: true },
-  onPrefsChange: () => {}
+const props = {
+  games, filteredGames: games, loading: false,
+  onOpen: jest.fn(), onAdd: jest.fn(),
+  searchTerm: '', onSearchChange: jest.fn(),
+  filterStatus: 'all', onStatusChange: jest.fn(),
+  filterPlatform: 'all', onPlatformChange: jest.fn(),
+  sortOrder: 'recent', onSortChange: jest.fn(),
+  onlyFavorites: false, onToggleFavorites: jest.fn()
 };
 
-// QA: nenhuma divisória pode renderizar tela branca
-test.each([
-  ['vitrine', 'Minha vitrine'],
-  ['playing', 'Jogando'],
-  ['completed', 'Terminei'],
-  ['backlog', 'Quero jogar'],
-  ['favorites', 'Favoritos'],
-  ['notes', 'Anotações'],
-  ['options', 'Opções']
-])('divisória %s renderiza sem tela branca', (section, title) => {
-  const { container } = render(<ShelfView {...baseProps} section={section} />);
-  expect(container.textContent.length).toBeGreaterThan(20);
-  expect(screen.getByRole('heading', { name: title })).toBeTruthy();
+test('navegação anterior: Minha vitrine, busca e etiquetas no topo, sem menu lateral', () => {
+  render(<ShelfView {...props} />);
+  expect(screen.getByRole('heading', { name: 'Minha vitrine' })).toBeTruthy();
+  expect(screen.getByLabelText('Procurar jogo na vitrine')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Todos' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Jogando' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /Favoritos/ })).toBeTruthy();
+  expect(document.querySelector('.book-spine')).toBeNull();
 });
 
-test('anotações mostram a folha pautada com o texto do jogo', () => {
-  render(<ShelfView {...baseProps} section="notes" />);
-  expect(screen.getByText('Viciei no loop.')).toBeTruthy();
+test('etiquetas de situação filtram e Anotações abre a lista sem tela branca', () => {
+  render(<ShelfView {...props} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Jogando' }));
+  expect(props.onStatusChange).toHaveBeenCalledWith('playing');
+  fireEvent.click(screen.getByRole('button', { name: /Anotações/ }));
+  expect(screen.getByRole('heading', { name: 'Minhas anotações' })).toBeTruthy();
+  expect(screen.getByText('Viciante demais.')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: /Anotações/ }));
+  expect(screen.getByRole('heading', { name: 'Minha vitrine' })).toBeTruthy();
 });
