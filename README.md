@@ -7,15 +7,18 @@ e suas anotações.
 
 ## Como é
 
-- **Uma tela só**: a vitrine, agrupada por situação (Jogando, Terminei,
-  Quero jogar, Abandonei), com busca discreta e etiquetas simples de filtro.
+- **Livro com vitrine**: lombada em tinta azul-marinho com menu lateral de
+  divisórias coloridas (Vitrine, Jogando, Terminei, Quero jogar, Favoritos,
+  Anotações, Opções), **recolhível** para dar espaço à vitrine escura de
+  moldura dourada sobre a página pautada creme. Capas carimbadas com a
+  situação; carimbos e reflexo podem ser desligados em Opções.
 - **Livro aberto**: capa real do jogo, nota em estrelas, situação, horas,
   favorito e anotações em página de caderno.
 - **Adicionar sem burocracia**: digite o nome, escolha o resultado e a busca
   automática preenche capa, ano, gênero, desenvolvedora e sinopse
   (RAWG → Steam → Wikipedia; tudo editável, cadastro manual continua).
 - Login com email/senha ou Google; jogos salvos na sua conta (Firestore).
-- Exportar ranking e lixeira ficam recolhidos no menu "···".
+- Exportar ranking, lixeira e sair da conta ficam na divisória Opções.
 
 Recursos antigos (estatísticas, coleções, fila, diário) saíram da frente para
 o app ficar simples; os dados continuam preservados.

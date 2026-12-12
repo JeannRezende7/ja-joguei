@@ -4,7 +4,7 @@ import { Download, LogOut, MoreHorizontal, Plus, Trash2 } from 'lucide-react';
 const MiniSpines = () => (
   <span className="mini-spines" aria-hidden="true">
     <span style={{ height: 28, background: '#7a3b2e' }} />
-    <span style={{ height: 34, background: '#496b4f' }} />
+    <span style={{ height: 34, background: '#16283f' }} />
     <span style={{ height: 30, background: '#31556e' }} />
     <span style={{ height: 33, background: '#9a6b2f', transform: 'rotate(7deg)', transformOrigin: 'bottom left' }} />
   </span>

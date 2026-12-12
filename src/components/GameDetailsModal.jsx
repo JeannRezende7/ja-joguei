@@ -32,8 +32,15 @@ const GameDetailsModal = ({ game, onClose, onEdit, onDelete, onQuickStatus, onTo
         <div className="p-5 sm:p-8">
           <div className="flex gap-5 sm:gap-7">
             <div className="shrink-0 w-28 sm:w-40">
-              <div className="aspect-[3/4] rounded-[6px] overflow-hidden -rotate-1" style={{ boxShadow: '6px 12px 24px rgba(64,40,18,.35), inset 0 0 0 1px rgba(0,0,0,.15)' }}>
+              <div className="relative aspect-[3/4] rounded-[6px] overflow-hidden -rotate-1" style={{ boxShadow: '6px 12px 24px rgba(64,40,18,.35), inset 0 0 0 1px rgba(0,0,0,.15)' }}>
                 <CoverArt game={game} />
+                <span
+                  className="case-stamp"
+                  style={{ '--stamp': { playing: '#31556e', completed: '#8a5a33', backlog: '#7a3b4f', dropped: '#9a3b2e' }[game.status] || '#6b5844' }}
+                  aria-hidden="true"
+                >
+                  {STATUSES.find(s => s.value === game.status)?.label || ''}
+                </span>
               </div>
               <button
                 onClick={() => onToggleFavorite(game)}
