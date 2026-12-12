@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { loginWithGoogle, loginWithEmail, registerWithEmail } from '../services/firebase';
 import AppIcon from './AppIcon';
+import InstallApp from './InstallApp';
 
 const LoginScreen = ({ onLogin, theme, onToggleTheme }) => {
   const [loginMode, setLoginMode] = useState('login');
@@ -174,6 +175,10 @@ const LoginScreen = ({ onLogin, theme, onToggleTheme }) => {
           </svg>
           {loading ? 'Aguarde...' : 'Continuar com Google'}
         </button>
+
+        <div className="mt-3">
+          <InstallApp variant="button" />
+        </div>
 
         {loginMode === 'register' && (
           <p className="text-xs font-semibold text-center mt-4" style={{ color: 'var(--muted)' }}>

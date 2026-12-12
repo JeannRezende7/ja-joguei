@@ -17,6 +17,12 @@ editorial da sua vida jogando.
   automática preenche capa, ano, gênero, desenvolvedora e sinopse
   (RAWG → Steam → Wikipedia; tudo editável, cadastro manual continua).
 - Login com email/senha ou Google; jogos salvos na sua conta (Firestore).
+- **Instalável pela web (PWA)**: opção "Instalar app" no cabeçalho, no menu
+  "···" e na tela de login. No Android/computador abre o convite do
+  navegador; no iPhone, mostra o caminho Compartilhar → Adicionar à Tela
+  de Início. O visual do app, fontes e capas já vistas ficam em cache só
+  no aparelho para abrir rápido (e abrir offline, com aviso); instalar
+  não cria leitura nem escrita nova no banco.
 - Exportar ranking e lixeira ficam recolhidos no menu "···".
 
 Teste agora mesmo :)

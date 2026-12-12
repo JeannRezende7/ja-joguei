@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, LogOut, Moon, MoreHorizontal, Plus, Sun, Trash2 } from 'lucide-react';
 import AppIcon from './AppIcon';
+import InstallApp from './InstallApp';
 
 const Header = ({ user, theme, onToggleTheme, onLogout, onExport, onAdd, onOpenTrash, trashCount = 0 }) => {
   const [menu, setMenu] = useState(false);
@@ -30,6 +31,7 @@ const Header = ({ user, theme, onToggleTheme, onLogout, onExport, onAdd, onOpenT
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
+          <InstallApp variant="icon" />
           <button
             onClick={onToggleTheme}
             className="icon-button"
@@ -52,6 +54,7 @@ const Header = ({ user, theme, onToggleTheme, onLogout, onExport, onAdd, onOpenT
                   <div className="font-extrabold text-sm truncate">{user.displayName || 'Minha conta'}</div>
                   <div className="text-xs truncate" style={{ color: 'var(--muted)' }}>{user.email}</div>
                 </div>
+                <InstallApp variant="menu" onClose={() => setMenu(false)} />
                 {item(Download, 'Exportar ranking', onExport)}
                 {item(Trash2, trashCount > 0 ? `Lixeira (${trashCount})` : 'Lixeira', onOpenTrash)}
                 {item(LogOut, 'Sair da conta', onLogout)}
