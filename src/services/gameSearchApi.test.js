@@ -1,4 +1,4 @@
-import { normalizeRawg, normalizeSteam, normalizeWikipedia } from './gameSearchApi';
+import { normalizeRawg, normalizeSteam, normalizeWikipedia, dedupeCoverOptions } from './gameSearchApi';
 
 test('normalizeRawg extrai capa, ano, gêneros e plataformas', () => {
   const game = normalizeRawg({
@@ -13,8 +13,10 @@ test('normalizeRawg extrai capa, ano, gêneros e plataformas', () => {
 
 test('normalizeSteam usa capa vertical oficial', () => {
   const game = normalizeSteam({ id: 1145360, name: 'Hades', tiny_image: 'https://img/t.jpg', platforms: { windows: true } });
-  expect(game.coverImage).toContain('/1145360/library_600x900.jpg');
-  expect(game.coverFallback).toBe('https://img/t.jpg');
+  expect(game.coverImage).toContain('/1145360/library_600x900_2x.jpg');
+  expect(game.coverOptions.length).toBeGreaterThan(2);
+  expect(game.coverOptions[0].label).toContain('vertical');
+  expect(game.coverFallback).toContain('/1145360/library_600x900.jpg');
   expect(game.platforms).toEqual(['PC']);
 });
 
@@ -22,4 +24,8 @@ test('normalizeWikipedia traz sinopse e capa quando existem', () => {
   const game = normalizeWikipedia({ pageid: 9, title: 'Chrono Trigger', thumbnail: { source: 'https://img/c.jpg' }, extract: 'RPG clássico.' });
   expect(game.synopsis).toBe('RPG clássico.');
   expect(game.coverImage).toBe('https://img/c.jpg');
+});
+
+test('dedupeCoverOptions remove capas repetidas e vazias', () => {
+  expect(dedupeCoverOptions([{ url: 'a' }, { url: 'a' }, { url: '' }, null, { url: 'b' }]).map(o => o.url)).toEqual(['a', 'b']);
 });

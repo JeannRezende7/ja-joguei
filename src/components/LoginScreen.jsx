@@ -75,7 +75,7 @@ const LoginScreen = ({ onLogin, theme, onToggleTheme }) => {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="surface-raised w-full max-w-md p-6 sm:p-8 relative">
+      <div className="surface-raised w-full max-w-md min-w-0 p-6 sm:p-8 relative">
         <button
           onClick={onToggleTheme}
           className="icon-button absolute top-4 right-4"
@@ -85,7 +85,7 @@ const LoginScreen = ({ onLogin, theme, onToggleTheme }) => {
         >
           {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
         </button>
-        <div className="text-center mb-8">
+        <div className="text-center mb-8 px-8">
           <div className="flex justify-center mb-4"><AppIcon size={76} /></div>
           <h1 className="text-3xl sm:text-4xl font-black mb-1">Diário de Jogos</h1>
           <p className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>O que você jogou, o que você achou</p>
@@ -118,15 +118,21 @@ const LoginScreen = ({ onLogin, theme, onToggleTheme }) => {
 
         <div className="space-y-3">
           {loginMode === 'register' && (
+            <label className="block min-w-0">
+              <span className="field-label">Nome</span>
             <input
               type="text"
-              placeholder="Nome"
+              placeholder="Seu nome"
               value={authData.displayName}
               onChange={(e) => setAuthData({ ...authData, displayName: e.target.value })}
               className="input-field py-3"
               disabled={loading}
+              autoComplete="name"
             />
+            </label>
           )}
+          <label className="block min-w-0">
+            <span className="field-label">Email</span>
           <input
             type="email"
             placeholder="Email"
@@ -134,7 +140,11 @@ const LoginScreen = ({ onLogin, theme, onToggleTheme }) => {
             onChange={(e) => setAuthData({ ...authData, email: e.target.value })}
             className="input-field py-3"
             disabled={loading}
+            autoComplete="email"
           />
+          </label>
+          <label className="block min-w-0">
+            <span className="field-label">Senha</span>
           <input
             type="password"
             placeholder="Senha"
@@ -142,8 +152,10 @@ const LoginScreen = ({ onLogin, theme, onToggleTheme }) => {
             onChange={(e) => setAuthData({ ...authData, password: e.target.value })}
             className="input-field py-3"
             disabled={loading}
+            autoComplete={loginMode === 'register' ? 'new-password' : 'current-password'}
             onKeyDown={(e) => e.key === 'Enter' && handleAuth()}
           />
+          </label>
           <button
             onClick={handleAuth}
             disabled={loading}

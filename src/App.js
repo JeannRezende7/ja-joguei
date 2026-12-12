@@ -129,6 +129,7 @@ const DiarioDeJogos = () => {
       ...prev,
       name: game.name,
       coverImage: game.coverImage || prev.coverImage || '',
+      coverOptions: game.coverOptions || [],
       platform: detectedPlatform,
       tags: [...new Set(apiTags)].slice(0, 5),
       releaseYear: game.releaseYear || prev.releaseYear || '',
@@ -148,7 +149,8 @@ const DiarioDeJogos = () => {
 
     setLoading(true);
     try {
-      const newGame = await addGame(user.uid, formData);
+      const { coverOptions, ...payload } = formData;
+      const newGame = await addGame(user.uid, payload);
       setGames([newGame, ...games]);
       setShowAddModal(false);
       resetForm();
@@ -170,7 +172,8 @@ const DiarioDeJogos = () => {
     setLoading(true);
     try {
       const history = pushStatusHistory(editingGame, formData.status);
-      const payload = { ...formData, statusHistory: history };
+      const { coverOptions, ...rest } = formData;
+      const payload = { ...rest, statusHistory: history };
       await updateGame(user.uid, editingGame.id, payload);
       const updatedGames = games.map(g =>
         g.id === editingGame.id ? { ...g, ...payload, id: g.id } : g
@@ -289,7 +292,7 @@ const DiarioDeJogos = () => {
 
   const startEdit = (game) => {
     setEditingGame(game);
-    setFormData(game);
+    setFormData({ ...game, coverOptions: game.coverImage ? [{ url: game.coverImage, source: 'Atual', label: 'Capa atual' }] : [] });
     setSearchQuery(game.name);
     setSelectedGameId(null);
   };

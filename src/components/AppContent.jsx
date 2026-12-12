@@ -147,7 +147,7 @@ const CollectionTab = ({
           {filteredGames.length} de {games.length} {games.length === 1 ? 'jogo' : 'jogos'}
         </p>
       </div>
-      <label className="relative w-full sm:w-72">
+      <label className="relative w-full sm:w-72 min-w-0">
         <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--muted)' }} aria-hidden="true" />
         <input
           value={searchTerm}
@@ -178,17 +178,24 @@ const CollectionTab = ({
       <button onClick={onToggleFavorites} className={`chip flex items-center gap-1.5 ${onlyFavorites ? 'chip-active' : ''}`} aria-pressed={onlyFavorites}>
         <Heart className={`w-3.5 h-3.5 ${onlyFavorites ? 'fill-current' : ''}`} aria-hidden="true" /> Favoritos
       </button>
-      <span className="flex-1" />
-      <select value={filterPlatform} onChange={e => onPlatformChange(e.target.value)} className="chip !py-2" aria-label="Filtrar por plataforma">
-        <option value="all">Todas as plataformas</option>
-        {PLATFORMS.map(platform => <option key={platform} value={platform}>{platform}</option>)}
-      </select>
-      <select value={sortOrder} onChange={e => onSortChange(e.target.value)} className="chip !py-2" aria-label="Ordenar jogos">
-        <option value="recent">Mais recentes</option>
-        <option value="name">Nome (A–Z)</option>
-        <option value="rating">Melhor nota</option>
-        <option value="oldest">Mais antigos</option>
-      </select>
+    </div>
+    <div className="grid grid-cols-1 min-[460px]:grid-cols-2 gap-2.5 mt-3 min-w-0">
+      <label className="min-w-0">
+        <span className="field-label !text-xs">Plataforma</span>
+        <select value={filterPlatform} onChange={e => onPlatformChange(e.target.value)} className="input-field !rounded-full !py-2.5" aria-label="Filtrar por plataforma">
+          <option value="all">Todas as plataformas</option>
+          {PLATFORMS.map(platform => <option key={platform} value={platform}>{platform}</option>)}
+        </select>
+      </label>
+      <label className="min-w-0">
+        <span className="field-label !text-xs">Ordenar por</span>
+        <select value={sortOrder} onChange={e => onSortChange(e.target.value)} className="input-field !rounded-full !py-2.5" aria-label="Ordenar jogos">
+          <option value="recent">Mais recentes</option>
+          <option value="name">Nome (A–Z)</option>
+          <option value="rating">Melhor nota</option>
+          <option value="oldest">Mais antigos</option>
+        </select>
+      </label>
     </div>
 
     <div className="mt-7">

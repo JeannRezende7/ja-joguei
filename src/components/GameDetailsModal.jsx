@@ -6,20 +6,17 @@ import CoverArt from './CoverArt';
 import { STATUS_ICONS } from './GameGrid';
 import { useModalA11y } from '../hooks/useModalA11y';
 
-// Folha do diário: capa, avaliação, situação, horas, favorito e anotação
+// Folha do diário: capa, avaliação, situação, favorito e anotação
 // editáveis aqui mesmo; o formulário completo fica em Editar.
+// Sem campo de tempo/horas (horas antigas só aparecem como registro).
 const GameDetailsModal = ({ game, onClose, onEdit, onDelete, onQuickStatus, onToggleFavorite, onPatch }) => {
   const containerRef = useModalA11y(onClose);
   const [notes, setNotes] = useState(game.notes || '');
-  const [hours, setHours] = useState(game.hoursPlayed ?? '');
-  const [minutes, setMinutes] = useState(game.minutesPlayed ?? '');
   const [savingNote, setSavingNote] = useState(false);
 
   useEffect(() => {
     setNotes(game.notes || '');
-    setHours(game.hoursPlayed ?? '');
-    setMinutes(game.minutesPlayed ?? '');
-  }, [game.id, game.notes, game.hoursPlayed, game.minutesPlayed]);
+  }, [game.id, game.notes]);
 
   const playtime = playedHoursLabel(game);
   const finished = game.dateFinished
@@ -32,18 +29,11 @@ const GameDetailsModal = ({ game, onClose, onEdit, onDelete, onQuickStatus, onTo
     game.developer || null
   ].filter(Boolean).join(' · ');
   const noteDirty = notes !== (game.notes || '');
-  const hoursDirty = String(hours) !== String(game.hoursPlayed ?? '') || String(minutes) !== String(game.minutesPlayed ?? '');
 
   const saveNote = async () => {
     setSavingNote(true);
     try { await onPatch(game, { notes }, 'Anotação guardada no diário.'); }
     finally { setSavingNote(false); }
-  };
-  const saveHours = async () => {
-    await onPatch(game, {
-      hoursPlayed: hours === '' ? '' : Math.max(0, Number(hours) || 0),
-      minutesPlayed: minutes === '' ? '' : Math.min(59, Math.max(0, Number(minutes) || 0))
-    }, 'Horas atualizadas.');
   };
 
   return (
@@ -52,12 +42,12 @@ const GameDetailsModal = ({ game, onClose, onEdit, onDelete, onQuickStatus, onTo
       <article
         ref={containerRef}
         tabIndex={-1}
-        className="relative w-full sm:max-w-2xl max-h-[94vh] overflow-y-auto animate-slideUp rounded-t-[20px] sm:rounded-[20px]"
+        className="relative w-full sm:max-w-2xl max-h-[94dvh] overflow-y-auto animate-slideUp rounded-t-[20px] sm:rounded-[20px]"
         style={{ background: 'var(--surface)', border: '1px solid var(--line)', boxShadow: 'var(--shadow-lg)' }}
       >
         <div className="p-5 sm:p-8">
-          <div className="flex gap-5 sm:gap-7">
-            <div className="shrink-0 w-28 sm:w-40">
+          <div className="flex flex-col min-[560px]:flex-row gap-5 sm:gap-7 min-w-0">
+            <div className="shrink-0 w-36 min-[560px]:w-40 mx-auto min-[560px]:mx-0">
               <div className="aspect-[3/4] rounded-lg overflow-hidden relative" style={{ border: '1px solid var(--line)', boxShadow: 'var(--shadow)' }}>
                 <CoverArt game={game} />
               </div>
@@ -71,7 +61,7 @@ const GameDetailsModal = ({ game, onClose, onEdit, onDelete, onQuickStatus, onTo
               </button>
             </div>
 
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 w-full">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="eyebrow">Folha do diário</p>
@@ -122,21 +112,6 @@ const GameDetailsModal = ({ game, onClose, onEdit, onDelete, onQuickStatus, onTo
                 </p>
               )}
 
-              <div className="flex items-end gap-2 mt-5">
-                <div>
-                  <label className="field-label !text-xs" htmlFor="detail-hours">Horas</label>
-                  <input id="detail-hours" type="number" min="0" value={hours} onChange={e => setHours(e.target.value)} className="input-field !w-20 !min-h-[40px] !py-1.5" placeholder="0" />
-                </div>
-                <div>
-                  <label className="field-label !text-xs" htmlFor="detail-minutes">Min</label>
-                  <input id="detail-minutes" type="number" min="0" max="59" value={minutes} onChange={e => setMinutes(e.target.value)} className="input-field !w-20 !min-h-[40px] !py-1.5" placeholder="0" />
-                </div>
-                {hoursDirty && (
-                  <button type="button" onClick={saveHours} className="btn-secondary px-4 py-2 text-[13px] inline-flex items-center gap-1.5">
-                    <Check className="w-4 h-4" /> Guardar horas
-                  </button>
-                )}
-              </div>
             </div>
           </div>
 
@@ -166,8 +141,8 @@ const GameDetailsModal = ({ game, onClose, onEdit, onDelete, onQuickStatus, onTo
             </section>
           )}
 
-          <div className="flex items-center gap-3 mt-8 pt-5" style={{ borderTop: '1px solid var(--line)' }}>
-            <button onClick={() => onEdit(game)} className="btn-primary px-6 py-3 text-sm flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3 mt-8 pt-5" style={{ borderTop: '1px solid var(--line)' }}>
+            <button onClick={() => onEdit(game)} className="btn-primary px-6 py-3 text-sm flex items-center justify-center gap-2 flex-1 min-[460px]:flex-none">
               <Pencil className="w-4 h-4" /> Editar tudo
             </button>
             <span className="flex-1" />

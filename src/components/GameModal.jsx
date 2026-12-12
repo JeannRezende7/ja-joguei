@@ -28,7 +28,7 @@ const GameModal = ({
       <div
         ref={containerRef}
         tabIndex={-1}
-        className="relative w-full sm:max-w-xl max-h-[94vh] overflow-y-auto animate-slideUp rounded-t-[22px] sm:rounded-[22px] flex flex-col"
+        className="relative w-full sm:max-w-xl max-h-[94dvh] overflow-y-auto animate-slideUp rounded-t-[22px] sm:rounded-[22px] flex flex-col"
         style={{ background: 'var(--surface)', border: '1px solid var(--line)', boxShadow: 'var(--shadow-lg)' }}
       >
         <div className="sticky top-0 z-10 px-5 sm:px-7 py-4 flex items-center justify-between" style={{ background: 'var(--header)', borderBottom: '1px solid var(--line)' }}>
@@ -36,7 +36,7 @@ const GameModal = ({
           <button onClick={attemptClose} className="icon-button" aria-label="Fechar"><X className="w-4 h-4" /></button>
         </div>
 
-        <div className="px-5 sm:px-7 py-6 space-y-6 flex-1">
+        <div className="px-5 sm:px-7 py-6 space-y-6 flex-1 min-w-0">
           <GameSearchModal
             searchQuery={searchQuery}
             onSearchChange={onSearchChange}
@@ -56,11 +56,11 @@ const GameModal = ({
           <GameForm formData={formData} onChange={onFormChange} onToggleTag={onToggleTag} />
         </div>
 
-        <div className="sticky bottom-0 px-5 sm:px-7 py-4 flex gap-3 pb-safe" style={{ background: 'var(--header)', borderTop: '1px solid var(--line)' }}>
-          <button onClick={onSave} className="btn-primary flex-1 py-3.5 flex items-center justify-center gap-2 text-[15px]">
+        <div className="sticky bottom-0 px-5 sm:px-7 py-4 flex flex-wrap gap-3 pb-safe" style={{ background: 'var(--header)', borderTop: '1px solid var(--line)' }}>
+          <button onClick={onSave} className="btn-primary flex-1 min-w-[190px] py-3.5 flex items-center justify-center gap-2 text-[15px]">
             <Check className="w-4 h-4" /> {isEditing ? 'Salvar' : 'Guardar no diário'}
           </button>
-          <button onClick={attemptClose} className="btn-secondary px-6 py-3.5 text-[15px]">Cancelar</button>
+          <button onClick={attemptClose} className="btn-secondary px-6 py-3.5 text-[15px] flex-1 min-[460px]:flex-none">Cancelar</button>
         </div>
       </div>
 

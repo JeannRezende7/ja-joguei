@@ -8,7 +8,7 @@ const game = {
   dateFinished: '2026-11-20', favorite: false
 };
 
-test('folha do diário avalia, muda situação, favorita e guarda anotação e horas', async () => {
+test('folha do diário avalia, muda situação, favorita e guarda anotação, sem campo de tempo', async () => {
   const onPatch = jest.fn().mockResolvedValue(undefined);
   const onQuickStatus = jest.fn();
   const onToggleFavorite = jest.fn();
@@ -35,7 +35,8 @@ test('folha do diário avalia, muda situação, favorita e guarda anotação e h
   fireEvent.click(screen.getByRole('button', { name: /Guardar anotação/ }));
   expect(onPatch).toHaveBeenCalledWith(game, { notes: 'Obra-prima.' }, expect.any(String));
 
-  fireEvent.change(screen.getByLabelText('Horas'), { target: { value: '20' } });
-  fireEvent.click(screen.getByRole('button', { name: /Guardar horas/ }));
-  expect(onPatch).toHaveBeenCalledWith(game, { hoursPlayed: 20, minutesPlayed: 30 }, expect.any(String));
+  // Horas antigas aparecem como registro, mas não há campo para editar tempo.
+  expect(screen.getByText(/12h 30min jogadas/)).toBeTruthy();
+  expect(screen.queryByLabelText('Horas')).toBeNull();
+  expect(screen.queryByRole('button', { name: /Guardar horas/ })).toBeNull();
 });

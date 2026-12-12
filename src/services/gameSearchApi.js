@@ -10,13 +10,31 @@
 // 3. Wikipedia PT (direto do navegador, CORS liberado) — último recurso,
 //    útil para jogos antigos/consoles quando as outras falham.
 
-const steamCover = (id) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/library_600x900.jpg`;
+const steamCover = (id) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/library_600x900_2x.jpg`;
+const steamCoverFallback = (id) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/library_600x900.jpg`;
+
+// Opções de capa para o jogador escolher a melhor: vertical primeiro,
+// depois artes alternativas da mesma fonte, sempre deduplicadas.
+export const coverOption = (url, source, label) => (url ? { url, source, label } : null);
+export const dedupeCoverOptions = (options = []) => {
+  const seen = new Set();
+  return options.filter(option => {
+    if (!option?.url || seen.has(option.url)) return false;
+    seen.add(option.url);
+    return true;
+  });
+};
+const upgradeWikipediaCover = (url = '') => url.replace(/\/(\d+)px-/, '/800px-');
 
 export const normalizeRawg = (game) => ({
   id: `rawg-${game.id}`,
   source: 'RAWG',
   name: game.name,
   coverImage: game.background_image || game.short_screenshots?.[0]?.image || '',
+  coverOptions: dedupeCoverOptions([
+    coverOption(game.background_image, 'RAWG', 'Arte principal'),
+    ...(game.short_screenshots || []).slice(0, 5).map((shot, i) => coverOption(shot.image, 'RAWG', `Arte ${i + 2}`))
+  ]),
   releaseYear: game.released ? new Date(game.released).getFullYear() : '',
   genres: (game.genres || []).map(g => g.name),
   platforms: (game.platforms || []).map(p => p.platform?.name).filter(Boolean),
@@ -31,7 +49,14 @@ export const normalizeSteam = (item) => ({
   steamId: item.id,
   name: item.name,
   coverImage: steamCover(item.id),
-  coverFallback: item.tiny_image || '',
+  coverFallback: steamCoverFallback(item.id),
+  coverOptions: dedupeCoverOptions([
+    coverOption(steamCover(item.id), 'Steam', 'Capa vertical HD'),
+    coverOption(steamCoverFallback(item.id), 'Steam', 'Capa vertical'),
+    coverOption(`https://cdn.cloudflare.steamstatic.com/steam/apps/${item.id}/capsule_616x353.jpg`, 'Steam', 'Arte da loja'),
+    coverOption(`https://cdn.cloudflare.steamstatic.com/steam/apps/${item.id}/library_hero.jpg`, 'Steam', 'Arte panorâmica'),
+    coverOption(item.tiny_image, 'Steam', 'Miniatura')
+  ]),
   releaseYear: '',
   genres: [],
   platforms: [
@@ -48,7 +73,11 @@ export const normalizeWikipedia = (page) => ({
   id: `wiki-${page.pageid}`,
   source: 'Wikipedia',
   name: page.title,
-  coverImage: page.thumbnail?.source || '',
+  coverImage: upgradeWikipediaCover(page.thumbnail?.source || ''),
+  coverOptions: dedupeCoverOptions([
+    coverOption(upgradeWikipediaCover(page.thumbnail?.source || ''), 'Wikipedia', 'Capa'),
+    coverOption(page.thumbnail?.source, 'Wikipedia', 'Capa (menor)')
+  ]),
   releaseYear: '',
   genres: [],
   platforms: [],
@@ -97,7 +126,7 @@ const searchWikipedia = async (query) => {
   const params = new URLSearchParams({
     action: 'query', generator: 'search', gsrsearch: `${query} jogo eletrônico`,
     gsrlimit: '6', prop: 'pageimages|extracts', exintro: '1', explaintext: '1',
-    exsentences: '2', piprop: 'thumbnail', pithumbsize: '400', format: 'json', origin: '*'
+    exsentences: '2', piprop: 'thumbnail', pithumbsize: '800', format: 'json', origin: '*'
   });
   const data = await fetchJson(`https://pt.wikipedia.org/w/api.php?${params.toString()}`);
   return Object.values(data.query?.pages || {})
@@ -117,6 +146,32 @@ export const searchGames = async (query) => {
     }
   }
   return [];
+};
+
+const similarName = (a = '', b = '') => {
+  const clean = (v) => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const left = clean(a); const right = clean(b);
+  if (!left || !right) return false;
+  if (left === right || left.includes(right) || right.includes(left)) return true;
+  const words = right.split(' ').filter(w => w.length > 2);
+  return words.length > 0 && words.every(w => left.includes(w));
+};
+
+// Busca capas do mesmo jogo em todas as fontes ao mesmo tempo, para
+// adicionar/editar oferecer opções de verdade (não só a primeira).
+export const fetchCoverOptions = async (query, currentCover = '') => {
+  const current = coverOption(currentCover, 'Atual', 'Capa atual');
+  if (!query || query.trim().length < 2) return dedupeCoverOptions([current]);
+  const settled = await Promise.allSettled([searchRawg(query.trim()), searchSteam(query.trim()), searchWikipedia(query.trim())]);
+  const options = [current];
+  settled.forEach(result => {
+    if (result.status !== 'fulfilled') return;
+    result.value
+      .filter(game => similarName(game.name, query))
+      .slice(0, 4)
+      .forEach(game => options.push(...(game.coverOptions?.length ? game.coverOptions : [coverOption(game.coverImage, game.source, 'Capa')])));
+  });
+  return dedupeCoverOptions(options).slice(0, 18);
 };
 
 // Enriquece um resultado da Steam com gêneros, desenvolvedora, ano e sinopse.

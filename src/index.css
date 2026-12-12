@@ -47,7 +47,9 @@ h1,h2,h3,.font-display { font-family:'Fraunces', Georgia, serif; }
   .app-container { @apply w-full max-w-[1120px] mx-auto px-4 sm:px-6; }
   .surface { background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
   .surface-raised { background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow-lg); }
-  .input-field { @apply w-full min-h-[46px] px-4 py-2.5 rounded-xl text-[15px] outline-none transition; background:var(--input); border:1.5px solid var(--line); color:var(--ink); }
+  .input-field { @apply w-full min-w-0 max-w-full min-h-[46px] px-4 py-2.5 rounded-xl text-[15px] outline-none transition; background:var(--input); border:1.5px solid var(--line); color:var(--ink); }
+  select.input-field { text-overflow:ellipsis; }
+  input[type='date'].input-field { appearance:none; -webkit-appearance:none; }
   .input-field::placeholder { color:var(--faint); }
   .input-field:focus { border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
   .btn-primary { @apply font-extrabold rounded-full transition active:scale-[0.98] disabled:opacity-50; background:var(--accent); color:var(--accent-ink); box-shadow:0 8px 20px rgba(120,55,30,.22); }
@@ -59,8 +61,8 @@ h1,h2,h3,.font-display { font-family:'Fraunces', Georgia, serif; }
   .eyebrow { @apply text-[11px] font-black uppercase tracking-[.16em]; color:var(--accent); }
   .icon-button { @apply grid place-items-center min-w-[40px] min-h-[40px] rounded-full transition; background:var(--surface); border:1.5px solid var(--line); color:var(--muted); }
   .icon-button:hover { color:var(--ink); border-color:var(--line-strong); background:var(--surface-2); }
-  .field-label { @apply block text-sm font-extrabold mb-1.5; color:var(--ink); }
-  .chip { @apply px-3.5 py-2 rounded-full text-[13px] font-extrabold transition whitespace-nowrap; background:var(--surface); border:1.5px solid var(--line); color:var(--muted); }
+  .field-label { @apply block text-sm font-extrabold mb-1.5; color:var(--ink); overflow-wrap:anywhere; }
+  .chip { @apply px-3.5 py-2 rounded-full text-[13px] font-extrabold transition whitespace-nowrap max-w-full shrink-0; background:var(--surface); border:1.5px solid var(--line); color:var(--muted); }
   .chip:hover { color:var(--ink); border-color:var(--line-strong); }
   .chip-active { background:var(--ink); border-color:var(--ink); color:var(--bg); }
   .menu-item { @apply w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-left transition; color:var(--ink); }
@@ -142,3 +144,5 @@ h1,h2,h3,.font-display { font-family:'Fraunces', Georgia, serif; }
 .skeleton { position:relative; overflow:hidden; background:var(--surface-2); border-radius:8px; }
 .skeleton::after { content:""; position:absolute; inset:0; transform:translateX(-100%); background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent); animation:skeletonSweep 1.6s infinite; }
 @keyframes skeletonSweep { 100% { transform:translateX(100%); } }
+
+img { max-width:100%; }
